@@ -236,12 +236,25 @@ def extract_statement_rows(page: pymupdf.Page, page_number: int) -> list[Stateme
 
 # --- statement page detection ---------------------------------------------------------
 
+# Single-entity statements (HGB, "Commercial Code", "... AG in accordance with") are not the group.
+_NOT_GROUP = r"(?!.*(hgb|commercial code|ag in accordance))"
 STATEMENT_TITLES = {
-    "income_statement": re.compile(r"consolidated income statements?\b", re.IGNORECASE),
+    "income_statement": re.compile(
+        _NOT_GROUP + r"(consolidated )?income statements?\b", re.IGNORECASE
+    ),
     "balance_sheet": re.compile(
-        r"consolidated (statements? of financial position|balance sheets?)", re.IGNORECASE
+        _NOT_GROUP + r"(consolidated )?(statements? of financial position|balance sheets?)\b",
+        re.IGNORECASE,
     ),
 }
+# Outline titles often start with a section number or an icon: "3.1.1 Income Statement".
+_TITLE_PREFIX = re.compile(r"^[\W\d_]+")
+
+
+def _title(text: str) -> str:
+    return _TITLE_PREFIX.sub("", text.strip())
+
+
 _OTHER_STATEMENT = re.compile(
     r"income statement|comprehensive income|cash flows?|changes in (group )?equity", re.IGNORECASE
 )
@@ -263,13 +276,13 @@ def find_statement_pages(doc: pymupdf.Document) -> dict[str, list[int]]:
     candidates: dict[str, list[int]] = {key: [] for key in STATEMENT_TITLES}
     for _, title, page in doc.get_toc():
         for key, pattern in STATEMENT_TITLES.items():
-            if pattern.match(title.strip()) and page not in candidates[key]:
+            if pattern.match(_title(title)) and page not in candidates[key]:
                 candidates[key].append(page)
     for key, pattern in STATEMENT_TITLES.items():
         if candidates[key]:
             continue
         for i in range(doc.page_count):
-            if pattern.match(clean_page_text(doc[i].get_text())[:300]):
+            if pattern.match(_title(clean_page_text(doc[i].get_text())[:300])):
                 candidates[key].append(i + 1)
 
     found: dict[str, list[int]] = {}

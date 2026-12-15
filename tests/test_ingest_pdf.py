@@ -204,6 +204,11 @@ RAW = Path(__file__).resolve().parents[1] / "data/raw"
     [
         ("adidas-Annual-Report-2025.pdf", {"income_statement": [311], "balance_sheet": [309, 310]}),
         ("Heidelberg-Materials-ASR-2025.pdf", {"income_statement": [214], "balance_sheet": [216]}),
+        # Outline titles "3.1.1 Income Statement" without "consolidated", and the single-entity
+        # statements of the parent company ("... in accordance with HGB") must be skipped.
+        ("Beiersdorf-Annual-Report-2025.pdf", {"income_statement": [233], "balance_sheet": [235]}),
+        # Outline titles that start with an icon character.
+        ("SAP-Integrated-Report-2022.pdf", {"income_statement": [158], "balance_sheet": [160]}),
     ],
 )
 def test_statement_pages_other_layouts(file, expected):
