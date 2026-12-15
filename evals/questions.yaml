@@ -1,0 +1,133 @@
+# Fixed question set for comparing plain RAG with the agent.
+#
+# Expected answers are not written here by hand: they are calculated in Python from the
+# hand-checked gold values (data/gold) with the same finance code, so they cannot drift.
+#
+# expect:
+#   metric: <name>, year      a reported value (EUR m)
+#   change: <name>            2025 value minus 2024 value (EUR m)
+#   calc: roic | wacc | eva | nopat | invested_capital, year
+#   scenario: {...}, year     EVA change in EUR m
+#
+# kind groups the questions for reporting: lookup, notes_lookup, multi_step, calculation,
+# scenario.
+
+- id: sap-revenue
+  company: sap
+  kind: lookup
+  question: What was SAP's total revenue in fiscal year 2025, in EUR millions?
+  expect: {metric: revenue, year: 2025}
+
+- id: sap-leases
+  company: sap
+  kind: notes_lookup
+  question: What were SAP's total lease liabilities (current and non-current) at the end of 2025, in EUR millions?
+  expect: {metric: lease_liabilities, year: 2025}
+
+- id: sap-debt
+  company: sap
+  kind: notes_lookup
+  question: What was SAP's total financial debt (bonds, loans, commercial paper; excluding leases) at the end of 2024, in EUR millions?
+  expect: {metric: financial_debt, year: 2024}
+
+- id: sap-ebit-change
+  company: sap
+  kind: multi_step
+  question: By how many EUR millions did SAP's operating profit (EBIT) change from 2024 to 2025?
+  expect: {change: ebit}
+
+- id: sap-roic
+  company: sap
+  kind: calculation
+  question: What was SAP's ROIC in 2025 under this project's method, in percent?
+  expect: {calc: roic, year: 2025}
+
+- id: sap-eva
+  company: sap
+  kind: calculation
+  question: What was SAP's EVA in 2025, in EUR millions?
+  expect: {calc: eva, year: 2025}
+
+- id: sap-scenario-wacc
+  company: sap
+  kind: scenario
+  question: By how many EUR millions would SAP's 2025 EVA change if its WACC were 1 percentage point higher?
+  expect: {scenario: {wacc_change_pp: 1}, year: 2025}
+
+- id: adidas-tax
+  company: adidas
+  kind: lookup
+  question: What was adidas' income tax expense in the 2025 income statement, in EUR millions?
+  expect: {metric: income_tax_expense, year: 2025}
+
+- id: adidas-rd
+  company: adidas
+  kind: notes_lookup
+  question: How much did adidas expense for research and development in 2025, in EUR millions?
+  expect: {metric: rd_expense, year: 2025}
+
+- id: adidas-equity
+  company: adidas
+  kind: lookup
+  question: What was adidas' total equity at 31 December 2024, in EUR millions?
+  expect: {metric: total_equity, year: 2024}
+
+- id: adidas-ic
+  company: adidas
+  kind: calculation
+  question: What was adidas' invested capital at the end of 2025 (equity plus financial debt plus lease liabilities minus cash), in EUR millions?
+  expect: {calc: invested_capital, year: 2025}
+
+- id: adidas-eva-2024
+  company: adidas
+  kind: calculation
+  question: What was adidas' EVA in 2024, in EUR millions?
+  expect: {calc: eva, year: 2024}
+
+- id: adidas-scenario-margin
+  company: adidas
+  kind: scenario
+  question: How much higher would adidas' 2025 EVA be, in EUR millions, with an EBIT margin 1 percentage point higher?
+  expect: {scenario: {ebit_margin_change_pp: 1}, year: 2025}
+
+- id: hm-revenue-change
+  company: heidelberg_materials
+  kind: multi_step
+  question: By how many EUR millions did Heidelberg Materials' revenue change from 2024 to 2025?
+  expect: {change: revenue}
+
+- id: hm-cash
+  company: heidelberg_materials
+  kind: lookup
+  question: What were Heidelberg Materials' cash and cash equivalents at the end of 2025, in EUR millions?
+  expect: {metric: cash, year: 2025}
+
+- id: hm-rd
+  company: heidelberg_materials
+  kind: notes_lookup
+  question: How much research and development spending did Heidelberg Materials recognise as an expense in 2025, in EUR millions?
+  expect: {metric: rd_expense, year: 2025}
+
+- id: hm-wacc
+  company: heidelberg_materials
+  kind: calculation
+  question: What WACC does this project use for Heidelberg Materials in 2025, in percent?
+  expect: {calc: wacc, year: 2025}
+
+- id: hm-roic-2024
+  company: heidelberg_materials
+  kind: calculation
+  question: What was Heidelberg Materials' ROIC in 2024 under this project's method, in percent?
+  expect: {calc: roic, year: 2024}
+
+- id: hm-scenario-capital
+  company: heidelberg_materials
+  kind: scenario
+  question: By how many EUR millions would Heidelberg Materials' 2025 EVA change if invested capital were 10 percent lower?
+  expect: {scenario: {invested_capital_change_pct: -10}, year: 2025}
+
+- id: hm-nopat
+  company: heidelberg_materials
+  kind: calculation
+  question: What was Heidelberg Materials' NOPAT in 2025 under this project's method, in EUR millions?
+  expect: {calc: nopat, year: 2025}
