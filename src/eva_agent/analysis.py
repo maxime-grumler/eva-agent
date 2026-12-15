@@ -92,6 +92,8 @@ class YearAnalysis:
     nopat: float
     invested_capital_closing: float
     """Adjusted capital at the end of the year."""
+    reported_capital_closing: float
+    """Equity + financial debt + leases - excess cash at the end of the year."""
     capital_base: float
     """Adjusted capital the year is charged for (average of opening and closing if possible)."""
     capital_basis: str
@@ -289,6 +291,7 @@ def analyze(
                 adjusted_ebit=ebit - one_off(year) + (rd_adj.pre_tax_addback if rd_adj else 0.0),
                 nopat=n,
                 invested_capital_closing=closing_adjusted,
+                reported_capital_closing=closing[0],
                 capital_base=c,
                 capital_basis=basis,
                 beta=relever_beta(beta_u, de, tax),

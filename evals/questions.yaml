@@ -83,7 +83,7 @@
   company: adidas
   kind: calculation
   question: What was adidas' invested capital at the end of 2025 (equity plus financial debt plus lease liabilities minus cash), in EUR millions?
-  expect: {calc: invested_capital, year: 2025}
+  expect: {calc: invested_capital_reported, year: 2025}
 
 - id: adidas-eva-2024
   company: adidas

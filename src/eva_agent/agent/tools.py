@@ -85,7 +85,7 @@ class Tools:
                 "description": (
                     "Search a company's annual report. Returns the best matching passages with "
                     "page numbers. Use it for qualitative questions and to check context; use "
-                    "get_metric for the ten standard input values."
+                    "get_metric for the standard input values."
                 ),
                 "input_schema": _schema(
                     {

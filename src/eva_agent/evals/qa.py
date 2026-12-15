@@ -60,6 +60,7 @@ def _calc(analysis, year: int, calc: str) -> float:
         "eva_reported": lambda: y.reported.eva,
         "nopat": lambda: y.nopat,
         "invested_capital": lambda: y.invested_capital_closing,
+        "invested_capital_reported": lambda: y.reported_capital_closing,
         "momentum": lambda: analysis.momentum * 100,
         "growth_share": lambda: y.market.growth_share * 100,
     }[calc]()
