@@ -1,6 +1,7 @@
 """Write a parsed report into Postgres, and read it back for search."""
 
 import hashlib
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -73,15 +74,104 @@ class SearchHit:
     score: float
 
 
-def search(conn: psycopg.Connection, company: str, query: str, k: int = 8) -> list[SearchHit]:
-    """Cosine similarity search over the chunks of the company's latest report."""
-    report_id = latest_report_id(conn, company)
-    rows = conn.execute(
-        "SELECT page, section, kind, content, 1 - (embedding <=> %s) AS score"
-        " FROM chunks WHERE report_id = %s ORDER BY embedding <=> %s LIMIT %s",
-        (embed_query(query), report_id, embed_query(query), k),
+_STOPWORDS = {
+    "the",
+    "and",
+    "for",
+    "from",
+    "with",
+    "this",
+    "that",
+    "are",
+    "was",
+    "were",
+    "not",
+    "including",
+    "plus",
+    "only",
+    "also",
+    "into",
+    "its",
+    "their",
+    "which",
+    "what",
+    "how",
+    "than",
+    "then",
+}
+
+
+def _words(text: str) -> list[str]:
+    words = []
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9]{1,}", text.lower()):
+        if w not in _STOPWORDS and w not in words:
+            words.append(w)
+    return words
+
+
+def phrases_query(phrases: list[str]) -> str:
+    """OR of AND-phrases: ["Lease liabilities", "R&D"] -> "(lease & liabilities) | (r & d)"."""
+    parts = []
+    for phrase in phrases:
+        kept = _words(phrase)
+        # Drop phrases that lose words to tokenization ("R&D expenses" would become just
+        # "expenses" and match half the report).
+        tokens = [t for t in re.findall(r"[A-Za-z0-9]+", phrase.lower()) if t not in _STOPWORDS]
+        if kept and len(kept) == len(tokens):
+            parts.append(" & ".join(kept))
+    return " | ".join(f"({p})" for p in parts)
+
+
+def _fulltext(conn: psycopg.Connection, report_id: int, sql_query: str, fn: str, pool: int) -> list:
+    return conn.execute(
+        f"SELECT id FROM chunks WHERE report_id = %s AND tsv @@ {fn}('english', %s)"
+        f" ORDER BY ts_rank_cd(tsv, {fn}('english', %s), 32) DESC LIMIT %s",
+        (report_id, sql_query, sql_query, pool),
     ).fetchall()
-    return [SearchHit(*r) for r in rows]
+
+
+def search(
+    conn: psycopg.Connection,
+    company: str,
+    query: str,
+    k: int = 8,
+    pool: int = 50,
+    keywords: list[str] | None = None,
+) -> list[SearchHit]:
+    """Hybrid search: vector similarity and full-text rank, merged by reciprocal rank fusion.
+
+    Dense embeddings find paraphrases; keywords find a term that appears once inside a
+    paragraph about something else (Heidelberg Materials states its R&D expense in a note on
+    intangible assets, which pure vector search ranks below 20 other chunks).
+
+    `keywords`: phrases that must appear (any of them). Without it, all words of the query
+    must appear; if nothing matches, any word may.
+    """
+    report_id = latest_report_id(conn, company)
+    dense = conn.execute(
+        "SELECT id FROM chunks WHERE report_id = %s ORDER BY embedding <=> %s LIMIT %s",
+        (report_id, embed_query(query), pool),
+    ).fetchall()
+    if keywords:
+        sparse = _fulltext(conn, report_id, phrases_query(keywords), "to_tsquery", pool)
+    else:
+        sparse = _fulltext(conn, report_id, query, "websearch_to_tsquery", pool)
+        if not sparse and _words(query):
+            sparse = _fulltext(conn, report_id, " | ".join(_words(query)), "to_tsquery", pool)
+    scores: dict[int, float] = {}
+    for ranking in (dense, sparse):
+        for rank, (chunk_id,) in enumerate(ranking):
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (60 + rank)
+    top = sorted(scores, key=scores.get, reverse=True)[:k]
+    if not top:
+        return []
+    rows = {
+        r[0]: r[1:]
+        for r in conn.execute(
+            "SELECT id, page, section, kind, content FROM chunks WHERE id = ANY(%s)", (top,)
+        ).fetchall()
+    }
+    return [SearchHit(*rows[i], score=scores[i]) for i in top]
 
 
 def page_text(conn: psycopg.Connection, company: str, page: int) -> str:

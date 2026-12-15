@@ -81,14 +81,20 @@ class Report:
 # --- text cleanup ---------------------------------------------------------------------
 
 
+_LINE_BREAK_HYPHEN = re.compile(r"(?<=[a-z])[-\u00ad]\n(?=[a-z])")
+
+
 def clean_page_text(text: str) -> str:
-    """Drop the repeated navigation header that ends with the "211/327" page marker."""
+    """Drop the repeated navigation header that ends with the "211/327" page marker and join
+    words split by a hyphen at a line break ("develop-\nment" -> "development"), so keyword
+    search and quote checks see whole words."""
     lines = text.splitlines()
     for i, line in enumerate(lines[:40]):
         if _PAGE_MARKER.match(line):
             lines = lines[i + 1 :]
             break
-    return "\n".join(line.rstrip() for line in lines).strip()
+    text = "\n".join(line.rstrip() for line in lines).strip()
+    return _LINE_BREAK_HYPHEN.sub("", text)
 
 
 def section_for_pages(toc: list[list], page_count: int) -> list[str]:

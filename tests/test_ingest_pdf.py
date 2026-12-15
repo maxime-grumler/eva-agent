@@ -212,3 +212,13 @@ def test_statement_pages_other_layouts(file, expected):
     from eva_agent.ingest.pdf import find_statement_pages
 
     assert find_statement_pages(pymupdf.open(RAW / file)) == expected
+
+
+def test_clean_page_text_joins_hyphenated_line_breaks():
+    from eva_agent.ingest.pdf import clean_page_text
+
+    text = "Spending on research and develop-\nment of €119.8 million\nnon-\nCurrent stays"
+    assert (
+        clean_page_text(text)
+        == "Spending on research and development of €119.8 million\nnon-\nCurrent stays"
+    )

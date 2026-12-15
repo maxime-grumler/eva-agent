@@ -37,7 +37,7 @@ metrics:
       Research and development expense recognised in profit or loss (not total R&D spending
       including capitalised development costs). From the income statement or, if not shown
       there, from the notes or the management report.
-    labels: [Research and development, Forschung und Entwicklung]
+    labels: [Research and development expenses, R&D expenses, Research and development, Forschung und Entwicklung]
 
   total_assets:
     statement: balance_sheet
