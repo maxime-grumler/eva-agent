@@ -60,8 +60,8 @@ Measured, not estimated. Full details and caveats: [`docs/evaluation.md`](docs/e
 |---|---|---|
 | Extraction of 96 values (12 metrics × 2 years × 4 companies) | **96 / 96 correct**, 0 false alarms | Every number the model read was right, including the company it was not built on. |
 | Injected errors (542 broken values, no AI) | **80 % caught** | Wrong units, wrong pages and invented quotes are caught. A number from the wrong line, or a sum with a part missing, is never caught. |
-| 20 questions, first version | Agent **18 / 20**, plain RAG **5 / 20** | The agent with calculation tools answers reliably; a model on its own does not combine numbers. |
-| 32 questions, second version with a fairer RAG baseline | not measured yet | Requests are exported; the run is pending. |
+| 32 questions, against a fair RAG baseline | Agent **31 / 32**, plain RAG **17 / 32** | Given the full statements, a model alone answers simple questions. It fails when the method needs numbers from the notes, or across companies. |
+| 12 new, harder questions only | Agent **12 / 12**, plain RAG **4 / 12** | Comparisons, break-even margins, growth value: the gap is largest where several steps meet. |
 
 **Held-out company.** Beiersdorf was added after the first evaluation. Extraction and page
 selection were not tuned on it, but the PDF parser needed one fix and two method choices were

@@ -74,8 +74,40 @@ across companies, break-even margins, EVA Momentum, future growth value, single 
 steps, and four on the held-out company. Expected answers are computed by the same finance code
 from the gold values.
 
-**v2 result:** not measured yet. The requests are exported (`uv run eva offline-export`), but
-the run was postponed: the 32 RAG requests alone are about 1.2 MB of text.
+**Second evaluation (v2, 15 Dec 2026, Claude Opus 5.5, offline mode, 32 questions).** Full table
+and every wrong answer: [`data/results/eval_qa.md`](../data/results/eval_qa.md).
+
+| | Questions from v1 (20) | New questions (12) | All (32) |
+|---|---:|---:|---:|
+| Plain RAG, stronger baseline | 13/20 | 4/12 | 17/32 |
+| Agent with tools | 19/20 | 12/12 | 31/32 |
+
+By question type (correct / asked):
+
+| | lookup | notes lookup | calculation | scenario | multi-step | comparison | goal seek | valuation | held out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plain RAG | 4/4 | 2/4 | 4/8 | 1/3 | 2/2 | 0/2 | 1/2 | 1/3 | 2/4 |
+| Agent | 4/4 | 4/4 | 7/8 | 3/3 | 2/2 | 2/2 | 2/2 | 3/3 | 4/4 |
+
+What the numbers say:
+
+- **A fairer baseline closes much of the gap on simple questions.** With the full statement pages,
+  plain RAG went from 5/20 to 13/20 on the same questions, and now also gets the "change"
+  questions right. So about half of the v1 gap was retrieval, not reasoning.
+- **It still fails where the method needs numbers from the notes.** Financial debt without
+  leases, lease liabilities and non-operating investments are in the notes, not in the
+  statements. Without them the model either says "not available" (6 of SAP's 10 questions) or
+  builds its own capital definition, which lands close but outside the tolerance (Beiersdorf
+  ROIC 19.4 % instead of 19.65 %, Heidelberg Materials future growth share 34.1 % instead of
+  33.7 %). The comparison across all four companies failed for that reason.
+- **The agent's one miss is a missing tool, again.** adidas-ic asks for capital *before*
+  adjustments; no tool returns that figure, so the agent gave the adjusted 9,943 instead of
+  10,062 and flagged its doubt in the answer. A field for reported capital in `calculate_eva`
+  would close it.
+- **Caveats.** The new tools (`compare_companies`, `breakeven_margin`, `calculate_change`) were
+  added after v1, knowing which questions failed, so the agent's v1-question score is no longer
+  a blind number. RAG answers were written by three subagents, one per group of companies,
+  each told to treat every question on its own.
 
 ## 4. Held-out company: how blind is Beiersdorf?
 
