@@ -1,6 +1,6 @@
 # The 10 metrics extracted from each report. See docs/methodology.md, section 2.
 #
-# statement:    where the value is expected
+# statement:    where the value is expected (income_statement, balance_sheet or notes)
 # sign:         how the value is stored (expenses are stored as positive numbers)
 # definition:   what counts, written for the extraction prompt
 # labels:       typical IFRS line-item names; the real label in a given report may differ
@@ -49,13 +49,16 @@ metrics:
     labels: [Total equity, Eigenkapital gesamt]
 
   financial_debt:
-    statement: balance_sheet
+    statement: notes
     sign: positive
-    definition: Interest-bearing financial liabilities (bonds, loans, commercial paper), current plus non-current, excluding lease liabilities.
+    definition: >-
+      Interest-bearing financial liabilities (bonds, loans, commercial paper), current plus
+      non-current, excluding lease liabilities and derivatives. Balance sheet lines called
+      "financial liabilities" often include lease liabilities, so take this from the notes.
     labels: [Financial liabilities, Borrowings, Financial debt, Finanzschulden]
 
   lease_liabilities:
-    statement: balance_sheet
+    statement: notes
     sign: positive
     definition: IFRS 16 lease liabilities, current plus non-current.
     labels: [Lease liabilities, Leasingverbindlichkeiten]

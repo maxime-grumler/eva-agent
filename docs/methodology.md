@@ -28,8 +28,8 @@ All taken from the IFRS consolidated statements, for the current year and the pr
 | R&D expense | Income statement | Optional R&D adjustment |
 | Total assets | Balance sheet | Validation (balance check, scale check) |
 | Total equity | Balance sheet | IC |
-| Financial debt | Balance sheet / notes | IC |
-| Lease liabilities | Balance sheet / notes | IC |
+| Financial debt | Notes | IC |
+| Lease liabilities | Notes | IC |
 | Cash and cash equivalents | Balance sheet | IC |
 
 Exact line-item definitions are in `config/metrics.yaml`.
@@ -49,6 +49,11 @@ difference is large and worth showing as a sensitivity.
 
 **IFRS 16 leases are debt.** Lease liabilities are added to IC. This is consistent with EBIT under
 IFRS 16, which contains depreciation of right-of-use assets but not the lease interest.
+
+**No double counting of leases.** Balance sheets often show one line "financial liabilities"
+that already contains lease liabilities and derivatives. SAP is an example: Note (D.5) reports
+lease liabilities as a share of current and non-current financial liabilities. So financial debt
+is taken from the notes, excluding leases, and lease liabilities are added separately.
 
 **All cash is excess cash by default.** Cash and cash equivalents are deducted. Short-term
 investments are not extracted and so stay in IC, which understates ROIC slightly (conservative).

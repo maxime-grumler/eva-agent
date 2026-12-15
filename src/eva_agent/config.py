@@ -72,7 +72,7 @@ class CompanyConfig(BaseModel):
 
 
 class MetricDefinition(BaseModel):
-    statement: Literal["income_statement", "balance_sheet"]
+    statement: Literal["income_statement", "balance_sheet", "notes"]
     sign: Literal["positive", "signed", "expense_positive"]
     definition: str
     labels: list[str]
