@@ -2,133 +2,138 @@
 
 [![CI](https://github.com/maxime-grumler/eva-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/maxime-grumler/eva-agent/actions/workflows/ci.yml)
 
-An AI agent that reads annual reports and answers one question: **does this company earn more
-than its capital costs?** It finds the numbers in the report, proves where each one comes from,
-and calculates **ROIC** and **Economic Value Added (EVA)** for SAP, adidas, Heidelberg Materials
-and Beiersdorf (fiscal years 2025 and 2024).
+**An AI agent that reads a company's annual report and tells you whether the company really
+creates value.**
 
-**The one rule:** the AI reads and quotes. It never does the math. Every calculation is plain,
-tested Python, and every number can be traced to a page and a sentence in the report.
+It does this for SAP, adidas, Heidelberg Materials and Beiersdorf. The AI finds and quotes the
+numbers. Plain Python does all the math. Every number can be traced back to a page in the report.
 
-## The project in one minute
+---
 
-- **The problem.** An annual report has 350 pages. The handful of numbers an EVA analysis needs
-  are spread over the income statement, the balance sheet and the notes, sometimes split into
-  parts, sometimes with a trap (two lines both called "Income taxes").
-- **What the agent does.** It picks about 36 relevant pages, asks the model for 12 numbers per
-  year *as printed* with page and quote, and lets Python check every quote against the page
-  before a number is used.
-- **What comes out.** One page per company: ROIC against the cost of capital, EVA, a bridge from
-  reported to adjusted EVA, what the share price assumes about growth, and every input with its
-  quote ([example: SAP](reports/gold/sap.md)).
-- **How good it is.** 96 of 96 numbers extracted correctly, on four companies. Validation catches
-  80 % of deliberately injected errors, and two kinds of error not at all. Details below.
+## The idea in 30 seconds
 
-## Results at a glance
+A company can show a profit and still destroy value. Why? Because the money it works with is not
+free. Shareholders and banks expect a return on it, like rent.
+
+**Economic Value Added (EVA)** is what is left after paying that rent:
+
+![EVA explained with SAP 2025: profit after tax minus a fair return on capital](docs/figures/eva_explained.png)
+
+> SAP earned 7.1 billion euros from its operations in 2025. Its investors expect about 4.5
+> billion on the 52.5 billion they provided. What is left, **2.6 billion, is real value created.**
+
+Calculating this by hand means digging through 350 pages per company. This project lets an AI
+agent do the digging, and makes sure it cannot make anything up.
+
+---
+
+## What the agent does
+
+```mermaid
+flowchart LR
+    A["📄 Annual report<br/>350 pages"] --> B["🔎 Find<br/>the 36 pages<br/>that matter"]
+    B --> C["🤖 AI reads<br/>12 numbers per year<br/>with page and quote"]
+    C --> D["✅ Python checks<br/>every quote<br/>against the page"]
+    D --> E["🧮 Python calculates<br/>ROIC, EVA,<br/>scenarios"]
+    E --> F["📝 One-page memo<br/>per company"]
+    E --> G["💬 Agent answers<br/>questions with<br/>tools only"]
+```
+
+| Step | Who does it | Why |
+|---|---|---|
+| Read and quote numbers | AI | Good at finding things in long documents |
+| Check every quote | Python | A number without proof is thrown away |
+| All calculations | Python | AI is unreliable at math, Python is not |
+
+---
+
+## Results
+
+### Who creates value?
 
 ![ROIC against WACC for the four companies, 2025](docs/figures/roic_vs_wacc.png)
 
-*Adjusted ROIC (blue) against the cost of capital (WACC, ring) in 2025. The gap between the two
-is the return above what investors require; multiplied by the capital it gives EVA.*
+The **blue dot** is what the company earns on its capital. The **ring** is what its investors
+expect. The further blue is to the right of the ring, the more value is created.
 
-| Company | ROIC 2025 | WACC | EVA 2025 (€m) | EVA 2024 (€m) | In plain words |
-|---|---:|---:|---:|---:|---|
-| Beiersdorf | 19.7 % | 6.9 % | +627 | +641 | Earns almost three times its cost of capital on a small capital base. |
-| adidas | 16.6 % | 9.1 % | +698 | +179 | Back to strong value creation after the weak years. |
-| SAP | 13.5 % | 8.5 % | +2,629 | +1,291 | Largest value creator; looked negative in 2024 only because of a one-off restructuring. |
-| Heidelberg Materials | 10.0 % | 8.3 % | +432 | +336 | Earns its capital costs, but with a thin margin of safety. |
+| Company | In plain words |
+|---|---|
+| **Beiersdorf** | Earns almost three times what its capital costs. A very efficient business. |
+| **adidas** | Strong again in 2025, after a weak 2024. |
+| **SAP** | The largest value creator in euros: 2.6 billion. |
+| **Heidelberg Materials** | Earns its capital costs, but only just. Little room for error. |
 
-Adjusted figures from the hand-checked inputs ([`reports/gold`](reports/gold)); the extracted
-inputs give exactly the same results ([`reports/extraction`](reports/extraction)).
+### Why the numbers in the report are not enough
 
-**Three things the analysis shows:**
+Reported figures can tell the wrong story. SAP's EVA for 2024 looks negative, but mostly because
+of a one-time restructuring. The project corrects for this the way Stern Stewart's EVA does, and
+shows every correction as its own step:
 
-1. **Adjustments change the story.** SAP's reported EVA for 2024 is −769 million. Most of that is
-   a EUR 3.1 billion restructuring charge shown on its own line. Treated as a one-off, EVA is
-   +1,291 million. Each adjustment is shown as a separate step in every memo, so it can be
-   challenged on its own.
-2. **Capital must match profit.** Beiersdorf holds EUR 3.1 billion of securities whose income is
-   not in operating profit. Left in capital, ROIC is 12.3 %; taken out, it is 19.7 %.
-3. **The market prices growth very differently.** 67 % of SAP's enterprise value is future
-   growth value (value beyond today's EVA continued forever). For Beiersdorf it is 13 %.
+![From reported to adjusted EVA, SAP 2024](docs/figures/eva_bridge.png)
+
+> **Reported:** SAP destroyed 769 million euros of value in 2024.
+> **Adjusted:** SAP created 1.3 billion. The difference is a 3.1 billion restructuring charge
+> that will not come back every year.
+
+### What does the stock market expect?
+
+![Share of enterprise value from today's EVA and from expected growth](docs/figures/market_split.png)
+
+Part of a company's value is explained by what it earns today (blue). The rest is a bet on
+growth (orange). **Two thirds of SAP's value is a bet on growth. Beiersdorf's price is almost
+fully covered by today's earnings.**
+
+All memos, one page per company: [`reports/gold`](reports/gold) ([SAP example](reports/gold/sap.md)).
+
+---
 
 ## How good is the AI?
 
-Measured, not estimated. Full details and caveats: [`docs/evaluation.md`](docs/evaluation.md).
+![Correct answers of eva-agent against a model on its own](docs/figures/ai_results.png)
 
-| Test | Result | In plain words |
-|---|---|---|
-| Extraction of 96 values (12 metrics × 2 years × 4 companies) | **96 / 96 correct**, 0 false alarms | Every number the model read was right, including the company it was not built on. |
-| Injected errors (542 broken values, no AI) | **80 % caught** | Wrong units, wrong pages and invented quotes are caught. A number from the wrong line, or a sum with a part missing, is never caught. |
-| 32 questions, against a fair RAG baseline | Agent **31 / 32**, plain RAG **17 / 32** | Given the full statements, a model alone answers simple questions. It fails when the method needs numbers from the notes, or across companies. |
-| 12 new, harder questions only | Agent **12 / 12**, plain RAG **4 / 12** | Comparisons, break-even margins, growth value: the gap is largest where several steps meet. |
+- **Reading numbers: 96 out of 96 correct.** Including Beiersdorf, a company added later to test
+  the pipeline on a report it was not built on.
+- **Answering questions: 31 out of 32 with tools.** The same model on its own, even with the full
+  financial statements in front of it, gets 17 out of 32.
+- **Honest weak spot:** if the AI took a number from the wrong line of a table, the checks would
+  not notice. This was found by breaking 542 numbers on purpose: 80 % of the errors are caught,
+  wrong lines never.
 
-**Held-out company.** Beiersdorf was added after the first evaluation. Extraction and page
-selection were not tuned on it, but the PDF parser needed one fix and two method choices were
-made after reading its report. That is written down in
-[`docs/evaluation.md`](docs/evaluation.md#4-held-out-company-how-blind-is-beiersdorf).
+Everything about how this was measured, and what it does not show:
+[`docs/evaluation.md`](docs/evaluation.md).
 
-## How it works
+---
 
-```
- annual report (PDF, ~350 pages)
-        │
-        ▼
- ┌──────────────┐   page text and statement rows, page numbers kept
- │ 1. Ingest    │   stored in Postgres with local embeddings (pgvector)
- └──────┬───────┘
-        ▼
- ┌──────────────┐   statement pages + best search hits for each metric
- │ 2. Select    │   → about 36 pages instead of 350
- └──────┬───────┘
-        ▼
- ┌──────────────┐   the model returns each number as printed,
- │ 3. Extract   │   with page and verbatim quote (JSON schema)          ← AI
- └──────┬───────┘
-        ▼
- ┌──────────────┐   quote on the page? number in the quote? right year,
- │ 4. Validate  │   right statement, right unit, plausible? then sum parts
- └──────┬───────┘
-        ▼
- ┌──────────────┐   NOPAT, capital, WACC, ROIC, EVA, adjustments,
- │ 5. Calculate │   momentum, MVA, scenarios — plain tested Python
- └──────┬───────┘
-        ├──────────────►  memo: one page per company
-        └──────────────►  agent: answers questions with tools only          ← AI
-```
-
-The agent has seven tools (search the report, get a validated number, calculate EVA, run a
-scenario, compare companies, break-even margin, change between years). It cannot
-calculate anything itself.
-
-| Step | Code |
-|---|---|
-| Parse PDFs, find the statements | [`ingest/pdf.py`](src/eva_agent/ingest/pdf.py) |
-| Chunks, embeddings, hybrid search | [`ingest/`](src/eva_agent/ingest), [`db/schema.sql`](src/eva_agent/db/schema.sql) |
-| Extraction and validation | [`extract/`](src/eva_agent/extract) |
-| Finance | [`finance/`](src/eva_agent/finance), [`analysis.py`](src/eva_agent/analysis.py) |
-| Agent and RAG baseline | [`agent/`](src/eva_agent/agent) |
-| Evaluation | [`evals/`](src/eva_agent/evals), [`evals/questions.yaml`](evals/questions.yaml), [`data/gold/`](data/gold) |
-
-Further reading: the method and every choice in it ([`docs/methodology.md`](docs/methodology.md)),
-engineering decisions ([`docs/decisions.md`](docs/decisions.md)), assumptions with sources
-([`config/assumptions.yaml`](config/assumptions.yaml)).
-
-## Glossary
+## Words used here
 
 | Term | Meaning |
 |---|---|
-| **NOPAT** | Net operating profit after taxes: operating profit (EBIT) minus the tax on it. What the business earns before paying its lenders. |
-| **Invested capital** | The money investors have put into the operating business: equity plus debt plus leases, minus cash and financial investments. |
-| **ROIC** | Return on invested capital: NOPAT divided by invested capital. |
-| **WACC** | Weighted average cost of capital: the return shareholders and lenders require, built here from market data with sources. |
-| **EVA** | Economic Value Added: NOPAT minus WACC × capital. Positive means the company earns more than its capital costs. |
-| **Reported / adjusted** | Reported uses the IFRS figures as printed. Adjusted removes one-offs, capitalizes R&D and removes financial investments, as in Stern Stewart's EVA. |
-| **EVA Momentum** | Change in EVA from one year to the next, divided by last year's revenue. A growth measure for value. |
-| **MVA** | Market Value Added: what the market pays for the company above the capital invested. |
-| **Future growth value** | The part of the company's value that needs EVA to grow; the rest is today's EVA continued forever. |
+| **NOPAT** | Operating profit after tax. What the business earns before paying its lenders. |
+| **Capital** | The money investors have put into the business: equity plus debt, minus spare cash and financial investments. |
+| **ROIC** | Return on capital: NOPAT ÷ capital. |
+| **WACC** | Cost of capital: the return investors expect. Built here from market data, every input with a source. |
+| **EVA** | NOPAT − WACC × capital. Above zero means value is created. |
+| **Adjusted** | Corrected for one-offs, R&D treated as an investment, financial investments removed. |
+| **EVA Momentum** | How much EVA grew, relative to revenue. |
+| **MVA** | What the market pays for a company above the capital invested in it. |
 
-## Setup
+---
+
+## Where to look next
+
+| If you want to see… | Go to |
+|---|---|
+| A finished analysis | [`reports/gold/sap.md`](reports/gold/sap.md) |
+| How every number is calculated, and why | [`docs/methodology.md`](docs/methodology.md) |
+| Why the project is built this way | [`docs/decisions.md`](docs/decisions.md) |
+| How the AI was tested | [`docs/evaluation.md`](docs/evaluation.md) |
+| The hand-checked reference numbers | [`data/gold`](data/gold) |
+| The code | [`src/eva_agent`](src/eva_agent): `ingest/` reading PDFs, `extract/` AI and checks, `finance/` the math, `agent/` the agent |
+
+---
+
+<details>
+<summary><b>Run it yourself</b></summary>
 
 Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and Postgres with pgvector.
 
@@ -158,32 +163,31 @@ Annual reports are not in the repository. Download them to `data/raw/` under the
 | Beiersdorf | `Beiersdorf-Annual-Report-2025.pdf` | [PDF](https://reports.beiersdorf.com/annual-report/2025/_assets/downloads/entire-beiersdorf-ar25.pdf) |
 | Beiersdorf | `Beiersdorf-Annual-Report-2024.pdf` | [PDF](https://reports.beiersdorf.com/annual-report/2024/_assets/downloads/entire-beiersdorf-ar24.pdf) |
 
-The 2025 reports are analyzed; the older ones are only needed by the tests that check the
-prior-year values in [`data/gold/history.csv`](data/gold/history.csv) against their pages.
+The 2025 reports are analyzed; the older ones are only needed for the prior-year values in
+[`data/gold/history.csv`](data/gold/history.csv) and the tests that check them.
 
-Commands that need no AI:
+Without AI:
 
 ```bash
 uv run eva ingest                          # parse, embed, store (a few minutes)
 uv run eva analyze --source gold           # ROIC and EVA from the hand-checked inputs
 uv run eva memo --source gold              # memos to reports/gold
-uv run eva eval-faults                     # inject errors, measure what validation catches
+uv run eva eval-faults                     # break numbers on purpose, measure what the checks catch
+uv run python scripts/make_figures.py      # redraw the figures in this README
 ```
 
-Commands that call Claude need credentials: `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`
-(see `.env.example`; `.env` is git-ignored). They cost money and print their cost.
+With Claude (needs `ant auth login`, or `ANTHROPIC_API_KEY` in `.env`, which is git-ignored;
+these commands cost money and print their cost):
 
 ```bash
-uv run eva extract                         # extraction + validation, all companies
-uv run eva eval-extraction                 # score against gold (no API call)
-uv run eva memo                            # memos from the extracted values
+uv run eva extract                         # AI extraction + checks, all companies
+uv run eva eval-extraction                 # score against the reference numbers
 uv run eva ask "Did adidas create value in 2025?"
-uv run eva ask "What was SAP's ROIC in 2025?" --rag --company sap
 uv run eva eval-qa                         # all questions, plain RAG and agent
 ```
 
-Without an API key, any model can answer the exported requests. This is how the evaluation in
-this repository was run, with Claude Code subagents that had no access to the gold values:
+Without an API key, any model can answer exported requests. The evaluation in this repository
+was run this way, with Claude Code subagents that could not see the reference numbers:
 
 ```bash
 uv run eva offline-export                  # requests to data/offline/
@@ -194,11 +198,16 @@ uv run eva offline-import qa --model "<model name>"
 
 The model is `claude-opus-5-5` by default; set `EVA_MODEL` and `EVA_EFFORT` to compare others.
 
-## Limitations
+</details>
 
-- Four companies and 96 values: a small sample. 100 % here is no promise for the next report.
-- Three EVA adjustments, not Stern Stewart's full set; one WACC per group from industry data.
-- Validation does not catch a number from the wrong line or a sum with a missing part.
-- Cost and latency are not measured, because the evaluation ran in offline mode.
+<details>
+<summary><b>Limitations</b></summary>
+
+- Four companies and 96 numbers are a small sample. 100 % here is no promise for the next report.
+- Three EVA adjustments, not Stern Stewart's full set; one cost of capital per group.
+- The checks do not catch a number from the wrong line or a sum with a missing part.
+- Cost and speed of the AI are not measured, because the evaluation ran in offline mode.
 
 Full list: [methodology, section 9](docs/methodology.md#9-known-limitations).
+
+</details>
