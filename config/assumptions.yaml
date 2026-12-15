@@ -50,3 +50,79 @@ companies:
         enabled: false
         useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
+
+  adidas:
+    name: adidas AG
+    report_file: adidas-Annual-Report-2025.pdf
+    currency: EUR
+    scale: millions
+    fiscal_years: [2025, 2024]
+    valuation_date: 2025-12-31
+
+    tax:
+      method: effective
+      statutory_rate:
+        value: null
+        source: null
+        note: Applicable tax rate from the tax reconciliation note (used as sensitivity).
+
+    wacc:
+      risk_free_rate:
+        value: null
+        source: null
+      market_risk_premium:
+        value: null
+        source: null
+      beta:
+        value: null
+        source: null
+      cost_of_debt_pre_tax:
+        value: null
+        source: null
+      debt_weight:
+        value: null
+        source: null
+
+    adjustments:
+      rd_capitalization:
+        enabled: false
+        useful_life_years: 3
+      operating_cash_share_of_revenue: 0.0
+
+  heidelberg_materials:
+    name: Heidelberg Materials AG
+    report_file: Heidelberg-Materials-ASR-2025.pdf
+    currency: EUR
+    scale: millions
+    fiscal_years: [2025, 2024]
+    valuation_date: 2025-12-31
+
+    tax:
+      method: effective
+      statutory_rate:
+        value: null
+        source: null
+        note: Applicable tax rate from the tax reconciliation note (used as sensitivity).
+
+    wacc:
+      risk_free_rate:
+        value: null
+        source: null
+      market_risk_premium:
+        value: null
+        source: null
+      beta:
+        value: null
+        source: null
+      cost_of_debt_pre_tax:
+        value: null
+        source: null
+      debt_weight:
+        value: null
+        source: null
+
+    adjustments:
+      rd_capitalization:
+        enabled: false
+        useful_life_years: 3
+      operating_cash_share_of_revenue: 0.0

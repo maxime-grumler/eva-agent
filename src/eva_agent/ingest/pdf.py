@@ -21,6 +21,10 @@ _NUMBER = re.compile(r"^\(?[–\-−]?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?%?$")
 _YEAR = re.compile(r"^(19|20)\d{2}$")
 _NOTE_REF = re.compile(r"^\(?[A-Z]\.\d+\)?,?$")
 _PAGE_MARKER = re.compile(r"^\s*\d+\s*/\s*\d+\s*$")
+# Change columns next to the values: "(34.1%)", "0.8pp", "+5%", "n.a."
+_CHANGE = re.compile(r"^\(?[–\-−+]?\d+(?:\.\d+)?(?:%|pp)\)?$|^n\.a\.$")
+# Note references without brackets, as in "Net sales 36" or "Revenue 7.1" or "09, 12,"
+_NOTE_NUMBER = re.compile(r"^\d{1,2}(?:\.\d{1,2})?,?$")
 
 
 def parse_number(token: str) -> float | None:
@@ -123,37 +127,63 @@ def _lines(page: pymupdf.Page, y_tolerance: float = 3.0) -> list[list[tuple]]:
 
 def _year_header(line: list[tuple]) -> dict[int, float] | None:
     """If the line is a column header like "Notes 2025 2024 2023", return year -> x center."""
+    for w in line:
+        value = parse_number(w[4])
+        is_day = value is not None and w[4].isdigit() and 1 <= value <= 31  # "31 Dec. 2025"
+        if value is not None and not _YEAR.match(w[4]) and not is_day:
+            return None
     years = {int(w[4]): (w[0] + w[2]) / 2 for w in line if _YEAR.match(w[4])}
     return years if len(years) >= 2 else None
 
 
-def extract_statement_rows(page: pymupdf.Page, page_number: int) -> list[StatementRow]:
-    """Rebuild table rows (label, notes, value per year) from word positions.
+def _segments(lines: list[list[tuple]]) -> list[tuple[float, float]]:
+    """Split the page into side-by-side tables.
 
-    Only lines below a year header are used. Each number goes to the year column whose
-    header is closest in x. Lines without numbers are kept as label prefixes when the next
-    line continues the label in lower case (wrapped labels).
+    Some reports print two statements next to each other (for example the income statement
+    and the statement of comprehensive income). Then the header line repeats the years, and
+    each repetition starts a new table to the right.
     """
+    best: list[tuple] = []
+    for line in lines:
+        year_words = [w for w in line if _YEAR.match(w[4])]
+        if _year_header(line) and len(year_words) > len(best):
+            best = year_words
+    bounds: list[tuple[float, float]] = []
+    start, seen, last_right = 0.0, set(), 0.0
+    for w in sorted(best, key=lambda w: w[0]):
+        if w[4] in seen:
+            bounds.append((start, last_right + 15))
+            start, seen = last_right + 15, set()
+        seen.add(w[4])
+        last_right = w[2]
+    bounds.append((start, float("inf")))
+    return bounds
+
+
+def _rows_from_lines(lines: list[list[tuple]], page_number: int) -> list[StatementRow]:
     rows: list[StatementRow] = []
     columns: dict[int, float] | None = None
     pending_label = ""
 
-    for line in _lines(page):
+    for line in lines:
         header = _year_header(line)
-        if header and all(_YEAR.match(w[4]) or not parse_number(w[4]) for w in line):
+        if header:
             columns = header
             pending_label = ""
             continue
         if columns is None:
             continue
 
+        value_area = min(columns.values()) - 40
         label_words, note_words, numbers = [], [], []
         for w in line:
-            token = w[4]
+            token, x_center = w[4], (w[0] + w[2]) / 2
+            if _CHANGE.match(token):
+                continue  # change columns such as "(34.1%)" or "0.8pp" are not values
             value = parse_number(token)
-            if value is not None and w[0] > min(columns.values()) - 60:
-                numbers.append((value, (w[0] + w[2]) / 2))
-            elif _NOTE_REF.match(token):
+            if value is not None and x_center >= value_area:
+                numbers.append((value, x_center))
+            elif _NOTE_REF.match(token) or (_NOTE_NUMBER.match(token) and label_words):
                 note_words.append(token)
             else:
                 label_words.append(token)
@@ -161,7 +191,7 @@ def extract_statement_rows(page: pymupdf.Page, page_number: int) -> list[Stateme
         label = " ".join(label_words)
         if not numbers:
             # Remember a wrapped label; reset on anything that does not look like one.
-            pending_label = label if label else ""
+            pending_label = label
             continue
         if pending_label and label[:1].islower():
             label = f"{pending_label} {label}"
@@ -183,28 +213,71 @@ def extract_statement_rows(page: pymupdf.Page, page_number: int) -> list[Stateme
     return rows
 
 
+def extract_statement_rows(page: pymupdf.Page, page_number: int) -> list[StatementRow]:
+    """Rebuild table rows (label, notes, value per year) from word positions.
+
+    Only lines below a year header are used. Each number goes to the year column whose
+    header is closest in x, so a row with an empty cell still lands in the right year.
+    Side-by-side tables are split first and read one after the other.
+    """
+    lines = _lines(page)
+    rows: list[StatementRow] = []
+    for x0, x1 in _segments(lines):
+        segment_lines = [[w for w in line if x0 <= w[0] < x1] for line in lines]
+        rows.extend(_rows_from_lines([line for line in segment_lines if line], page_number))
+    return rows
+
+
 # --- statement page detection ---------------------------------------------------------
 
 STATEMENT_TITLES = {
     "income_statement": re.compile(r"consolidated income statements?\b", re.IGNORECASE),
-    "balance_sheet": re.compile(r"consolidated statements? of financial position", re.IGNORECASE),
+    "balance_sheet": re.compile(
+        r"consolidated (statements? of financial position|balance sheets?)", re.IGNORECASE
+    ),
 }
+_OTHER_STATEMENT = re.compile(
+    r"income statement|comprehensive income|cash flows?|changes in (group )?equity", re.IGNORECASE
+)
+
+
+def _table_size(page: pymupdf.Page, number: int) -> int:
+    """Number of rows with values for at least two years: a measure of "this is the table"."""
+    return sum(len(r.values) >= 2 for r in extract_statement_rows(page, number))
 
 
 def find_statement_pages(doc: pymupdf.Document) -> dict[str, list[int]]:
-    """Locate the primary statements, from the outline first and page titles as fallback."""
-    found: dict[str, list[int]] = {key: [] for key in STATEMENT_TITLES}
+    """Locate the primary statements.
+
+    Candidates come from the outline (titles that start with the statement name), with page
+    headings as fallback. A title can appear twice, for example once in a management report
+    summary, so the candidate with the largest table wins. A balance sheet that continues
+    on the next page (assets, then equity and liabilities) takes that page too.
+    """
+    candidates: dict[str, list[int]] = {key: [] for key in STATEMENT_TITLES}
     for _, title, page in doc.get_toc():
         for key, pattern in STATEMENT_TITLES.items():
-            if pattern.match(title.strip()) and page not in found[key]:
-                found[key].append(page)
+            if pattern.match(title.strip()) and page not in candidates[key]:
+                candidates[key].append(page)
     for key, pattern in STATEMENT_TITLES.items():
-        if found[key]:
+        if candidates[key]:
             continue
         for i in range(doc.page_count):
-            head = clean_page_text(doc[i].get_text())[:300]
-            if pattern.match(head):
-                found[key].append(i + 1)
+            if pattern.match(clean_page_text(doc[i].get_text())[:300]):
+                candidates[key].append(i + 1)
+
+    found: dict[str, list[int]] = {}
+    for key, pages in candidates.items():
+        if not pages:
+            found[key] = []
+            continue
+        best = max(pages, key=lambda p: _table_size(doc[p - 1], p))
+        found[key] = [best]
+        nxt = best + 1
+        if key == "balance_sheet" and nxt <= doc.page_count:
+            head = clean_page_text(doc[nxt - 1].get_text())[:300]
+            if not _OTHER_STATEMENT.search(head) and _table_size(doc[nxt - 1], nxt) >= 5:
+                found[key].append(nxt)
     return found
 
 

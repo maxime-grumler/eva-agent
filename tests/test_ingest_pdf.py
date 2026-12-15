@@ -113,6 +113,49 @@ def test_source_text_keeps_the_printed_line():
     assert "–3,144" in row.source_text
 
 
+def _page_with_cells(cells: list[tuple[float, float, str]]) -> pymupdf.Page:
+    """One-page PDF with text at explicit (x, y) positions."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=842)
+    page.insert_font(fontname="uni", fontbuffer=pymupdf.Font("cjk").buffer)
+    for x, y, text in cells:
+        page.insert_text((x, y), text, fontsize=9, fontname="uni")
+    return page
+
+
+def test_change_column_and_bare_note_numbers_are_not_values():
+    # adidas layout: "Net sales  36  24,811  23,683  4.8%"
+    page = _page_with_cells(
+        [(380, 100, "2025"), (460, 100, "2024"), (540, 100, "Change")]
+        + [(50, 120, "Net sales"), (250, 120, "36"), (375, 120, "24,811")]
+        + [(455, 120, "23,683"), (540, 120, "(4.8%)")]
+    )
+    row = extract_statement_rows(page, page_number=1)[0]
+    assert row.label == "Net sales"
+    assert row.notes == "36"
+    assert row.values == {2025: 24811, 2024: 23683}
+
+
+def test_side_by_side_tables_and_date_headers():
+    # Heidelberg layout: assets left, equity and liabilities right, "31 Dec. 2024" headers,
+    # and the older year first.
+    header = [
+        (200, "31 Dec. 2024"),
+        (280, "31 Dec. 2025"),
+        (620, "31 Dec. 2024"),
+        (700, "31 Dec. 2025"),
+    ]
+    page = _page_with_cells(
+        [(x, 100, t) for x, t in header]
+        + [(40, 120, "Goodwill"), (205, 120, "8,975.7"), (285, 120, "8,826.7")]
+        + [(430, 120, "Total equity"), (625, 120, "19,974.8"), (705, 120, "19,300.9")]
+    )
+    rows = extract_statement_rows(page, page_number=1)
+    assert [r.label for r in rows] == ["Goodwill", "Total equity"]
+    assert rows[0].values == {2024: 8975.7, 2025: 8826.7}
+    assert rows[1].values == {2024: 19974.8, 2025: 19300.9}
+
+
 # --- the real SAP report --------------------------------------------------------------
 
 SAP_PDF = Path(__file__).resolve().parents[1] / "data/raw/SAP-Integrated-Report-2025.pdf"
@@ -151,3 +194,21 @@ def test_sap_balance_sheet_balances(sap):
 @needs_sap
 def test_sap_page_sections(sap):
     assert "Goodwill Impairment Test" in sap.page(258).section
+
+
+RAW = Path(__file__).resolve().parents[1] / "data/raw"
+
+
+@pytest.mark.parametrize(
+    "file,expected",
+    [
+        ("adidas-Annual-Report-2025.pdf", {"income_statement": [311], "balance_sheet": [309, 310]}),
+        ("Heidelberg-Materials-ASR-2025.pdf", {"income_statement": [214], "balance_sheet": [216]}),
+    ],
+)
+def test_statement_pages_other_layouts(file, expected):
+    if not (RAW / file).exists():
+        pytest.skip(f"{file} not in data/raw")
+    from eva_agent.ingest.pdf import find_statement_pages
+
+    assert find_statement_pages(pymupdf.open(RAW / file)) == expected
