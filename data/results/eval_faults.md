@@ -1,6 +1,6 @@
 # Fault injection: which extraction errors does validation catch?
 
-Run 2026-12-15 11:51 UTC. Each row breaks one gold value in one way and
+Run 2026-12-15 14:04 UTC. Each row breaks one gold value in one way and
 runs the unchanged validation; *caught* means the value is rejected. No LLM involved.
 
 | Fault | sap | adidas | heidelberg_materials | beiersdorf | All |

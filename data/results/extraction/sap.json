@@ -1,0 +1,558 @@
+{
+  "company": "sap",
+  "run_id": 8,
+  "usage": {
+    "model": "claude-opus-5-5",
+    "served_by": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "pages_sent": [
+    46,
+    47,
+    50,
+    51,
+    52,
+    54,
+    55,
+    58,
+    62,
+    63,
+    73,
+    124,
+    129,
+    211,
+    213,
+    214,
+    215,
+    219,
+    221,
+    232,
+    241,
+    243,
+    247,
+    248,
+    255,
+    263,
+    264,
+    266,
+    267,
+    269,
+    270,
+    271,
+    272,
+    273,
+    290,
+    291
+  ],
+  "values": [
+    {
+      "metric": "cash",
+      "year": 2025,
+      "value": 8220.0,
+      "unit": "\u20ac millions",
+      "page": 213,
+      "source_text": "Cash and cash equivalents (E.3) 8,220 9,609",
+      "components": [
+        {
+          "label": "Cash and cash equivalents",
+          "value_as_printed": "8,220",
+          "page": 213,
+          "source_text": "Cash and cash equivalents (E.3) 8,220 9,609"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "cash",
+      "year": 2024,
+      "value": 9609.0,
+      "unit": "\u20ac millions",
+      "page": 213,
+      "source_text": "Cash and cash equivalents (E.3) 8,220 9,609",
+      "components": [
+        {
+          "label": "Cash and cash equivalents",
+          "value_as_printed": "9,609",
+          "page": 213,
+          "source_text": "Cash and cash equivalents (E.3) 8,220 9,609"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "ebit",
+      "year": 2025,
+      "value": 9617.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Operating profit 9,617 4,665 5,799",
+      "components": [
+        {
+          "label": "Operating profit",
+          "value_as_printed": "9,617",
+          "page": 211,
+          "source_text": "Operating profit 9,617 4,665 5,799"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "ebit",
+      "year": 2024,
+      "value": 4665.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Operating profit 9,617 4,665 5,799",
+      "components": [
+        {
+          "label": "Operating profit",
+          "value_as_printed": "4,665",
+          "page": 211,
+          "source_text": "Operating profit 9,617 4,665 5,799"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "financial_debt",
+      "year": 2025,
+      "value": 5792.0,
+      "unit": "\u20ac millions",
+      "page": 272,
+      "source_text": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937 / Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937",
+      "components": [
+        {
+          "label": "Financial debt, carrying amount, current",
+          "value_as_printed": "1,598",
+          "page": 272,
+          "source_text": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937"
+        },
+        {
+          "label": "Financial debt, carrying amount, non-current",
+          "value_as_printed": "4,194",
+          "page": 272,
+          "source_text": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "financial_debt",
+      "year": 2024,
+      "value": 8937.0,
+      "unit": "\u20ac millions",
+      "page": 272,
+      "source_text": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937 / Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937",
+      "components": [
+        {
+          "label": "Financial debt, carrying amount, current",
+          "value_as_printed": "3,636",
+          "page": 272,
+          "source_text": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937"
+        },
+        {
+          "label": "Financial debt, carrying amount, non-current",
+          "value_as_printed": "5,301",
+          "page": 272,
+          "source_text": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "value": 2944.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Income tax expense (C.5) \u20132,944 \u20131,614 \u20131,741",
+      "components": [
+        {
+          "label": "Income tax expense",
+          "value_as_printed": "\u20132,944",
+          "page": 211,
+          "source_text": "Income tax expense (C.5) \u20132,944 \u20131,614 \u20131,741"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "value": 1614.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Income tax expense (C.5) \u20132,944 \u20131,614 \u20131,741",
+      "components": [
+        {
+          "label": "Income tax expense",
+          "value_as_printed": "\u20131,614",
+          "page": 211,
+          "source_text": "Income tax expense (C.5) \u20132,944 \u20131,614 \u20131,741"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "value": 1684.0,
+      "unit": "\u20ac millions",
+      "page": 263,
+      "source_text": "Current lease liabilities 254 295 / Non-current lease liabilities 1,430 1,420",
+      "components": [
+        {
+          "label": "Current lease liabilities",
+          "value_as_printed": "254",
+          "page": 263,
+          "source_text": "Current lease liabilities 254 295"
+        },
+        {
+          "label": "Non-current lease liabilities",
+          "value_as_printed": "1,430",
+          "page": 263,
+          "source_text": "Non-current lease liabilities 1,430 1,420"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "value": 1715.0,
+      "unit": "\u20ac millions",
+      "page": 263,
+      "source_text": "Current lease liabilities 254 295 / Non-current lease liabilities 1,430 1,420",
+      "components": [
+        {
+          "label": "Current lease liabilities",
+          "value_as_printed": "295",
+          "page": 263,
+          "source_text": "Current lease liabilities 254 295"
+        },
+        {
+          "label": "Non-current lease liabilities",
+          "value_as_printed": "1,420",
+          "page": 263,
+          "source_text": "Non-current lease liabilities 1,430 1,420"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "value": 8080.0,
+      "unit": "\u20ac millions",
+      "page": 264,
+      "source_text": "Equity securities 0 6,574 6,574 0 6,401 6,401 / Investments in associates 0 142 142 0 144 144 / Time deposits 1,226 0 1,226 1,425 0 1,425 / Debt securities 92 46 138 53 74 128 / Debt securities 92 46 138 53 74 128",
+      "components": [
+        {
+          "label": "Equity securities, non-current",
+          "value_as_printed": "6,574",
+          "page": 264,
+          "source_text": "Equity securities 0 6,574 6,574 0 6,401 6,401"
+        },
+        {
+          "label": "Investments in associates, non-current",
+          "value_as_printed": "142",
+          "page": 264,
+          "source_text": "Investments in associates 0 142 142 0 144 144"
+        },
+        {
+          "label": "Time deposits, current (other financial assets)",
+          "value_as_printed": "1,226",
+          "page": 271,
+          "source_text": "Time deposits 1,226 0 1,226 1,425 0 1,425"
+        },
+        {
+          "label": "Debt securities, current",
+          "value_as_printed": "92",
+          "page": 271,
+          "source_text": "Debt securities 92 46 138 53 74 128"
+        },
+        {
+          "label": "Debt securities, non-current",
+          "value_as_printed": "46",
+          "page": 271,
+          "source_text": "Debt securities 92 46 138 53 74 128"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "value": 8097.0,
+      "unit": "\u20ac millions",
+      "page": 264,
+      "source_text": "Equity securities 0 6,574 6,574 0 6,401 6,401 / Investments in associates 0 142 142 0 144 144 / Time deposits 1,226 0 1,226 1,425 0 1,425 / Debt securities 92 46 138 53 74 128 / Debt securities 92 46 138 53 74 128",
+      "components": [
+        {
+          "label": "Equity securities, non-current",
+          "value_as_printed": "6,401",
+          "page": 264,
+          "source_text": "Equity securities 0 6,574 6,574 0 6,401 6,401"
+        },
+        {
+          "label": "Investments in associates, non-current",
+          "value_as_printed": "144",
+          "page": 264,
+          "source_text": "Investments in associates 0 142 142 0 144 144"
+        },
+        {
+          "label": "Time deposits, current (other financial assets)",
+          "value_as_printed": "1,425",
+          "page": 271,
+          "source_text": "Time deposits 1,226 0 1,226 1,425 0 1,425"
+        },
+        {
+          "label": "Debt securities, current",
+          "value_as_printed": "53",
+          "page": 271,
+          "source_text": "Debt securities 92 46 138 53 74 128"
+        },
+        {
+          "label": "Debt securities, non-current",
+          "value_as_printed": "74",
+          "page": 271,
+          "source_text": "Debt securities 92 46 138 53 74 128"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "one_off_result",
+      "year": 2025,
+      "value": -3.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Restructuring (B.6) \u20133 \u20133,144 \u2013215",
+      "components": [
+        {
+          "label": "Restructuring",
+          "value_as_printed": "\u20133",
+          "page": 211,
+          "source_text": "Restructuring (B.6) \u20133 \u20133,144 \u2013215"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "one_off_result",
+      "year": 2024,
+      "value": -3144.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Restructuring (B.6) \u20133 \u20133,144 \u2013215",
+      "components": [
+        {
+          "label": "Restructuring",
+          "value_as_printed": "\u20133,144",
+          "page": 211,
+          "source_text": "Restructuring (B.6) \u20133 \u20133,144 \u2013215"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "value": 10270.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Profit before tax from continuing operations (C.2) 10,270 4,764 5,341",
+      "components": [
+        {
+          "label": "Profit before tax from continuing operations",
+          "value_as_printed": "10,270",
+          "page": 211,
+          "source_text": "Profit before tax from continuing operations (C.2) 10,270 4,764 5,341"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "value": 4764.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Profit before tax from continuing operations (C.2) 10,270 4,764 5,341",
+      "components": [
+        {
+          "label": "Profit before tax from continuing operations",
+          "value_as_printed": "4,764",
+          "page": 211,
+          "source_text": "Profit before tax from continuing operations (C.2) 10,270 4,764 5,341"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "rd_expense",
+      "year": 2025,
+      "value": 6633.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Research and development (D.9) \u20136,633 \u20136,514 \u20136,324",
+      "components": [
+        {
+          "label": "Research and development",
+          "value_as_printed": "\u20136,633",
+          "page": 211,
+          "source_text": "Research and development (D.9) \u20136,633 \u20136,514 \u20136,324"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "rd_expense",
+      "year": 2024,
+      "value": 6514.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Research and development (D.9) \u20136,633 \u20136,514 \u20136,324",
+      "components": [
+        {
+          "label": "Research and development",
+          "value_as_printed": "\u20136,514",
+          "page": 211,
+          "source_text": "Research and development (D.9) \u20136,633 \u20136,514 \u20136,324"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "revenue",
+      "year": 2025,
+      "value": 36800.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Total revenue (A.1), (C.2) 36,800 34,176 31,207",
+      "components": [
+        {
+          "label": "Total revenue",
+          "value_as_printed": "36,800",
+          "page": 211,
+          "source_text": "Total revenue (A.1), (C.2) 36,800 34,176 31,207"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "revenue",
+      "year": 2024,
+      "value": 34176.0,
+      "unit": "\u20ac millions",
+      "page": 211,
+      "source_text": "Total revenue (A.1), (C.2) 36,800 34,176 31,207",
+      "components": [
+        {
+          "label": "Total revenue",
+          "value_as_printed": "34,176",
+          "page": 211,
+          "source_text": "Total revenue (A.1), (C.2) 36,800 34,176 31,207"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_assets",
+      "year": 2025,
+      "value": 70362.0,
+      "unit": "\u20ac millions",
+      "page": 213,
+      "source_text": "Total assets 70,362 74,237",
+      "components": [
+        {
+          "label": "Total assets",
+          "value_as_printed": "70,362",
+          "page": 213,
+          "source_text": "Total assets 70,362 74,237"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_assets",
+      "year": 2024,
+      "value": 74237.0,
+      "unit": "\u20ac millions",
+      "page": 213,
+      "source_text": "Total assets 70,362 74,237",
+      "components": [
+        {
+          "label": "Total assets",
+          "value_as_printed": "74,237",
+          "page": 213,
+          "source_text": "Total assets 70,362 74,237"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_equity",
+      "year": 2025,
+      "value": 45073.0,
+      "unit": "\u20ac millions",
+      "page": 213,
+      "source_text": "Total equity (E.2) 45,073 45,806",
+      "components": [
+        {
+          "label": "Total equity",
+          "value_as_printed": "45,073",
+          "page": 213,
+          "source_text": "Total equity (E.2) 45,073 45,806"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_equity",
+      "year": 2024,
+      "value": 45806.0,
+      "unit": "\u20ac millions",
+      "page": 213,
+      "source_text": "Total equity (E.2) 45,073 45,806",
+      "components": [
+        {
+          "label": "Total equity",
+          "value_as_printed": "45,806",
+          "page": 213,
+          "source_text": "Total equity (E.2) 45,073 45,806"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    }
+  ]
+}

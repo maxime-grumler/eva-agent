@@ -1,0 +1,534 @@
+{
+  "company": "heidelberg_materials",
+  "run_id": 10,
+  "usage": {
+    "model": "claude-opus-5-5",
+    "served_by": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "pages_sent": [
+    44,
+    45,
+    49,
+    59,
+    60,
+    124,
+    125,
+    126,
+    153,
+    214,
+    215,
+    216,
+    217,
+    219,
+    222,
+    223,
+    224,
+    225,
+    227,
+    230,
+    233,
+    234,
+    235,
+    238,
+    239,
+    240,
+    241,
+    245,
+    248,
+    253,
+    254,
+    262,
+    263,
+    269,
+    320,
+    324
+  ],
+  "values": [
+    {
+      "metric": "cash",
+      "year": 2025,
+      "value": 2627.4,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Cash and cash equivalents 8.13 3,220.1 2,627.4",
+      "components": [
+        {
+          "label": "Cash and cash equivalents",
+          "value_as_printed": "2,627.4",
+          "page": 216,
+          "source_text": "Cash and cash equivalents 8.13 3,220.1 2,627.4"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "cash",
+      "year": 2024,
+      "value": 3220.1,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Cash and cash equivalents 8.13 3,220.1 2,627.4",
+      "components": [
+        {
+          "label": "Cash and cash equivalents",
+          "value_as_printed": "3,220.1",
+          "page": 216,
+          "source_text": "Cash and cash equivalents 8.13 3,220.1 2,627.4"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "ebit",
+      "year": 2025,
+      "value": 3117.5,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Earnings before interest and taxes (EBIT) 2,767.9 3,117.5",
+      "components": [
+        {
+          "label": "Earnings before interest and taxes (EBIT)",
+          "value_as_printed": "3,117.5",
+          "page": 214,
+          "source_text": "Earnings before interest and taxes (EBIT) 2,767.9 3,117.5"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "ebit",
+      "year": 2024,
+      "value": 2767.9,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Earnings before interest and taxes (EBIT) 2,767.9 3,117.5",
+      "components": [
+        {
+          "label": "Earnings before interest and taxes (EBIT)",
+          "value_as_printed": "2,767.9",
+          "page": 214,
+          "source_text": "Earnings before interest and taxes (EBIT) 2,767.9 3,117.5"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "financial_debt",
+      "year": 2025,
+      "value": 6919.1,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Bonds payable 9.14 5,598.9 5,354.8 / Bank loans 9.14 142.9 360.0 / Bonds payable (current portion) 9.14 1,078.7 1,075.8 / Bank loans (current portion) 9.14 231.8 128.5",
+      "components": [
+        {
+          "label": "Bonds payable (non-current)",
+          "value_as_printed": "5,354.8",
+          "page": 216,
+          "source_text": "Bonds payable 9.14 5,598.9 5,354.8"
+        },
+        {
+          "label": "Bank loans (non-current)",
+          "value_as_printed": "360.0",
+          "page": 216,
+          "source_text": "Bank loans 9.14 142.9 360.0"
+        },
+        {
+          "label": "Bonds payable (current portion)",
+          "value_as_printed": "1,075.8",
+          "page": 216,
+          "source_text": "Bonds payable (current portion) 9.14 1,078.7 1,075.8"
+        },
+        {
+          "label": "Bank loans (current portion)",
+          "value_as_printed": "128.5",
+          "page": 216,
+          "source_text": "Bank loans (current portion) 9.14 231.8 128.5"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "financial_debt",
+      "year": 2024,
+      "value": 7052.3,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Bonds payable 9.14 5,598.9 5,354.8 / Bank loans 9.14 142.9 360.0 / Bonds payable (current portion) 9.14 1,078.7 1,075.8 / Bank loans (current portion) 9.14 231.8 128.5",
+      "components": [
+        {
+          "label": "Bonds payable (non-current)",
+          "value_as_printed": "5,598.9",
+          "page": 216,
+          "source_text": "Bonds payable 9.14 5,598.9 5,354.8"
+        },
+        {
+          "label": "Bank loans (non-current)",
+          "value_as_printed": "142.9",
+          "page": 216,
+          "source_text": "Bank loans 9.14 142.9 360.0"
+        },
+        {
+          "label": "Bonds payable (current portion)",
+          "value_as_printed": "1,078.7",
+          "page": 216,
+          "source_text": "Bonds payable (current portion) 9.14 1,078.7 1,075.8"
+        },
+        {
+          "label": "Bank loans (current portion)",
+          "value_as_printed": "231.8",
+          "page": 216,
+          "source_text": "Bank loans (current portion) 9.14 231.8 128.5"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "value": 750.7,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Income taxes 7.10 \u2013704.3 \u2013750.7",
+      "components": [
+        {
+          "label": "Income taxes",
+          "value_as_printed": "\u2013750.7",
+          "page": 214,
+          "source_text": "Income taxes 7.10 \u2013704.3 \u2013750.7"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "value": 704.3,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Income taxes 7.10 \u2013704.3 \u2013750.7",
+      "components": [
+        {
+          "label": "Income taxes",
+          "value_as_printed": "\u2013704.3",
+          "page": 214,
+          "source_text": "Income taxes 7.10 \u2013704.3 \u2013750.7"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "value": 1192.8,
+      "unit": "\u20acm",
+      "page": 262,
+      "source_text": "Lease liabilities 916.0 227.6 963.2 229.6 / Lease liabilities 916.0 227.6 963.2 229.6",
+      "components": [
+        {
+          "label": "Lease liabilities non-current",
+          "value_as_printed": "963.2",
+          "page": 262,
+          "source_text": "Lease liabilities 916.0 227.6 963.2 229.6"
+        },
+        {
+          "label": "Lease liabilities current",
+          "value_as_printed": "229.6",
+          "page": 262,
+          "source_text": "Lease liabilities 916.0 227.6 963.2 229.6"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "value": 1143.6,
+      "unit": "\u20acm",
+      "page": 262,
+      "source_text": "Lease liabilities 916.0 227.6 963.2 229.6 / Lease liabilities 916.0 227.6 963.2 229.6",
+      "components": [
+        {
+          "label": "Lease liabilities non-current",
+          "value_as_printed": "916.0",
+          "page": 262,
+          "source_text": "Lease liabilities 916.0 227.6 963.2 229.6"
+        },
+        {
+          "label": "Lease liabilities current",
+          "value_as_printed": "227.6",
+          "page": 262,
+          "source_text": "Lease liabilities 916.0 227.6 963.2 229.6"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "value": 124.6,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Financial investments 9.3 107.0 124.6",
+      "components": [
+        {
+          "label": "Financial investments (non-current)",
+          "value_as_printed": "124.6",
+          "page": 216,
+          "source_text": "Financial investments 9.3 107.0 124.6"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "value": 107.0,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Financial investments 9.3 107.0 124.6",
+      "components": [
+        {
+          "label": "Financial investments (non-current)",
+          "value_as_printed": "107.0",
+          "page": 216,
+          "source_text": "Financial investments 9.3 107.0 124.6"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "one_off_result",
+      "year": 2025,
+      "value": -263.9,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Additional ordinary result \u2013436.2 \u2013263.9",
+      "components": [
+        {
+          "label": "Additional ordinary result",
+          "value_as_printed": "\u2013263.9",
+          "page": 214,
+          "source_text": "Additional ordinary result \u2013436.2 \u2013263.9"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "one_off_result",
+      "year": 2024,
+      "value": -436.2,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Additional ordinary result \u2013436.2 \u2013263.9",
+      "components": [
+        {
+          "label": "Additional ordinary result",
+          "value_as_printed": "\u2013436.2",
+          "page": 214,
+          "source_text": "Additional ordinary result \u2013436.2 \u2013263.9"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "value": 2924.4,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Profit before tax from continuing operations 2,586.5 2,924.4",
+      "components": [
+        {
+          "label": "Profit before tax from continuing operations",
+          "value_as_printed": "2,924.4",
+          "page": 214,
+          "source_text": "Profit before tax from continuing operations 2,586.5 2,924.4"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "value": 2586.5,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Profit before tax from continuing operations 2,586.5 2,924.4",
+      "components": [
+        {
+          "label": "Profit before tax from continuing operations",
+          "value_as_printed": "2,586.5",
+          "page": 214,
+          "source_text": "Profit before tax from continuing operations 2,586.5 2,924.4"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "rd_expense",
+      "year": 2025,
+      "value": 119.8,
+      "unit": "\u20ac million",
+      "page": 248,
+      "source_text": "Spending on research and development of \u20ac119.8 million (previous year: 129.5) was recorded as an expense as it did not fulfil the recognition criteria for intangible assets.",
+      "components": [
+        {
+          "label": "Spending on research and development recorded as an expense",
+          "value_as_printed": "119.8",
+          "page": 248,
+          "source_text": "Spending on research and development of \u20ac119.8 million (previous year: 129.5) was recorded as an expense as it did not fulfil the recognition criteria for intangible assets."
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "rd_expense",
+      "year": 2024,
+      "value": 129.5,
+      "unit": "\u20ac million",
+      "page": 248,
+      "source_text": "Spending on research and development of \u20ac119.8 million (previous year: 129.5) was recorded as an expense as it did not fulfil the recognition criteria for intangible assets.",
+      "components": [
+        {
+          "label": "Spending on research and development recorded as an expense (previous year)",
+          "value_as_printed": "129.5",
+          "page": 248,
+          "source_text": "Spending on research and development of \u20ac119.8 million (previous year: 129.5) was recorded as an expense as it did not fulfil the recognition criteria for intangible assets."
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "revenue",
+      "year": 2025,
+      "value": 21460.2,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Revenue 7.1 21,156.4 21,460.2",
+      "components": [
+        {
+          "label": "Revenue",
+          "value_as_printed": "21,460.2",
+          "page": 214,
+          "source_text": "Revenue 7.1 21,156.4 21,460.2"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "revenue",
+      "year": 2024,
+      "value": 21156.4,
+      "unit": "\u20acm",
+      "page": 214,
+      "source_text": "Revenue 7.1 21,156.4 21,460.2",
+      "components": [
+        {
+          "label": "Revenue",
+          "value_as_printed": "21,156.4",
+          "page": 214,
+          "source_text": "Revenue 7.1 21,156.4 21,460.2"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_assets",
+      "year": 2025,
+      "value": 36139.0,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Balance sheet total 37,301.7 36,139.0",
+      "components": [
+        {
+          "label": "Balance sheet total",
+          "value_as_printed": "36,139.0",
+          "page": 216,
+          "source_text": "Balance sheet total 37,301.7 36,139.0"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_assets",
+      "year": 2024,
+      "value": 37301.7,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Balance sheet total 37,301.7 36,139.0",
+      "components": [
+        {
+          "label": "Balance sheet total",
+          "value_as_printed": "37,301.7",
+          "page": 216,
+          "source_text": "Balance sheet total 37,301.7 36,139.0"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_equity",
+      "year": 2025,
+      "value": 19300.9,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Total equity 19,974.8 19,300.9",
+      "components": [
+        {
+          "label": "Total equity",
+          "value_as_printed": "19,300.9",
+          "page": 216,
+          "source_text": "Total equity 19,974.8 19,300.9"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    },
+    {
+      "metric": "total_equity",
+      "year": 2024,
+      "value": 19974.8,
+      "unit": "\u20acm",
+      "page": 216,
+      "source_text": "Total equity 19,974.8 19,300.9",
+      "components": [
+        {
+          "label": "Total equity",
+          "value_as_printed": "19,974.8",
+          "page": 216,
+          "source_text": "Total equity 19,974.8 19,300.9"
+        }
+      ],
+      "issues": [],
+      "valid": true
+    }
+  ]
+}
