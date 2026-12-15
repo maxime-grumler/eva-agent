@@ -90,19 +90,29 @@ Useful life is an assumption in the config (default 3 years, as software R&D age
 
 ## 5. WACC
 
-WACC is not extracted by the LLM and not estimated by it. It is built with CAPM from inputs in
-`config/assumptions.yaml`, each with a source and a date:
+WACC is neither extracted nor estimated by the LLM. It is built in `finance/wacc.py` from
+inputs in `config/assumptions.yaml`, each with a source:
 
-- risk-free rate: yield on long-term German government bonds at the valuation date,
-- market risk premium: published recommendation (for example the IDW FAUB range),
-- beta: from a named data source and period,
-- cost of debt and capital structure.
+| Input | Choice | Source |
+|---|---|---|
+| Risk-free rate | 2.85 %, 10-year Bund yield at 31 Dec 2025 | Federal Ministry of Finance, Monatsbericht Jan 2026 |
+| Market risk premium | 6.0 %, midpoint of 5.25–6.75 % | IDW FAUB recommendation, Sept 2025 |
+| Beta | Industry unlevered beta (corrected for cash), relevered | Damodaran, Europe, Jan 2026 |
+| Capital structure | Industry D/E at market values | Damodaran, Europe, Jan 2026 |
+| Cost of debt | Risk-free rate + rating spread | Rating from the report, spread from Damodaran, Jan 2026 |
+| Tax rate | Effective tax rate of the year | Extracted metrics |
+
+**Why industry beta and industry D/E.** A single company's regression beta is noisy, and book
+values distort the capital structure: SAP's market value of equity is several times its book
+equity. A peer-group (industry) beta and a target capital structure at market values are the
+standard way around both. Relevering uses Hamada: β_L = β_U × (1 + (1 − t) × D/E).
+
+**Why not the disclosed impairment rates.** IAS 36 requires the discount rates of the goodwill
+impairment test, but all three companies disclose them per cash-generating unit (SAP and
+Heidelberg Materials after tax, adidas only before tax), not as one group WACC. They are shown
+as a plausibility check, not used as input.
 
 The calculation refuses to run while an input has no source.
-
-**Cross-check:** under IAS 36, companies disclose the discount rate used in the goodwill impairment
-test. That rate is the company's own, auditor-reviewed estimate of its cost of capital. It is
-extracted with page reference and shown next to our WACC; differences are explained, not hidden.
 
 ## 6. Valuation date
 
@@ -114,4 +124,5 @@ beta) are taken as of that date, not as of today, so the analysis is consistent 
 - Only reported numbers; no analyst adjustments beyond those listed here.
 - Tax shield on interest not removed from operating taxes (see section 3).
 - One WACC for the whole group; no segment-level cost of capital.
+- WACC uses the 10-year Bund yield instead of the full Svensson yield curve.
 - Short-term investments are not deducted from IC.

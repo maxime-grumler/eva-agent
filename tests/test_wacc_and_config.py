@@ -59,11 +59,34 @@ def test_unsourced_value_is_refused(item):
 # --- the real config files ------------------------------------------------------------
 
 
-def test_assumptions_file_is_valid():
+def test_assumptions_file_is_valid_and_fully_sourced():
+    from eva_agent.config import load_market
+
     companies = load_companies()
-    sap = companies["sap"]
-    assert sap.fiscal_years == [2025, 2024]
-    assert sap.currency == "EUR"
+    assert set(companies) == {"sap", "adidas", "heidelberg_materials"}
+    for company in companies.values():
+        assert company.fiscal_years == [2025, 2024]
+        assert company.wacc.missing() == []
+    market = load_market()
+    assert market.risk_free_rate.require("risk_free_rate") == pytest.approx(0.0285)
+
+
+def test_relever_beta():
+    from eva_agent.finance.wacc import relever_beta
+
+    # 0.9 x (1 + 0.7 x 0.25) = 0.9 x 1.175 = 1.0575
+    assert relever_beta(0.9, 0.25, 0.30) == pytest.approx(1.0575)
+
+
+def test_wacc_from_industry():
+    from eva_agent.finance.wacc import wacc_from_industry
+
+    # beta_L = 1.0575; r_e = 3 % + 1.0575 x 6 % = 9.345 %
+    # r_d after tax = (3 % + 1 %) x 0.7 = 2.8 %; D/(D+E) = 0.25 / 1.25 = 20 %
+    # WACC = 0.8 x 9.345 % + 0.2 x 2.8 % = 7.476 % + 0.56 % = 8.036 %
+    result = wacc_from_industry(0.03, 0.06, 0.9, 0.25, 0.01, 0.30)
+    assert result.cost_of_equity == pytest.approx(0.09345)
+    assert result.wacc == pytest.approx(0.08036)
 
 
 def test_metrics_file_has_the_ten_metrics():

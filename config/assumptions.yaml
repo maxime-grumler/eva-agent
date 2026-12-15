@@ -1,11 +1,28 @@
-# Documented assumptions per company. See docs/methodology.md.
+# Documented assumptions. See docs/methodology.md, section 5.
 #
 # Every input that feeds a calculation is a sourced value:
 #   value:  the number (rates as decimals: 0.03 = 3 %)
-#   source: where it comes from (URL, report page, data provider and date)
-#   note:   optional context
+#   source: where it comes from (publication, page, date)
 # The calculation refuses to run while value or source is empty.
-# Values stay empty until they are looked up in a primary source.
+#
+# Valuation date for all companies: 31 December 2025 (end of fiscal year 2025).
+# Market inputs are taken as of that date, not as of today.
+
+market:
+  risk_free_rate:
+    value: 0.0285
+    source: >-
+      Yield of 10-year German government bonds at 31 Dec 2025 (2.85 %), Federal Ministry of
+      Finance, Monatsbericht January 2026, chapter 3.4 "Kreditaufnahme des Bundes".
+    note: >-
+      Simplification. IDW practice derives the rate from the Bundesbank Svensson yield curve
+      (long maturities); the 10-year yield is the common shortcut.
+  market_risk_premium:
+    value: 0.06
+    source: >-
+      IDW FAUB recommendation of September 2025: 5.25 % to 6.75 % before personal taxes
+      (KPMG, "Aktualisierte Kapitalkostenempfehlungen des FAUB", September 2025). Midpoint used.
+    note: The FAUB lowered the range again in October 2026, after the valuation date.
 
 companies:
   sap:
@@ -14,37 +31,20 @@ companies:
     currency: EUR
     scale: millions
     fiscal_years: [2025, 2024]
-    valuation_date: 2025-12-31
-
-    tax:
-      method: effective # effective | statutory
-      statutory_rate:
-        value: null
-        source: null
-        note: Applicable tax rate from SAP's tax reconciliation note (used as sensitivity).
-
     wacc:
-      risk_free_rate:
-        value: null
-        source: null
-        note: Long-term German government bond yield at the valuation date.
-      market_risk_premium:
-        value: null
-        source: null
-        note: Published recommendation, for example the IDW FAUB range.
-      beta:
-        value: null
-        source: null
-        note: Levered equity beta, with data provider, index and period.
-      cost_of_debt_pre_tax:
-        value: null
-        source: null
-        note: For example the yield on SAP's long-term bonds at the valuation date.
-      debt_weight:
-        value: null
-        source: null
-        note: D / (D + E) at market values or as a target capital structure.
-
+      unlevered_beta:
+        value: 0.9636
+        source: >-
+          Damodaran, Betas by Sector, Europe, updated 5 Jan 2026, industry "Software (System &
+          Application)", unlevered beta corrected for cash (290 firms).
+      industry_debt_to_equity:
+        value: 0.0674
+        source: Damodaran, Betas by Sector, Europe, Jan 2026, "Software (System & Application)", D/E ratio (market values).
+      credit_spread:
+        value: 0.0070
+        source: >-
+          Rating A+ (S&P) / A1 (Moody's), SAP Integrated Report 2025, page 66. Spread for A1/A+
+          from Damodaran, Ratings, Interest Coverage Ratios and Default Spread, Jan 2026.
     adjustments:
       rd_capitalization:
         enabled: false
@@ -57,32 +57,20 @@ companies:
     currency: EUR
     scale: millions
     fiscal_years: [2025, 2024]
-    valuation_date: 2025-12-31
-
-    tax:
-      method: effective
-      statutory_rate:
-        value: null
-        source: null
-        note: Applicable tax rate from the tax reconciliation note (used as sensitivity).
-
     wacc:
-      risk_free_rate:
-        value: null
-        source: null
-      market_risk_premium:
-        value: null
-        source: null
-      beta:
-        value: null
-        source: null
-      cost_of_debt_pre_tax:
-        value: null
-        source: null
-      debt_weight:
-        value: null
-        source: null
-
+      unlevered_beta:
+        value: 1.1011
+        source: >-
+          Damodaran, Betas by Sector, Europe, updated 5 Jan 2026, industry "Shoe", unlevered beta
+          corrected for cash (9 firms). The broader "Apparel" industry has 0.7751.
+      industry_debt_to_equity:
+        value: 0.2267
+        source: Damodaran, Betas by Sector, Europe, Jan 2026, "Shoe", D/E ratio (market values).
+      credit_spread:
+        value: 0.0078
+        source: >-
+          Rating A (S&P, upgraded June 2025) / A3 (Moody's), adidas Annual Report 2025, pages 93
+          and 360. Spread for A2/A from Damodaran, Ratings and Default Spread, Jan 2026.
     adjustments:
       rd_capitalization:
         enabled: false
@@ -95,32 +83,20 @@ companies:
     currency: EUR
     scale: millions
     fiscal_years: [2025, 2024]
-    valuation_date: 2025-12-31
-
-    tax:
-      method: effective
-      statutory_rate:
-        value: null
-        source: null
-        note: Applicable tax rate from the tax reconciliation note (used as sensitivity).
-
     wacc:
-      risk_free_rate:
-        value: null
-        source: null
-      market_risk_premium:
-        value: null
-        source: null
-      beta:
-        value: null
-        source: null
-      cost_of_debt_pre_tax:
-        value: null
-        source: null
-      debt_weight:
-        value: null
-        source: null
-
+      unlevered_beta:
+        value: 0.9374
+        source: >-
+          Damodaran, Betas by Sector, Europe, updated 5 Jan 2026, industry "Building Materials",
+          unlevered beta corrected for cash (84 firms).
+      industry_debt_to_equity:
+        value: 0.1793
+        source: Damodaran, Betas by Sector, Europe, Jan 2026, "Building Materials", D/E ratio (market values).
+      credit_spread:
+        value: 0.0111
+        source: >-
+          Rating BBB (S&P) / Baa2 (Moody's), Heidelberg Materials Annual and Sustainability Report
+          2025, page 269. Spread for Baa2/BBB from Damodaran, Ratings and Default Spread, Jan 2026.
     adjustments:
       rd_capitalization:
         enabled: false

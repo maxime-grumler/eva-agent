@@ -42,3 +42,34 @@ def wacc(
         cost_of_debt_after_tax=r_d,
         wacc=(1 - debt_weight) * r_e + debt_weight * r_d,
     )
+
+
+def relever_beta(unlevered_beta: float, debt_to_equity: float, tax_rate: float) -> float:
+    """Hamada: beta_L = beta_U x (1 + (1 - t) x D/E)."""
+    if debt_to_equity < 0:
+        raise ValueError("debt_to_equity must not be negative")
+    return unlevered_beta * (1 + (1 - tax_rate) * debt_to_equity)
+
+
+def wacc_from_industry(
+    risk_free_rate: float,
+    market_risk_premium: float,
+    unlevered_beta: float,
+    debt_to_equity: float,
+    credit_spread: float,
+    tax_rate: float,
+) -> WaccResult:
+    """WACC with an industry target capital structure.
+
+    The unlevered industry beta is relevered at the industry D/E, the cost of debt is the
+    risk-free rate plus the rating spread, and D/(D+E) follows from the same D/E.
+    """
+    beta = relever_beta(unlevered_beta, debt_to_equity, tax_rate)
+    return wacc(
+        risk_free_rate=risk_free_rate,
+        beta=beta,
+        market_risk_premium=market_risk_premium,
+        cost_of_debt_pre_tax=risk_free_rate + credit_spread,
+        debt_weight=debt_to_equity / (1 + debt_to_equity),
+        tax_rate=tax_rate,
+    )

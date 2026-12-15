@@ -1,6 +1,5 @@
 """Load and validate config/assumptions.yaml and config/metrics.yaml."""
 
-from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -28,17 +27,18 @@ class SourcedValue(BaseModel):
         return self.value
 
 
-class TaxConfig(BaseModel):
-    method: Literal["effective", "statutory"] = "effective"
-    statutory_rate: SourcedValue = Field(default_factory=SourcedValue)
+class MarketInputs(BaseModel):
+    risk_free_rate: SourcedValue
+    market_risk_premium: SourcedValue
 
 
 class WaccInputs(BaseModel):
-    risk_free_rate: SourcedValue
-    market_risk_premium: SourcedValue
-    beta: SourcedValue
-    cost_of_debt_pre_tax: SourcedValue
-    debt_weight: SourcedValue
+    """Company inputs. Cost of equity uses CAPM with a relevered industry beta; cost of debt
+    is the risk-free rate plus a rating-based spread; weights follow the industry D/E."""
+
+    unlevered_beta: SourcedValue
+    industry_debt_to_equity: SourcedValue
+    credit_spread: SourcedValue
 
     def missing(self) -> list[str]:
         """Names of inputs that cannot be used yet."""
@@ -65,8 +65,6 @@ class CompanyConfig(BaseModel):
     currency: str
     scale: Literal["units", "thousands", "millions", "billions"]
     fiscal_years: list[int]
-    valuation_date: date
-    tax: TaxConfig
     wacc: WaccInputs
     adjustments: Adjustments = Field(default_factory=Adjustments)
 
@@ -78,9 +76,17 @@ class MetricDefinition(BaseModel):
     labels: list[str]
 
 
+def _assumptions(path: Path | None) -> dict:
+    return yaml.safe_load((path or CONFIG_DIR / "assumptions.yaml").read_text())
+
+
 def load_companies(path: Path | None = None) -> dict[str, CompanyConfig]:
-    data = yaml.safe_load((path or CONFIG_DIR / "assumptions.yaml").read_text())
+    data = _assumptions(path)
     return {key: CompanyConfig.model_validate(value) for key, value in data["companies"].items()}
+
+
+def load_market(path: Path | None = None) -> MarketInputs:
+    return MarketInputs.model_validate(_assumptions(path)["market"])
 
 
 def load_metrics(path: Path | None = None) -> dict[str, MetricDefinition]:
