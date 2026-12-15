@@ -70,4 +70,10 @@ def test_schema_and_vector_search_round_trip():
             "SELECT content FROM chunks WHERE report_id = %s ORDER BY embedding <=> %s LIMIT 1",
             (rid, near),
         ).fetchone()[0]
+        keyword = conn.execute(
+            "SELECT content FROM chunks WHERE report_id = %s"
+            " AND tsv @@ to_tsquery('english', 'far')",
+            (rid,),
+        ).fetchall()
     assert top == "near"
+    assert keyword == [("far",)]
