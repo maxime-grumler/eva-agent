@@ -6,11 +6,18 @@
 # expect:
 #   metric: <name>, year      a reported value (EUR m)
 #   change: <name>            2025 value minus 2024 value (EUR m)
-#   calc: roic | wacc | eva | nopat | invested_capital, year
+#   calc: roic | wacc | eva | nopat | invested_capital, year     (adjusted figures)
+#   calc: roic_reported | eva_reported | momentum | growth_share, year
 #   scenario: {...}, year     EVA change in EUR m
+#   compare: <figure>, year, pick: max | min    company "all"; answer must name the company
+#   breakeven: margin, year   adjusted EBIT margin at which EVA is zero, in percent
+#   bridge: <step>, year      EVA change of one adjustment step, in EUR m
 #
 # kind groups the questions for reporting: lookup, notes_lookup, multi_step, calculation,
-# scenario.
+# scenario (v1); comparison, goal_seek, valuation, held_out (added in v2).
+#
+# added: v1 questions were in the first evaluation; v2 questions were written afterwards,
+# together with the tools compare_companies, breakeven_margin and calculate_change.
 
 - id: sap-revenue
   company: sap
@@ -131,3 +138,91 @@
   kind: calculation
   question: What was Heidelberg Materials' NOPAT in 2025 under this project's method, in EUR millions?
   expect: {calc: nopat, year: 2025}
+
+# --- v2: harder questions, added after the first evaluation -------------------------------
+
+- id: cmp-roic
+  company: all
+  kind: comparison
+  added: v2
+  question: Which of the four companies had the highest adjusted ROIC in 2025 under this project's method, and what was it in percent?
+  expect: {compare: roic_adjusted, year: 2025, pick: max}
+  must_mention: beiersdorf
+
+- id: cmp-eva
+  company: all
+  kind: comparison
+  added: v2
+  question: Which of the four companies had the lowest adjusted EVA in 2025, and how large was it in EUR millions?
+  expect: {compare: eva_adjusted, year: 2025, pick: min}
+  must_mention: heidelberg
+
+- id: sap-breakeven
+  company: sap
+  kind: goal_seek
+  added: v2
+  question: At what adjusted EBIT margin would SAP's EVA in 2025 have been exactly zero, with everything else unchanged, in percent?
+  expect: {breakeven: margin, year: 2025}
+
+- id: hm-breakeven-2024
+  company: heidelberg_materials
+  kind: goal_seek
+  added: v2
+  question: At what adjusted EBIT margin would Heidelberg Materials have earned an EVA of zero in 2024, in percent?
+  expect: {breakeven: margin, year: 2024}
+
+- id: sap-momentum
+  company: sap
+  kind: valuation
+  added: v2
+  question: What was SAP's EVA Momentum in 2025 (change in adjusted EVA from 2024 to 2025 divided by 2024 revenue), in percent?
+  expect: {calc: momentum, year: 2025}
+
+- id: hm-growth-share
+  company: heidelberg_materials
+  kind: valuation
+  added: v2
+  question: What share of Heidelberg Materials' enterprise value at the end of 2025 was future growth value (enterprise value minus capital minus EVA/WACC), in percent?
+  expect: {calc: growth_share, year: 2025}
+
+- id: sap-eva-reported-2024
+  company: sap
+  kind: calculation
+  added: v2
+  question: What was SAP's reported EVA in 2024, before any adjustments, in EUR millions?
+  expect: {calc: eva_reported, year: 2024}
+
+- id: hm-one-off-effect
+  company: heidelberg_materials
+  kind: valuation
+  added: v2
+  question: By how many EUR millions did normalizing the one-off result change Heidelberg Materials' EVA in 2025?
+  expect: {bridge: One-off, year: 2025}
+
+- id: bdf-roic
+  company: beiersdorf
+  kind: held_out
+  added: v2
+  question: What was Beiersdorf's adjusted ROIC in 2025 under this project's method, in percent?
+  expect: {calc: roic, year: 2025}
+
+- id: bdf-securities
+  company: beiersdorf
+  kind: held_out
+  added: v2
+  question: What were Beiersdorf's securities (current and non-current together) at the end of 2025, in EUR millions?
+  expect: {metric: non_operating_investments, year: 2025}
+
+- id: bdf-scenario-wacc
+  company: beiersdorf
+  kind: held_out
+  added: v2
+  question: By how many EUR millions would Beiersdorf's 2025 EVA change if its WACC were 1 percentage point higher?
+  expect: {scenario: {wacc_change_pp: 1}, year: 2025}
+
+- id: bdf-lease
+  company: beiersdorf
+  kind: held_out
+  added: v2
+  question: What were Beiersdorf's total lease liabilities at the end of 2024, in EUR millions?
+  expect: {metric: lease_liabilities, year: 2024}

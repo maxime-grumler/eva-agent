@@ -266,11 +266,11 @@ def cmd_eval_qa(args) -> None:
             expected = expected_value(q)
             for system in ("rag", "agent"):
                 a = (
-                    ask_rag(q.question, q.company, conn)
+                    ask_rag(q.question, q.companies, conn)
                     if system == "rag"
                     else ask(q.question, tools)
                 )
-                ok = is_correct(q, a.value, expected)
+                ok = is_correct(q, a.value, expected, a.answer)
                 results.append(
                     {
                         "id": q.id,
@@ -427,7 +427,7 @@ def cmd_offline_import(args) -> None:
                     if path.exists()
                     else {"answer": "", "value": None, "unit": "", "pages": []}
                 )
-                ok = is_correct(q, data["value"], expected)
+                ok = is_correct(q, data["value"], expected, data.get("answer", ""))
                 results.append(
                     {
                         "id": q.id,

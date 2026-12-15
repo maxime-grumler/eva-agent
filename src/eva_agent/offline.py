@@ -42,7 +42,7 @@ def export(conn: psycopg.Connection, out: Path = OFFLINE_DIR) -> list[Path]:
         (out / "extraction" / f"{key}.pages.json").write_text(json.dumps(pages))
         written.append(path)
     for q in load_questions():
-        system, user, pages = build_rag_request(q.question, q.company, conn)
+        system, user, pages = build_rag_request(q.question, q.companies, conn)
         path = out / "rag" / f"{q.id}.request.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(_request_file(system, user, ANSWER_SCHEMA))
