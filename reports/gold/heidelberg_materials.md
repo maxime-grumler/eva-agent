@@ -2,7 +2,7 @@
 
 *Source of inputs: hand-checked gold values (data/gold). EUR millions. Method: [methodology](../../docs/methodology.md).*
 
-**Heidelberg Materials AG creates value in 2025:** ROIC of 9.3 % against a WACC of 8.3 %, a spread of +1.0 pp and an EVA of +261.
+**Heidelberg Materials AG creates value in 2025:** ROIC of 10.0 % against a WACC of 8.3 %, a spread of +1.7 pp and an EVA of +432 after adjustments (reported: +261). EVA Momentum (change in EVA / prior-year revenue) is +0.5 %.
 
 ## ROIC vs WACC
 
@@ -11,31 +11,46 @@
 | Revenue | 21,460 | 21,156 |
 | EBIT margin | 14.5 % | 13.1 % |
 | Effective tax rate | 25.7 % | 27.2 % |
-| NOPAT | 2,317 | 2,014 |
-| Invested capital (year end) | 24,785 | 24,951 |
-| Capital base for ROIC | 24,868 (average) | 24,951 (closing) |
-| ROIC | 9.3 % | 8.1 % |
+| ROIC reported | 9.3 % | 8.3 % |
+| NOPAT adjusted | 2,513 | 2,332 |
+| Adjusted capital (year end) | 25,174 | 25,161 |
+| Capital base for ROIC | 25,168 (average) | 24,201 (average) |
+| **ROIC adjusted** | **10.0 %** | **9.6 %** |
 | WACC | 8.3 % | 8.2 % |
-| **EVA** | **+261** | **-43** |
+| EVA reported | +261 | +23 |
+| **EVA adjusted** | **+432** | **+336** |
 
-## EVA bridge 2025
+## EVA in one line (2025)
 
 | Step | Value |
 |---|---:|
-| EBIT | 3,118 |
-| − Taxes at 25.7 % | -800 |
-| = NOPAT | 2,317 |
-| − Capital charge (8.3 % × 24,868) | -2,056 |
-| **= EVA** | **+261** |
+| Adjusted EBIT | 3,381 |
+| − Taxes at 25.7 % | -868 |
+| = NOPAT | 2,513 |
+| − Capital charge (8.3 % × 25,168) | -2,081 |
+| **= EVA** | **+432** |
+
+## From reported to adjusted EVA (2025)
+
+| Step | NOPAT | Capital | EVA |
+|---|---:|---:|---:|
+| Reported (EBIT after tax; equity + debt + leases − cash) | 2,317 | 24,868 | +261 |
+| Non-operating investments out of capital | 0 | -116 | +10 |
+| One-off result normalized | +196 | +416 | +162 |
+| R&D capitalized | 0 | 0 | 0 |
+| **Adjusted** | **2,513** | **25,168** | **+432** |
+
+R&D is 0.6 % of revenue, below the materiality threshold, so it stays an expense. One-off result in 2025: -264. See the methodology for each adjustment.
 
 ## What moves EVA (2025 base)
 
 | Scenario | EVA change |
 |---|---:|
 | EBIT margin +1 pp | +160 |
-| Revenue +10 % at constant margin | +232 |
-| Invested capital -10 % | +206 |
-| WACC +1 pp | -249 |
+| Revenue +10 %, capital unchanged | +251 |
+| Revenue +10 %, capital +10 % | +43 |
+| Invested capital -10 % | +208 |
+| WACC +1 pp | -252 |
 
 ## WACC build-up
 
@@ -49,6 +64,32 @@
 | Cost of debt after tax | 2.9 % | Credit spread 1.1 %: Rating BBB (S&P) / Baa2 (Moody's), Heidelberg Materials Annual and Sustainability Report 2025, page 269. Spread for Baa2/BBB from Damodaran, Ratings and Default Spread, Jan 2026. |
 
 **Cross-check.** Heidelberg Materials AG's own goodwill impairment test used discount rates of 8.0 % to 8.9 % after tax (page 248). The WACC used here lies inside that range.
+
+## What the market pays for
+
+| | 2025 | 2024 |
+|---|---:|---:|
+| Enterprise value (market cap + minorities + debt + leases − cash − investments) | 45,826 | 27,335 |
+| − Adjusted capital (year end) | 25,174 | 25,161 |
+| = Market value added (MVA) | +20,651 | +2,174 |
+| Value of current operations (capital + EVA / WACC) | 30,402 | 29,235 |
+| **Future growth value** (enterprise value − current operations) | **+15,424** | **-1,900** |
+| Share of enterprise value that needs EVA growth | 33.7 % | -7.0 % |
+
+A high future growth value means the share price already assumes EVA will rise; a negative one means the market values the business below what today's EVA would justify.
+
+## Reconciliation with Heidelberg Materials AG's own ROIC
+
+| | 2025 | 2024 |
+|---|---:|---:|
+| Company NOPAT | 2,587 | 2,374 |
+| This project, adjusted NOPAT | 2,513 | 2,332 |
+| Company invested capital (year end) | 24,601 | 24,944 |
+| This project, adjusted capital (year end) | 25,174 | 25,161 |
+| **Company ROIC** | **10.4 %** | **9.9 %** |
+| **This project, adjusted ROIC** | **10.0 %** | **9.6 %** |
+
+Company definition (page 58): NOPAT = result from current operations (RCO, before the additional ordinary result) minus an adjusted current tax expense. Invested capital = equity incl. non-controlling interests + net debt - loans and financial investments - current interest-bearing receivables. ROIC = NOPAT / average invested capital.
 
 ## Inputs and where they come from
 
@@ -64,5 +105,7 @@
 | Financial debt | 6,919.1 | 7,052.3 | 245 | 31 December 2025 6,430.6 488.5 115.4 1,192.8 |
 | Lease liabilities | 1,192.8 | 1,143.6 | 245 | 31 December 2025 6,430.6 488.5 115.4 1,192.8 |
 | Cash and cash equivalents | 2,627.4 | 3,220.1 | 216 | Cash and cash equivalents 8.13 3,220.1 2,627.4 |
+| Non-operating investments | 124.6 | 107.0 | 216 | Financial investments 9.3 107.0 124.6 |
+| One-off result above EBIT | -263.9 | -436.2 | 214 | Additional ordinary result –436.2 –263.9 |
 
-Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions.
+Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions. Opening balances for the prior year and R&D history come from earlier reports (`data/gold/history.csv`).

@@ -2,7 +2,7 @@
 
 *Source of inputs: hand-checked gold values (data/gold). EUR millions. Method: [methodology](../../docs/methodology.md).*
 
-**SAP SE creates value in 2025:** ROIC of 15.0 % against a WACC of 8.5 %, a spread of +6.5 pp and an EVA of +2,982.
+**SAP SE creates value in 2025:** ROIC of 13.5 % against a WACC of 8.5 %, a spread of +5.0 pp and an EVA of +2,629 after adjustments (reported: +2,982). EVA Momentum (change in EVA / prior-year revenue) is +3.9 %.
 
 ## ROIC vs WACC
 
@@ -11,31 +11,46 @@
 | Revenue | 36,800 | 34,176 |
 | EBIT margin | 26.1 % | 13.6 % |
 | Effective tax rate | 28.7 % | 33.9 % |
-| NOPAT | 6,860 | 3,085 |
-| Invested capital (year end) | 44,329 | 46,849 |
-| Capital base for ROIC | 45,589 (average) | 46,849 (closing) |
-| ROIC | 15.0 % | 6.6 % |
+| ROIC reported | 15.0 % | 6.8 % |
+| NOPAT adjusted | 7,096 | 5,593 |
+| Adjusted capital (year end) | 51,414 | 53,587 |
+| Capital base for ROIC | 52,500 (average) | 50,753 (average) |
+| **ROIC adjusted** | **13.5 %** | **11.0 %** |
 | WACC | 8.5 % | 8.5 % |
-| **EVA** | **+2,982** | **-886** |
+| EVA reported | +2,982 | -769 |
+| **EVA adjusted** | **+2,629** | **+1,291** |
 
-## EVA bridge 2025
+## EVA in one line (2025)
 
 | Step | Value |
 |---|---:|
-| EBIT | 9,617 |
-| − Taxes at 28.7 % | -2,757 |
-| = NOPAT | 6,860 |
-| − Capital charge (8.5 % × 45,589) | -3,878 |
-| **= EVA** | **+2,982** |
+| Adjusted EBIT | 9,947 |
+| − Taxes at 28.7 % | -2,851 |
+| = NOPAT | 7,096 |
+| − Capital charge (8.5 % × 52,500) | -4,466 |
+| **= EVA** | **+2,629** |
+
+## From reported to adjusted EVA (2025)
+
+| Step | NOPAT | Capital | EVA |
+|---|---:|---:|---:|
+| Reported (EBIT after tax; equity + debt + leases − cash) | 6,860 | 45,589 | +2,982 |
+| Non-operating investments out of capital | 0 | -8,089 | +688 |
+| One-off result normalized | +2 | +2,080 | -175 |
+| R&D capitalized | +233 | +12,920 | -866 |
+| **Adjusted** | **7,096** | **52,500** | **+2,629** |
+
+R&D is 18.0 % of revenue, so it is capitalized and amortized straight-line over 3 years. One-off result in 2025: -3. See the methodology for each adjustment.
 
 ## What moves EVA (2025 base)
 
 | Scenario | EVA change |
 |---|---:|
 | EBIT margin +1 pp | +263 |
-| Revenue +10 % at constant margin | +686 |
-| Invested capital -10 % | +388 |
-| WACC +1 pp | -456 |
+| Revenue +10 %, capital unchanged | +710 |
+| Revenue +10 %, capital +10 % | +263 |
+| Invested capital -10 % | +447 |
+| WACC +1 pp | -525 |
 
 ## WACC build-up
 
@@ -49,6 +64,19 @@
 | Cost of debt after tax | 2.5 % | Credit spread 0.7 %: Rating A+ (S&P) / A1 (Moody's), SAP Integrated Report 2025, page 66. Spread for A1/A+ from Damodaran, Ratings, Interest Coverage Ratios and Default Spread, Jan 2026. |
 
 **Cross-check.** SAP SE's own goodwill impairment test used discount rates of 10.2 % to 11.7 % after tax (page 259). The WACC used here is below that range; see the methodology for why the two differ.
+
+## What the market pays for
+
+| | 2025 | 2024 |
+|---|---:|---:|
+| Enterprise value (market cap + minorities + debt + leases − cash − investments) | 247,664 | 283,613 |
+| − Adjusted capital (year end) | 51,414 | 53,587 |
+| = Market value added (MVA) | +196,250 | +230,026 |
+| Value of current operations (capital + EVA / WACC) | 82,323 | 68,815 |
+| **Future growth value** (enterprise value − current operations) | **+165,341** | **+214,798** |
+| Share of enterprise value that needs EVA growth | 66.8 % | 75.7 % |
+
+A high future growth value means the share price already assumes EVA will rise; a negative one means the market values the business below what today's EVA would justify.
 
 ## Inputs and where they come from
 
@@ -64,5 +92,7 @@
 | Financial debt | 5,792.0 | 8,937.0 | 272 | Financial debt 1,600 4,550 1,598 4,194 5,792 |
 | Lease liabilities | 1,684.0 | 1,715.0 | 263 | Current lease liabilities 254 295 / Non-current lease liabilities 1,430 1,420 |
 | Cash and cash equivalents | 8,220.0 | 9,609.0 | 213 | Cash and cash equivalents (E.3) 8,220 9,609 |
+| Non-operating investments | 8,080.0 | 8,098.0 | 264 | Equity investments 0 6,716 6,716 0 6,545 6,545 / Time deposits 1,226 0 1,226 1,425 0 1,425 |
+| One-off result above EBIT | -3.0 | -3,144.0 | 211 | Restructuring (B.6) –3 –3,144 –215 |
 
-Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions.
+Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions. Opening balances for the prior year and R&D history come from earlier reports (`data/gold/history.csv`).

@@ -2,7 +2,7 @@
 
 *Source of inputs: hand-checked gold values (data/gold). EUR millions. Method: [methodology](../../docs/methodology.md).*
 
-**adidas AG creates value in 2025:** ROIC of 16.3 % against a WACC of 9.1 %, a spread of +7.2 pp and an EVA of +684.
+**adidas AG creates value in 2025:** ROIC of 16.6 % against a WACC of 9.1 %, a spread of +7.4 pp and an EVA of +698 after adjustments (reported: +684). EVA Momentum (change in EVA / prior-year revenue) is +2.2 %.
 
 ## ROIC vs WACC
 
@@ -11,31 +11,46 @@
 | Revenue | 24,811 | 23,683 |
 | EBIT margin | 8.3 % | 5.6 % |
 | Effective tax rate | 24.3 % | 26.5 % |
-| NOPAT | 1,556 | 983 |
-| Invested capital (year end) | 10,062 | 8,999 |
-| Capital base for ROIC | 9,530 (average) | 8,999 (closing) |
-| ROIC | 16.3 % | 10.9 % |
+| ROIC reported | 16.3 % | 10.9 % |
+| NOPAT adjusted | 1,556 | 983 |
+| Adjusted capital (year end) | 9,943 | 8,822 |
+| Capital base for ROIC | 9,382 (average) | 8,836 (average) |
+| **ROIC adjusted** | **16.6 %** | **11.1 %** |
 | WACC | 9.1 % | 9.1 % |
-| **EVA** | **+684** | **+164** |
+| EVA reported | +684 | +161 |
+| **EVA adjusted** | **+698** | **+179** |
 
-## EVA bridge 2025
+## EVA in one line (2025)
 
 | Step | Value |
 |---|---:|
-| EBIT | 2,056 |
+| Adjusted EBIT | 2,056 |
 | − Taxes at 24.3 % | -500 |
 | = NOPAT | 1,556 |
-| − Capital charge (9.1 % × 9,530) | -871 |
-| **= EVA** | **+684** |
+| − Capital charge (9.1 % × 9,382) | -858 |
+| **= EVA** | **+698** |
+
+## From reported to adjusted EVA (2025)
+
+| Step | NOPAT | Capital | EVA |
+|---|---:|---:|---:|
+| Reported (EBIT after tax; equity + debt + leases − cash) | 1,556 | 9,530 | +684 |
+| Non-operating investments out of capital | 0 | -148 | +14 |
+| One-off result normalized | 0 | 0 | 0 |
+| R&D capitalized | 0 | 0 | 0 |
+| **Adjusted** | **1,556** | **9,382** | **+698** |
+
+R&D is 0.6 % of revenue, below the materiality threshold, so it stays an expense. One-off result in 2025: 0. See the methodology for each adjustment.
 
 ## What moves EVA (2025 base)
 
 | Scenario | EVA change |
 |---|---:|
 | EBIT margin +1 pp | +188 |
-| Revenue +10 % at constant margin | +156 |
-| Invested capital -10 % | +87 |
-| WACC +1 pp | -95 |
+| Revenue +10 %, capital unchanged | +156 |
+| Revenue +10 %, capital +10 % | +70 |
+| Invested capital -10 % | +86 |
+| WACC +1 pp | -94 |
 
 ## WACC build-up
 
@@ -49,6 +64,19 @@
 | Cost of debt after tax | 2.7 % | Credit spread 0.8 %: Rating A (S&P, upgraded June 2025) / A3 (Moody's), adidas Annual Report 2025, pages 93 and 360. Spread for A2/A from Damodaran, Ratings and Default Spread, Jan 2026. |
 
 **Cross-check.** adidas AG's own goodwill impairment test used discount rates of 11.7 % to 16.4 % before tax (page 343). Pre-tax rates are higher than an after-tax WACC by construction, so only the order of magnitude can be compared.
+
+## What the market pays for
+
+| | 2025 | 2024 |
+|---|---:|---:|
+| Enterprise value (market cap + minorities + debt + leases − cash − investments) | 34,596 | 45,627 |
+| − Adjusted capital (year end) | 9,943 | 8,822 |
+| = Market value added (MVA) | +24,653 | +36,805 |
+| Value of current operations (capital + EVA / WACC) | 17,579 | 10,787 |
+| **Future growth value** (enterprise value − current operations) | **+17,017** | **+34,840** |
+| Share of enterprise value that needs EVA growth | 49.2 % | 76.4 % |
+
+A high future growth value means the share price already assumes EVA will rise; a negative one means the market values the business below what today's EVA would justify.
 
 ## Inputs and where they come from
 
@@ -64,5 +92,7 @@
 | Financial debt | 2,641.0 | 2,485.0 | 310 | Short-term borrowings 645 / Long-term borrowings 1,996 |
 | Lease liabilities | 2,913.0 | 3,102.0 | 310 | Current lease liabilities 603 / Non-current lease liabilities 2,310 |
 | Cash and cash equivalents | 1,617.0 | 2,455.0 | 309 | Cash and cash equivalents 04 1,617 2,455 (34.1%) |
+| Non-operating investments | 119.0 | 177.0 | 345 | Investment in FC Bayern München AG 93 91 / Other equity investments 26 86 |
+| One-off result above EBIT | 0 | 0 | – | no such line in the income statement |
 
-Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions.
+Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions. Opening balances for the prior year and R&D history come from earlier reports (`data/gold/history.csv`).
