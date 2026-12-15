@@ -131,6 +131,18 @@ def test_components_are_summed_in_python():
     assert v.value == 1684 and v.valid
 
 
+@pytest.mark.parametrize("unit", ["€m", "€ million", "€ millions", "EUR m", "in EURm"])
+def test_million_units_as_printed_are_accepted(unit):
+    v = build_value(
+        _item("lease_liabilities", 2025, ("254", 263, "Current 254 295"), unit=unit),
+        LEASES,
+        PAGES,
+        STATEMENT_VALUES,
+        KIND,
+    )
+    assert "wrong_scale" not in v.issues
+
+
 def test_invented_quote_and_scale_are_flagged():
     v = build_value(
         _item("revenue", 2025, ("36.8", 211, "Revenue grew to €36.8 billion"), unit="€ billions"),

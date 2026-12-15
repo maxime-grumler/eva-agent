@@ -78,7 +78,7 @@ def build_value(
     if not item.found or not item.components:
         return MetricValue(item.metric, item.year, None, item.unit, None, "", [], ["not_found"])
 
-    if "million" not in item.unit.lower() and not re.search(r"\b(€|eur)\s?m\b", item.unit.lower()):
+    if "million" not in item.unit.lower() and not re.search(r"(€|\beur)\s?m\b", item.unit.lower()):
         issues.append("wrong_scale")
 
     total = 0.0
