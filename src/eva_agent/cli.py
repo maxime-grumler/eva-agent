@@ -159,6 +159,47 @@ def _write(name: str, data, markdown: str) -> None:
     print(f"wrote data/results/{name}.json and .md")
 
 
+def cmd_eval_faults(args) -> None:
+    from eva_agent.db import connect
+    from eva_agent.evals.faults import FAULTS, run_faults
+
+    companies = _companies(args.company)
+    results = {}
+    with connect() as conn:
+        for key, c in companies.items():
+            results[key] = run_faults(conn, key, c.fiscal_years)
+            caught, total = results[key].total
+            print(f"{key}: {caught}/{total} injected errors caught")
+    head = " | ".join(companies)
+    lines = [
+        "# Fault injection: which extraction errors does validation catch?",
+        "",
+        f"Run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC. Each row breaks one gold value in one way and",
+        "runs the unchanged validation; *caught* means the value is rejected. No LLM involved.",
+        "",
+        f"| Fault | {head} | All |",
+        "|---|" + "---:|" * (len(companies) + 1),
+    ]
+    for fault in FAULTS:
+        cells, c_all, t_all = [], 0, 0
+        for key in companies:
+            c, t = results[key].summary().get(fault, (0, 0))
+            cells.append(f"{c}/{t}" if t else "–")
+            c_all, t_all = c_all + c, t_all + t
+        share = f" ({c_all / t_all:.0%})" if t_all else ""
+        lines.append(f"| {fault} | " + " | ".join(cells) + f" | {c_all}/{t_all}{share} |")
+    c_all = sum(r.total[0] for r in results.values())
+    t_all = sum(r.total[1] for r in results.values())
+    lines += [
+        "| **All** | "
+        + " | ".join(f"{r.total[0]}/{r.total[1]}" for r in results.values())
+        + f" | **{c_all}/{t_all} ({c_all / t_all:.0%})** |",
+        "",
+    ]
+    data = {key: r.rows for key, r in results.items()}
+    _write("eval_faults", data, "\n".join(lines))
+
+
 def cmd_eval_extraction(args) -> None:
     from eva_agent.db import connect
     from eva_agent.evals.extraction import score_extraction
@@ -441,6 +482,12 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("eval-extraction", help="score the latest extraction runs against gold")
     p.add_argument("--company")
     p.set_defaults(func=cmd_eval_extraction)
+
+    p = sub.add_parser(
+        "eval-faults", help="inject typical errors and count what validation catches"
+    )
+    p.add_argument("--company")
+    p.set_defaults(func=cmd_eval_faults)
 
     p = sub.add_parser("eval-qa", help="(API) run the question set with plain RAG and the agent")
     p.add_argument("--limit", type=int)

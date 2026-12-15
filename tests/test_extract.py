@@ -8,6 +8,7 @@ import pytest
 
 from eva_agent import llm
 from eva_agent.config import MetricDefinition
+from eva_agent.evals.faults import perfect_output
 from eva_agent.extract.schema import OUTPUT_SCHEMA, Component, ExtractedItem
 from eva_agent.extract.validate import (
     build_value,
@@ -222,44 +223,6 @@ def _db_with_reports() -> bool:
         return False
 
 
-def _printed(component: str) -> str:
-    return f"{float(component):,.1f}" if "." in component else f"{int(component):,}"
-
-
-def _quote_for(source_text: str, printed: str) -> str:
-    """The part of a multi-line gold quote that contains this number."""
-    parts = source_text.split(" / ")
-    norm = printed.lstrip("-")
-    return next((p for p in parts if norm in p), source_text)
-
-
-def _perfect_model_output(company: str) -> dict:
-    """What a model that copies the hand-checked values would return."""
-    from eva_agent.gold import load_gold
-
-    return {
-        "values": [
-            {
-                "metric": g.metric,
-                "year": g.year,
-                "found": g.value is not None,
-                "unit": "€ millions",
-                "components": [
-                    {
-                        "label": g.metric,
-                        "value_as_printed": _printed(number),
-                        "page": page,
-                        "source_text": _quote_for(g.source_text, _printed(number)),
-                    }
-                    for number, page in g.parts
-                ],
-                "comment": "",
-            }
-            for g in load_gold(company)
-        ]
-    }
-
-
 @pytest.mark.skipif(not _db_with_reports(), reason="needs Postgres with the reports ingested")
 @pytest.mark.parametrize("company", ["sap", "adidas", "heidelberg_materials", "beiersdorf"])
 def test_extraction_flow_accepts_every_gold_value(company):
@@ -270,7 +233,7 @@ def test_extraction_flow_accepts_every_gold_value(company):
     from eva_agent.extract.extractor import extract_company
     from eva_agent.gold import gold_metrics, load_gold
 
-    client = FakeClient(_perfect_model_output(company))
+    client = FakeClient(perfect_output(company))
     with connect() as conn:
         values, usage, pages = extract_company(conn, company, [2025, 2024], client=client)
     gold_pages = {page for g in load_gold(company) for _, page in g.parts}
@@ -284,3 +247,16 @@ def test_extraction_flow_accepts_every_gold_value(company):
         assert v.valid, (v.metric, v.year, v.issues)
         assert v.value == pytest.approx(gold[v.metric][v.year])
     assert usage.calls == 1
+
+
+@pytest.mark.skipif(not _db_with_reports(), reason="needs Postgres with the reports ingested")
+def test_fault_injection_catches_format_errors_but_not_wrong_lines():
+    from eva_agent.db import connect
+    from eva_agent.evals.faults import run_faults
+
+    with connect() as conn:
+        summary = run_faults(conn, "adidas", [2025, 2024]).summary()
+    for fault in ("thousands", "wrong_unit", "invented_quote"):
+        caught, tried = summary[fault]
+        assert caught == tried > 0, fault
+    assert summary["wrong_line"][0] == 0  # a known blind spot, reported in the README

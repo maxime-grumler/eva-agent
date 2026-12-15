@@ -1,0 +1,5404 @@
+{
+  "sap": [
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "sap",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    }
+  ],
+  "adidas": [
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page",
+        "wrong_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page",
+        "wrong_statement"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "adidas",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    }
+  ],
+  "heidelberg_materials": [
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "heidelberg_materials",
+      "metric": "one_off_result",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    }
+  ],
+  "beiersdorf": [
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "revenue",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "ebit_above_revenue",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "ebit",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "profit_before_tax",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "tax_above_profit",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "income_tax_expense",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "rd_expense",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_assets",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "equity_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "total_equity",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "debt_above_assets",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "financial_debt",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "lease_liabilities",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2025,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": true,
+      "issues": [
+        "not_in_statement"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "cash_above_assets",
+        "not_in_statement",
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "not_in_statement",
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "cash",
+      "year": 2024,
+      "fault": "wrong_line",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2025,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "other_year",
+      "caught": false,
+      "issues": []
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "thousands",
+      "caught": true,
+      "issues": [
+        "value_not_in_quote"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_unit",
+      "caught": true,
+      "issues": [
+        "wrong_scale"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "wrong_page",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "invented_quote",
+      "caught": true,
+      "issues": [
+        "quote_not_on_page"
+      ]
+    },
+    {
+      "company": "beiersdorf",
+      "metric": "non_operating_investments",
+      "year": 2024,
+      "fault": "missing_part",
+      "caught": false,
+      "issues": []
+    }
+  ]
+}
