@@ -68,15 +68,47 @@ Measured without an LLM:
 | Validator false alarms on the 60 correct gold values | 0 |
 | Tests | 100 pass locally; CI runs all that do not need the report PDFs |
 
-Measured with Claude (`eva extract`, `eva eval-extraction`, `eva eval-qa`):
+Measured with Claude Opus 5.5, offline mode (see below), on 15 Dec 2026.
+Full tables: [`data/results/eval_extraction.md`](data/results/eval_extraction.md),
+[`data/results/eval_qa.md`](data/results/eval_qa.md).
 
 | Measure | Result |
 |---|---|
-| Extraction accuracy vs gold (60 values) | _not measured yet_ |
-| Wrong values caught by validation | _not measured yet_ |
-| Cost per report | _not measured yet_ |
-| Plain RAG vs agent, 20 fixed questions: accuracy | _not measured yet_ |
-| Plain RAG vs agent: cost and latency per question | _not measured yet_ |
+| Extraction accuracy vs gold | 60 of 60 values correct (SAP 20/20, adidas 20/20, Heidelberg Materials 20/20) |
+| Values passing validation | 60 of 60; no wrong value occurred, so the error catch rate is not measured |
+| ROIC and EVA from extracted values | identical to the gold-based table above ([`reports/extraction`](reports/extraction)) |
+| Plain RAG, 20 fixed questions | 5 of 20 correct |
+| Agent with tools, same questions | 18 of 20 correct, 1.1 tool calls per question |
+| Cost and latency per report or question | not measured: offline mode runs inside a Claude Code session, which reports no per-call usage |
+
+By question type (correct / asked):
+
+| | lookup | notes lookup | calculation | scenario | multi-step |
+|---|---:|---:|---:|---:|---:|
+| Plain RAG | 4/4 | 1/4 | 0/7 | 0/3 | 0/2 |
+| Agent | 4/4 | 4/4 | 7/7 | 3/3 | 0/2 |
+
+What the numbers say:
+
+- **Plain RAG finds single printed numbers but fails as soon as a number must be combined.** For
+  13 questions the retrieved passages did not hold all inputs, so it answered "not available"
+  (correct behaviour, but no answer). Two answers were wrong: SAP's financial debt at nominal
+  instead of carrying amount, and an EBIT change derived from other lines.
+- **The agent fails exactly where its tools end.** The two misses are "by how much did X change
+  from 2024 to 2025": no tool returns a difference, and the agent is told never to calculate.
+  It reported both values instead. A `compare_metric` tool would close this gap.
+- **Caveats.** The gold values were also prepared with Claude (statement values by the
+  deterministic parser, note values read from the PDF in a Claude Code session), so extraction
+  and gold are not fully independent until the gold values are checked by hand. The extraction
+  subagents never saw the gold files. 60/60 also means the validator's ability to catch errors
+  is still untested on real mistakes; the unit tests cover it with constructed ones.
+
+**Offline mode.** The pipeline normally calls the Claude API. Without an API key,
+`eva offline-export` writes every request to `data/offline/` exactly as the API would receive
+it. Here, fresh Claude Code subagents answered them (one per company for extraction, one for
+the RAG questions, one acting as the agent through `eva tool`), with no access to gold values.
+`eva offline-import` then ran the unchanged Python validation and grading. Any other model can
+answer the same files.
 
 ## Setup
 
@@ -120,6 +152,15 @@ uv run eva memo                            # memos from the extracted values
 uv run eva ask "Did adidas create value in 2025?"
 uv run eva ask "What was SAP's ROIC in 2025?" --rag --company sap
 uv run eva eval-qa                         # 20 questions, plain RAG and agent
+```
+
+Without an API key (any model answers the exported requests):
+
+```bash
+uv run eva offline-export                  # requests to data/offline/
+uv run eva offline-import extraction --model "<model name>"
+uv run eva tool get_metric '{"company": "sap", "metric": "cash", "year": 2025}' --question sap-x
+uv run eva offline-import qa --model "<model name>"
 ```
 
 The model is `claude-opus-5-5` by default; set `EVA_MODEL` and `EVA_EFFORT` to compare others.
