@@ -100,7 +100,7 @@ def cmd_analyze(args) -> None:
 
 
 def cmd_memo(args) -> None:
-    from eva_agent.analysis import analyze
+    from eva_agent.analysis import MissingMetricError, analyze
     from eva_agent.config import load_market
     from eva_agent.db import connect
     from eva_agent.report import render_memo
@@ -113,9 +113,12 @@ def cmd_memo(args) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for key, c in _companies(args.company).items():
         evidence = {k: (e.value, e.page, e.quote) for k, e in source.evidence(key).items()}
-        memo = render_memo(
-            analyze(key, c, market, metrics_of(source, key)), c, market, evidence, source.label
-        )
+        try:
+            analysis = analyze(key, c, market, metrics_of(source, key))
+        except MissingMetricError as exc:
+            print(f"{key}: no memo, {exc} (run eva extract, or use --source gold)")
+            continue
+        memo = render_memo(analysis, c, market, evidence, source.label)
         path = out_dir / f"{key}.md"
         path.write_text(memo)
         print(f"wrote {path.relative_to(ROOT)}")
