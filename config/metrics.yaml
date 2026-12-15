@@ -33,7 +33,10 @@ metrics:
   rd_expense:
     statement: income_statement
     sign: expense_positive
-    definition: Research and development expense as shown in the income statement, stored as a positive number.
+    definition: >-
+      Research and development expense recognised in profit or loss (not total R&D spending
+      including capitalised development costs). From the income statement or, if not shown
+      there, from the notes or the management report.
     labels: [Research and development, Forschung und Entwicklung]
 
   total_assets:
@@ -52,15 +55,19 @@ metrics:
     statement: notes
     sign: positive
     definition: >-
-      Interest-bearing financial liabilities (bonds, loans, commercial paper), current plus
-      non-current, excluding lease liabilities and derivatives. Balance sheet lines called
-      "financial liabilities" often include lease liabilities, so take this from the notes.
-    labels: [Financial liabilities, Borrowings, Financial debt, Finanzschulden]
+      Interest-bearing financial debt at carrying amount: bonds, bank loans, commercial paper
+      and private placements, current plus non-current. Exclude lease liabilities, derivatives,
+      put options of non-controlling interests and other financial liabilities. Balance sheet
+      lines called "financial liabilities" often include leases, so prefer the notes. Report
+      the current and non-current parts (or the instrument types) as separate components.
+    labels: [Financial debt, Borrowings, Bonds payable, Bank loans, Short-term borrowings, Long-term borrowings]
 
   lease_liabilities:
     statement: notes
     sign: positive
-    definition: IFRS 16 lease liabilities, current plus non-current.
+    definition: >-
+      IFRS 16 lease liabilities, current plus non-current, from the balance sheet or the notes.
+      Report current and non-current as separate components.
     labels: [Lease liabilities, Leasingverbindlichkeiten]
 
   cash:

@@ -1,0 +1,21 @@
+company,metric,year,value,page,components,source_text,status
+adidas,cash,2025,1617.0,309,1617,"Cash and cash equivalents 04 1,617 2,455 (34.1%)",draft
+adidas,cash,2024,2455.0,309,2455,"Cash and cash equivalents 04 1,617 2,455 (34.1%)",draft
+adidas,ebit,2025,2056.0,311,2056,"Operating profit 2,056 1,337 53.8%",draft
+adidas,ebit,2024,1337.0,311,1337,"Operating profit 2,056 1,337 53.8%",draft
+adidas,financial_debt,2025,2641,310,645+1996,"Short-term borrowings 645 / Long-term borrowings 1,996",draft
+adidas,financial_debt,2024,2485,310,570+1915,"Short-term borrowings 570 / Long-term borrowings 1,915",draft
+adidas,income_tax_expense,2025,443.0,311,443,Income taxes 34 443 297 49.0%,draft
+adidas,income_tax_expense,2024,297.0,311,297,Income taxes 34 443 297 49.0%,draft
+adidas,lease_liabilities,2025,2913,310,603+2310,"Current lease liabilities 603 / Non-current lease liabilities 2,310",draft
+adidas,lease_liabilities,2024,3102,310,607+2495,"Current lease liabilities 607 / Non-current lease liabilities 2,495",draft
+adidas,profit_before_tax,2025,1820.0,311,1820,"Income before taxes 1,820 1,121 62.3%",draft
+adidas,profit_before_tax,2024,1121.0,311,1121,"Income before taxes 1,820 1,121 62.3%",draft
+adidas,rd_expense,2025,154,385,154,"expenses for research and development, which amounted to € 154 million in 2025 (2024: € 170 million)",draft
+adidas,rd_expense,2024,170,385,170,"expenses for research and development, which amounted to € 154 million in 2025 (2024: € 170 million)",draft
+adidas,revenue,2025,24811.0,311,24811,"Net sales 36 24,811 23,683 4.8%",draft
+adidas,revenue,2024,23683.0,311,23683,"Net sales 36 24,811 23,683 4.8%",draft
+adidas,total_assets,2025,20262.0,309,20262,"Total assets 20,262 20,655 (1.9%)",draft
+adidas,total_assets,2024,20655.0,309,20655,"Total assets 20,262 20,655 (1.9%)",draft
+adidas,total_equity,2025,6125.0,310,6125,"Total equity 6,125 5,867 4.4%",draft
+adidas,total_equity,2024,5867.0,310,5867,"Total equity 6,125 5,867 4.4%",draft

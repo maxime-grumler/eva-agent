@@ -5,6 +5,7 @@ description = "AI agent that reads annual reports and calculates ROIC and Econom
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.21.0",
     "fastembed>=0.10.0",
     "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.10",

@@ -1,0 +1,21 @@
+company,metric,year,value,page,components,source_text,status
+sap,cash,2025,8220.0,213,8220,"Cash and cash equivalents (E.3) 8,220 9,609",draft
+sap,cash,2024,9609.0,213,9609,"Cash and cash equivalents (E.3) 8,220 9,609",draft
+sap,ebit,2025,9617.0,211,9617,"Operating profit 9,617 4,665 5,799",draft
+sap,ebit,2024,4665.0,211,4665,"Operating profit 9,617 4,665 5,799",draft
+sap,financial_debt,2025,5792,272,1598+4194,"Financial debt 1,600 4,550 1,598 4,194 5,792",draft
+sap,financial_debt,2024,8937,272,3636+5301,"3,639 5,746 3,636 5,301 8,937",draft
+sap,income_tax_expense,2025,2944.0,211,2944,"Income tax expense (C.5) –2,944 –1,614 –1,741",draft
+sap,income_tax_expense,2024,1614.0,211,1614,"Income tax expense (C.5) –2,944 –1,614 –1,741",draft
+sap,lease_liabilities,2025,1684,263,254+1430,"Current lease liabilities 254 295 / Non-current lease liabilities 1,430 1,420",draft
+sap,lease_liabilities,2024,1715,263,295+1420,"Current lease liabilities 254 295 / Non-current lease liabilities 1,430 1,420",draft
+sap,profit_before_tax,2025,10270.0,211,10270,"Profit before tax from continuing operations (C.2) 10,270 4,764 5,341",draft
+sap,profit_before_tax,2024,4764.0,211,4764,"Profit before tax from continuing operations (C.2) 10,270 4,764 5,341",draft
+sap,rd_expense,2025,6633.0,211,6633,"Research and development (D.9) –6,633 –6,514 –6,324",draft
+sap,rd_expense,2024,6514.0,211,6514,"Research and development (D.9) –6,633 –6,514 –6,324",draft
+sap,revenue,2025,36800.0,211,36800,"Total revenue (A.1), (C.2) 36,800 34,176 31,207",draft
+sap,revenue,2024,34176.0,211,34176,"Total revenue (A.1), (C.2) 36,800 34,176 31,207",draft
+sap,total_assets,2025,70362.0,213,70362,"Total assets 70,362 74,237",draft
+sap,total_assets,2024,74237.0,213,74237,"Total assets 70,362 74,237",draft
+sap,total_equity,2025,45073.0,213,45073,"Total equity (E.2) 45,073 45,806",draft
+sap,total_equity,2024,45806.0,213,45806,"Total equity (E.2) 45,073 45,806",draft
