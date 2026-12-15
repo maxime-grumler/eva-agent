@@ -25,6 +25,29 @@ def _p(x: float) -> str:
     return f"{x * 100:.1f} %"
 
 
+def _cross_check(company: CompanyConfig, wacc: float) -> list[str]:
+    rates = company.impairment_test_rates
+    if rates is None:
+        return []
+    basis = "after tax" if rates.basis == "after_tax" else "before tax"
+    if rates.basis == "pre_tax":
+        verdict = "Pre-tax rates are higher than an after-tax WACC by construction, so only the order of magnitude can be compared."
+    elif rates.low <= wacc <= rates.high:
+        verdict = "The WACC used here lies inside that range."
+    else:
+        side = "below" if wacc < rates.low else "above"
+        verdict = (
+            f"The WACC used here is {side} that range; see the methodology for why the two differ."
+        )
+    return [
+        (
+            f"**Cross-check.** {company.name}'s own goodwill impairment test used discount rates of "
+            f"{_p(rates.low)} to {_p(rates.high)} {basis} (page {rates.page}). {verdict}"
+        ),
+        "",
+    ]
+
+
 def render_memo(
     analysis: CompanyAnalysis,
     company: CompanyConfig,
@@ -86,6 +109,7 @@ def render_memo(
         f"| Cost of equity | {_p(cur.wacc.cost_of_equity)} | CAPM |",
         f"| Cost of debt after tax | {_p(cur.wacc.cost_of_debt_after_tax)} | Credit spread {_p(company.wacc.credit_spread.value)}: {company.wacc.credit_spread.source.strip()} |",
         "",
+        *_cross_check(company, cur.wacc.wacc),
         "## Inputs and where they come from",
         "",
         f"| Metric | {cur.year} | {prev.year} | Page | Quote ({cur.year}) |",

@@ -50,6 +50,14 @@ companies:
         enabled: false
         useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
+    impairment_test_rates:
+      low: 0.102
+      high: 0.117
+      basis: after_tax
+      page: 259
+      source: >-
+        After-tax discount rates of the goodwill impairment test at 31 Dec 2025: Core Services
+        10.2 %, Applications, Technology & Support 11.7 %.
 
   adidas:
     name: adidas AG
@@ -76,6 +84,15 @@ companies:
         enabled: false
         useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
+    impairment_test_rates:
+      low: 0.117
+      high: 0.164
+      basis: pre_tax
+      page: 343
+      source: >-
+        Pre-tax discount rates by region at 31 Dec 2025: Europe 11.7 %, North America 12.0 %,
+        Greater China 12.2 %, South Korea 12.3 %, Japan 13.6 %, Emerging Markets 16.4 %. Pre-tax
+        rates are higher than an after-tax WACC by construction.
 
   heidelberg_materials:
     name: Heidelberg Materials AG
@@ -102,3 +119,12 @@ companies:
         enabled: false
         useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
+    impairment_test_rates:
+      low: 0.080
+      high: 0.089
+      basis: after_tax
+      page: 248
+      source: >-
+        After-tax phase-one WACC at 31 Dec 2025 for the CGUs that carry most of the goodwill:
+        North America 8.0 % (EUR 4.8 bn goodwill), Germany 8.1 %, Australia 8.6 %, United
+        Kingdom 8.9 %. All CGUs range from 7.9 % to 23.5 % (emerging markets at the top).

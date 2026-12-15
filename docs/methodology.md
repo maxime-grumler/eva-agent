@@ -40,12 +40,12 @@ Exact line-item definitions are in `config/metrics.yaml`.
 (operating assets minus non-interest-bearing liabilities) or from the financing side
 (the capital investors provided). Both give the same number in theory. The financing view needs
 four balance sheet lines instead of a dozen and is easier to verify against the report, so the
-extraction error surface is smaller. The operating view is planned as a cross-check.
+extraction error surface is smaller. The operating view is not built (see limitations).
 
 **Goodwill stays in IC.** Equity already contains it. Leaving it in measures the return on the
 price actually paid for acquisitions, which is what shareholders care about. Excluding it would
 measure the return of the operating business only. For an acquisitive company like SAP the
-difference is large and worth showing as a sensitivity.
+difference is large; an ROIC without goodwill is a possible extension, not built.
 
 **IFRS 16 leases are debt.** Lease liabilities are added to IC. This is consistent with EBIT under
 IFRS 16, which contains depreciation of right-of-use assets but not the lease interest.
@@ -64,8 +64,9 @@ and closing IC. The report contains two balance sheets, so this works for the cu
 For the prior year, ROIC is shown on closing capital and labelled as such.
 
 **Tax rate.** Default: the effective rate of the year (income tax expense / profit before tax),
-because it is taken directly from the report. One-off tax effects distort it, so the statutory
-rate from the tax reconciliation note is used as a sensitivity. A pre-tax loss makes the
+because it is taken directly from the report. One-off tax effects distort it (SAP 2024: 33.9 %,
+2025: 28.7 %); the statutory rate from the tax reconciliation note would be the alternative,
+not built. A pre-tax loss makes the
 effective rate undefined; the code raises an error instead of guessing. A known limitation:
 NOPAT should strictly use the tax on operating profit only (adding back the tax shield on
 interest). This is left out for simplicity and documented here.
@@ -110,7 +111,20 @@ standard way around both. Relevering uses Hamada: β_L = β_U × (1 + (1 − t) 
 **Why not the disclosed impairment rates.** IAS 36 requires the discount rates of the goodwill
 impairment test, but all three companies disclose them per cash-generating unit (SAP and
 Heidelberg Materials after tax, adidas only before tax), not as one group WACC. They are shown
-as a plausibility check, not used as input.
+as a plausibility check in every memo, not used as input:
+
+| Company | Impairment test rates 2025 | WACC used here 2025 |
+|---|---|---|
+| SAP | 10.2 % to 11.7 % after tax (page 259) | 8.5 % |
+| adidas | 11.7 % to 16.4 % before tax (page 343) | 9.1 % |
+| Heidelberg Materials | 8.0 % to 8.9 % after tax for the CGUs with most goodwill (page 248) | 8.3 % |
+
+Heidelberg Materials fits. For adidas only pre-tax rates are disclosed, which are higher by
+construction. SAP's rates are about 2 to 3 points higher than the WACC built here. Likely reasons:
+SAP tests at segment level with fair value less costs of disposal, where market participants'
+rates for a single business are used, and impairment tests are deliberately conservative.
+This gap is a real sensitivity: at 11 % WACC SAP's 2025 EVA would be about 1,140 lower (EUR 456 million per
+percentage point, see the memo), still positive.
 
 The calculation refuses to run while an input has no source.
 
@@ -126,3 +140,11 @@ beta) are taken as of that date, not as of today, so the analysis is consistent 
 - One WACC for the whole group; no segment-level cost of capital.
 - WACC uses the 10-year Bund yield instead of the full Svensson yield curve.
 - Short-term investments are not deducted from IC.
+- Not built: the operating-side IC as a cross-check, ROIC without goodwill, the statutory tax
+  rate as an alternative.
+- The R&D adjustment (section 4) is implemented and tested but off for all three companies: with
+  a 3-year life it needs 4 years of R&D expense, and each analysis uses one report with 2 years.
+- Gold values are one person's reading of the reports. They are marked `draft` until checked a
+  second time against the PDF.
+- Page selection and search were tuned on the same three reports that are evaluated, so the
+  retrieval coverage reported in the README is an in-sample number.

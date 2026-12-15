@@ -103,3 +103,12 @@ def test_metrics_file_has_the_ten_metrics():
         "lease_liabilities",
         "cash",
     }
+
+
+def test_impairment_rates_are_a_sourced_range_for_every_company():
+    from eva_agent.config import load_companies
+
+    for key, c in load_companies().items():
+        r = c.impairment_test_rates
+        assert r is not None, key
+        assert 0 < r.low <= r.high < 0.4 and r.source.strip() and r.page > 0

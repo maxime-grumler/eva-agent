@@ -48,6 +48,8 @@
 | Cost of equity | 10.6 % | CAPM |
 | Cost of debt after tax | 2.7 % | Credit spread 0.8 %: Rating A (S&P, upgraded June 2025) / A3 (Moody's), adidas Annual Report 2025, pages 93 and 360. Spread for A2/A from Damodaran, Ratings and Default Spread, Jan 2026. |
 
+**Cross-check.** adidas AG's own goodwill impairment test used discount rates of 11.7 % to 16.4 % before tax (page 343). Pre-tax rates are higher than an after-tax WACC by construction, so only the order of magnitude can be compared.
+
 ## Inputs and where they come from
 
 | Metric | 2025 | 2024 | Page | Quote (2025) |

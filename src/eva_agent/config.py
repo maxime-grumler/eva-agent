@@ -59,6 +59,17 @@ class Adjustments(BaseModel):
     operating_cash_share_of_revenue: float = Field(0.0, ge=0, lt=1)
 
 
+class ImpairmentTestRates(BaseModel):
+    """Discount rates the company used in its goodwill impairment test (IAS 36). Reported per
+    cash-generating unit, so they are a plausibility check for the WACC, not an input."""
+
+    low: float
+    high: float
+    basis: Literal["after_tax", "pre_tax"]
+    page: int
+    source: str
+
+
 class CompanyConfig(BaseModel):
     name: str
     report_file: str
@@ -67,6 +78,7 @@ class CompanyConfig(BaseModel):
     fiscal_years: list[int]
     wacc: WaccInputs
     adjustments: Adjustments = Field(default_factory=Adjustments)
+    impairment_test_rates: ImpairmentTestRates | None = None
 
 
 class MetricDefinition(BaseModel):

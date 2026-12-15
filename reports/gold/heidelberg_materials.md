@@ -48,6 +48,8 @@
 | Cost of equity | 9.2 % | CAPM |
 | Cost of debt after tax | 2.9 % | Credit spread 1.1 %: Rating BBB (S&P) / Baa2 (Moody's), Heidelberg Materials Annual and Sustainability Report 2025, page 269. Spread for Baa2/BBB from Damodaran, Ratings and Default Spread, Jan 2026. |
 
+**Cross-check.** Heidelberg Materials AG's own goodwill impairment test used discount rates of 8.0 % to 8.9 % after tax (page 248). The WACC used here lies inside that range.
+
 ## Inputs and where they come from
 
 | Metric | 2025 | 2024 | Page | Quote (2025) |
