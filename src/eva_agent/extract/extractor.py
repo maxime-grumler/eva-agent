@@ -126,34 +126,29 @@ def _page_block(number: int, ctx: ReportContext) -> str:
     return f'<page number="{number}">\n{text}\n</page>'
 
 
-def extract_company(
-    conn: psycopg.Connection,
-    company: str,
-    years: list[int],
-    client=None,
-    usage: llm.Usage | None = None,
-) -> tuple[list[MetricValue], llm.Usage, list[int]]:
+def build_request(
+    conn: psycopg.Connection, company: str, years: list[int]
+) -> tuple[str, str, list[int]]:
+    """System prompt, user message and the pages sent. The same request is used with the API
+    and in offline mode, so results are comparable."""
     definitions = load_metrics()
     ctx = load_context(conn, company)
     page_numbers = select_pages(conn, company, ctx, definitions)
-    usage = usage or llm.Usage(model=llm.model())
-    client = client or llm.make_client()
-
     pages_text = "\n\n".join(_page_block(n, ctx) for n in page_numbers)
-    request = (
+    user = (
         f"Fiscal years: {', '.join(map(str, years))}. Metrics: {', '.join(definitions)}.\n\n"
         f"{pages_text}"
     )
-    response = llm.create(
-        client,
-        usage,
-        max_tokens=16000,
-        system=SYSTEM.format(definitions=_definitions_text(definitions)),
-        messages=[{"role": "user", "content": request}],
-        output_config={"format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}},
-    )
-    output = ExtractionOutput.model_validate(llm.response_json(response))
+    return SYSTEM.format(definitions=_definitions_text(definitions)), user, page_numbers
 
+
+def validate_output(
+    conn: psycopg.Connection, company: str, years: list[int], raw: dict
+) -> list[MetricValue]:
+    """Parse, sum and check a model answer. Works the same for every model and provider."""
+    definitions = load_metrics()
+    ctx = load_context(conn, company)
+    output = ExtractionOutput.model_validate(raw)
     validation_pages = {
         n: t + "\n" + ctx.statement_rows_text.get(n, "") for n, t in ctx.pages.items()
     }
@@ -177,6 +172,28 @@ def extract_company(
         for year in years:
             if (name, year) not in seen:
                 values.append(MetricValue(name, year, None, "", None, "", [], ["not_returned"]))
+    return values
+
+
+def extract_company(
+    conn: psycopg.Connection,
+    company: str,
+    years: list[int],
+    client=None,
+    usage: llm.Usage | None = None,
+) -> tuple[list[MetricValue], llm.Usage, list[int]]:
+    system, user, page_numbers = build_request(conn, company, years)
+    usage = usage or llm.Usage(model=llm.model())
+    client = client or llm.make_client()
+    response = llm.create(
+        client,
+        usage,
+        max_tokens=16000,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+        output_config={"format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}},
+    )
+    values = validate_output(conn, company, years, llm.response_json(response))
     return values, usage, page_numbers
 
 
@@ -187,6 +204,7 @@ def save(
     usage: llm.Usage,
     pages: list[int],
     kind: str = "extraction",
+    details: dict | None = None,
 ) -> int:
     run_id = conn.execute(
         "INSERT INTO runs (kind, company, model, input_tokens, output_tokens, cost_usd, details)"
@@ -198,7 +216,7 @@ def save(
             usage.input_tokens + usage.cache_read_tokens + usage.cache_write_tokens,
             usage.output_tokens,
             usage.cost_usd,
-            json.dumps({"pages_sent": pages, **usage.to_dict()}),
+            json.dumps({"pages_sent": pages, **usage.to_dict(), **(details or {})}),
         ),
     ).fetchone()[0]
     with conn.cursor() as cur:

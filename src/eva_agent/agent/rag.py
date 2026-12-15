@@ -48,20 +48,29 @@ def _wacc_text() -> str:
     return "; ".join(parts) + "."
 
 
+def build_rag_request(
+    question: str, company: str, conn: psycopg.Connection, k: int = 8
+) -> tuple[str, str, list[int]]:
+    """System prompt, user message and retrieved pages; shared by API and offline mode."""
+    hits = search(conn, company, question, k=k)
+    excerpts = "\n\n".join(f'<excerpt page="{h.page}">\n{h.content}\n</excerpt>' for h in hits)
+    user = f"{excerpts}\n\nQuestion: {question}"
+    return SYSTEM.format(wacc=_wacc_text()), user, [h.page for h in hits]
+
+
 def ask_rag(
     question: str, company: str, conn: psycopg.Connection, client=None, k: int = 8
 ) -> Answer:
     client = client or llm.make_client()
     usage = llm.Usage(model=llm.model())
     started = time.monotonic()
-    hits = search(conn, company, question, k=k)
-    excerpts = "\n\n".join(f'<excerpt page="{h.page}">\n{h.content}\n</excerpt>' for h in hits)
+    system, user, pages = build_rag_request(question, company, conn, k)
     response = llm.create(
         client,
         usage,
         max_tokens=8000,
-        system=SYSTEM.format(wacc=_wacc_text()),
-        messages=[{"role": "user", "content": f"{excerpts}\n\nQuestion: {question}"}],
+        system=system,
+        messages=[{"role": "user", "content": user}],
         output_config={"format": {"type": "json_schema", "schema": ANSWER_SCHEMA}},
     )
     data = llm.response_json(response)
@@ -73,5 +82,5 @@ def ask_rag(
         pages=data["pages"],
         usage=usage,
         seconds=time.monotonic() - started,
-        tool_calls=[{"tool": "retrieval", "pages": [h.page for h in hits]}],
+        tool_calls=[{"tool": "retrieval", "pages": pages}],
     )
