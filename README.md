@@ -31,12 +31,12 @@ agent do the digging, and makes sure it cannot make anything up.
 
 ```mermaid
 flowchart LR
-    A["📄 Annual report<br/>350 pages"] --> B["🔎 Find<br/>the 36 pages<br/>that matter"]
-    B --> C["🤖 AI reads<br/>12 numbers per year<br/>with page and quote"]
-    C --> D["✅ Python checks<br/>every quote<br/>against the page"]
-    D --> E["🧮 Python calculates<br/>ROIC, EVA,<br/>scenarios"]
-    E --> F["📝 One-page memo<br/>per company"]
-    E --> G["💬 Agent answers<br/>questions with<br/>tools only"]
+    A["📄 Report<br/>350 pages"] --> B["🔎 Pick<br/>36 pages"]
+    B --> C["🤖 AI quotes<br/>the numbers"]
+    C --> D["✅ Python<br/>checks"]
+    D --> E["🧮 Python<br/>calculates"]
+    E --> F["📝 Memo"]
+    E --> G["💬 Agent"]
 ```
 
 | Step | Who does it | Why |
