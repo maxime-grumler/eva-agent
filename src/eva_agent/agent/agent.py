@@ -37,8 +37,10 @@ ANSWER_SCHEMA = {
 
 SYSTEM = """You answer questions about companies' value creation using annual reports.
 
-Use the tools. Get input values with get_metric, and use calculate_eva and run_scenario for
-every calculation: never calculate numbers yourself, not even simple differences or ratios.
+Use the tools. Get input values with get_metric, and use the calculation tools
+(calculate_eva, run_scenario, compare_companies, breakeven_margin, calculate_change) for every
+calculation: never calculate numbers yourself, not even simple differences or ratios.
+ROIC, EVA and NOPAT mean the adjusted figures unless the question says "reported".
 If a value is not available, say so instead of estimating it. Cite the report pages you used.
 
 Companies: {companies}. Fiscal years available: 2025 and 2024. Amounts are in EUR millions.

@@ -26,8 +26,9 @@ def test_get_metric_returns_value_with_evidence(tools):
 def test_calculate_eva_matches_expected_answer(tools):
     out = json.loads(tools.run("calculate_eva", {"company": "sap", "year": 2025}))
     q = next(q for q in load_questions() if q.id == "sap-eva")
-    assert out["eva_eur_m"] == pytest.approx(expected_value(q), abs=0.1)
-    assert out["capital_base_is"] == "average"
+    assert out["adjusted"]["eva_eur_m"] == pytest.approx(expected_value(q), abs=0.1)
+    assert out["adjusted"]["capital_base_is"] == "average"
+    assert out["reported"]["eva_eur_m"] == pytest.approx(2982.0, abs=0.1)
 
 
 def test_run_scenario_tool(tools):
@@ -105,7 +106,7 @@ def test_agent_loop_runs_tools_and_returns_structured_answer(tools):
 
     assert answer.value == 2982.0 and answer.pages == [211, 213]
     assert answer.tool_calls[0]["tool"] == "calculate_eva"
-    assert answer.tool_calls[0]["output"]["eva_eur_m"] == pytest.approx(2982.0, abs=0.1)
+    assert answer.tool_calls[0]["output"]["reported"]["eva_eur_m"] == pytest.approx(2982.0, abs=0.1)
     # The second request carries the assistant turn unchanged and the tool result.
     second = client.requests[1]["messages"]
     assert second[1]["content"] == [tool_use]
@@ -160,7 +161,36 @@ def test_score_extraction_counts_caught_errors_and_false_alarms():
     }  # wrong, caught
     extracted[1] = {**extracted[1], "valid": False}  # right, but flagged
     score = score_extraction("sap", extracted)
-    assert score.accuracy == pytest.approx(19 / 20)
-    assert score.accepted_accuracy == pytest.approx(18 / 20)
+    n = len(gold)  # 12 metrics x 2 years
+    assert score.accuracy == pytest.approx((n - 1) / n)
+    assert score.accepted_accuracy == pytest.approx((n - 2) / n)
     assert score.errors_caught == (1, 1)
-    assert score.false_alarms == (1, 19)
+    assert score.false_alarms == (1, n - 1)
+
+
+def test_absent_line_counts_as_correct_when_not_found():
+    rows = [
+        {"metric": g.metric, "year": g.year, "value": g.value, "valid": g.value is not None}
+        for g in load_gold("adidas")
+    ]
+    score = score_extraction("adidas", rows)
+    assert score.accuracy == 1 and score.accepted_accuracy == 1
+    invented = [
+        {**r, "value": -50.0, "valid": True} if r["metric"] == "one_off_result" else r for r in rows
+    ]
+    assert score_extraction("adidas", invented).outcomes["wrong_value"] == 2
+
+
+def test_new_tools(tools):
+    ranking = json.loads(tools.run("compare_companies", {"figure": "roic_adjusted", "year": 2025}))
+    values = [r["value"] for r in ranking["ranking"]]
+    assert values == sorted(values, reverse=True) and len(values) == 4
+    be = json.loads(tools.run("breakeven_margin", {"company": "sap", "year": 2025}))
+    assert 0 < be["breakeven_adjusted_ebit_margin_pct"] < be["actual_adjusted_ebit_margin_pct"]
+    change = json.loads(
+        tools.run(
+            "calculate_change",
+            {"company": "sap", "figure": "ebit", "from_year": 2024, "to_year": 2025},
+        )
+    )
+    assert change["change"] == pytest.approx(9617 - 4665)
