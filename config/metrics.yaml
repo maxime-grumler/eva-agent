@@ -1,4 +1,4 @@
-# The 12 metrics extracted from each report. See docs/methodology.md, section 2.
+# The 12 metrics extracted from each report. See docs/methodology.md, section 1.
 #
 # statement:    where the value is expected (income_statement, balance_sheet or notes)
 # sign:         how the value is stored (expenses are stored as positive numbers)

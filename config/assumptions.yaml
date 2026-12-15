@@ -1,4 +1,4 @@
-# Documented assumptions. See docs/methodology.md, section 5.
+# Documented assumptions. See docs/methodology.md, section 4.
 #
 # Every input that feeds a calculation is a sourced value:
 #   value:  the number (rates as decimals: 0.03 = 3 %)
