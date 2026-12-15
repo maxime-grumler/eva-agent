@@ -1,0 +1,52 @@
+# Documented assumptions per company. See docs/methodology.md.
+#
+# Every input that feeds a calculation is a sourced value:
+#   value:  the number (rates as decimals: 0.03 = 3 %)
+#   source: where it comes from (URL, report page, data provider and date)
+#   note:   optional context
+# The calculation refuses to run while value or source is empty.
+# Values stay empty until they are looked up in a primary source.
+
+companies:
+  sap:
+    name: SAP SE
+    report_file: SAP-Integrated-Report-2025.pdf
+    currency: EUR
+    scale: millions
+    fiscal_years: [2025, 2024]
+    valuation_date: 2025-12-31
+
+    tax:
+      method: effective # effective | statutory
+      statutory_rate:
+        value: null
+        source: null
+        note: Applicable tax rate from SAP's tax reconciliation note (used as sensitivity).
+
+    wacc:
+      risk_free_rate:
+        value: null
+        source: null
+        note: Long-term German government bond yield at the valuation date.
+      market_risk_premium:
+        value: null
+        source: null
+        note: Published recommendation, for example the IDW FAUB range.
+      beta:
+        value: null
+        source: null
+        note: Levered equity beta, with data provider, index and period.
+      cost_of_debt_pre_tax:
+        value: null
+        source: null
+        note: For example the yield on SAP's long-term bonds at the valuation date.
+      debt_weight:
+        value: null
+        source: null
+        note: D / (D + E) at market values or as a target capital structure.
+
+    adjustments:
+      rd_capitalization:
+        enabled: false
+        useful_life_years: 3
+      operating_cash_share_of_revenue: 0.0

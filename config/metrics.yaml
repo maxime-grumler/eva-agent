@@ -1,0 +1,67 @@
+# The 10 metrics extracted from each report. See docs/methodology.md, section 2.
+#
+# statement:    where the value is expected
+# sign:         how the value is stored (expenses are stored as positive numbers)
+# definition:   what counts, written for the extraction prompt
+# labels:       typical IFRS line-item names; the real label in a given report may differ
+
+metrics:
+  revenue:
+    statement: income_statement
+    sign: positive
+    definition: Total revenue of the group for the fiscal year.
+    labels: [Total revenue, Revenue, Umsatzerlöse]
+
+  ebit:
+    statement: income_statement
+    sign: signed
+    definition: Operating profit under IFRS (before financial result and income tax). Not a non-IFRS figure.
+    labels: [Operating profit, Operating income, EBIT, Betriebsergebnis]
+
+  profit_before_tax:
+    statement: income_statement
+    sign: signed
+    definition: Profit before income tax.
+    labels: [Profit before tax, Profit before income tax, Ergebnis vor Steuern]
+
+  income_tax_expense:
+    statement: income_statement
+    sign: expense_positive
+    definition: Total income tax expense of the year (current and deferred), stored as a positive number.
+    labels: [Income tax expense, Income taxes, Ertragsteuern]
+
+  rd_expense:
+    statement: income_statement
+    sign: expense_positive
+    definition: Research and development expense as shown in the income statement, stored as a positive number.
+    labels: [Research and development, Forschung und Entwicklung]
+
+  total_assets:
+    statement: balance_sheet
+    sign: positive
+    definition: Total assets at the balance sheet date.
+    labels: [Total assets, Summe Aktiva, Bilanzsumme]
+
+  total_equity:
+    statement: balance_sheet
+    sign: signed
+    definition: Total equity including non-controlling interests.
+    labels: [Total equity, Eigenkapital gesamt]
+
+  financial_debt:
+    statement: balance_sheet
+    sign: positive
+    definition: Interest-bearing financial liabilities (bonds, loans, commercial paper), current plus non-current, excluding lease liabilities.
+    labels: [Financial liabilities, Borrowings, Financial debt, Finanzschulden]
+
+  lease_liabilities:
+    statement: balance_sheet
+    sign: positive
+    definition: IFRS 16 lease liabilities, current plus non-current.
+    labels: [Lease liabilities, Leasingverbindlichkeiten]
+
+  cash:
+    statement: balance_sheet
+    sign: positive
+    definition: Cash and cash equivalents at the balance sheet date. Excludes short-term investments.
+    labels: [Cash and cash equivalents, Zahlungsmittel und Zahlungsmitteläquivalente]
