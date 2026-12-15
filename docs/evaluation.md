@@ -1,0 +1,102 @@
+# Evaluation
+
+What was measured, how, and what it does and does not show. Numbers appear here only after they
+were measured; the raw tables are in [`data/results`](../data/results).
+
+## 1. Extraction: does the model read the right numbers?
+
+**Setup.** For each company the model receives about 36 selected pages and must return 12
+metrics for two years, each with page and verbatim quote (24 values per company). Python then
+validates and sums the values. The result is compared with 96 hand-checked gold values
+([`data/gold`](../data/gold)).
+
+**Result (second evaluation, 15 Dec 2026, Claude Opus 5.5, offline mode):**
+
+| Company | Correct | Passed validation | False alarms |
+|---|---:|---:|---:|
+| SAP | 24/24 | 24/24 | 0 |
+| adidas | 24/24 | 22/24 | 0 |
+| Heidelberg Materials | 24/24 | 24/24 | 0 |
+| Beiersdorf (held out) | 24/24 | 22/24 | 0 |
+
+The four values that did not pass are "not found" for a one-off line that adidas and Beiersdorf
+do not have; that is the correct answer. ROIC and EVA from the extracted values are identical to
+those from the gold values ([`reports/extraction`](../reports/extraction)).
+
+**One bug this run found.** The first import flagged 22 of Heidelberg Materials' correct values
+as "wrong scale": the report prints "€m", and the unit pattern did not accept it. The pattern was
+fixed and tested, and the same model answers were imported again without a new model call.
+Before the fix the run showed 100 % correct but 8 % accepted for Heidelberg Materials.
+
+## 2. Validation: what errors would it catch?
+
+With zero wrong values in the extraction, the runs say nothing about how well validation
+catches mistakes. So the typical mistakes are injected on purpose: each gold value is broken in
+one way and run through the unchanged validation (`uv run eva eval-faults`, no LLM).
+
+| Fault | What it simulates | Caught |
+|---|---|---:|
+| thousands | value in EUR thousands | 92/92 (100 %) |
+| wrong_unit | unit "€ billions" | 92/92 (100 %) |
+| invented_quote | quote not on the page | 92/92 (100 %) |
+| wrong_page | right number, wrong page cited | 88/92 (96 %) |
+| other_year | prior-year column | 70/92 (76 %) |
+| wrong_line | number from the neighbouring row of the same statement | 0/66 (0 %) |
+| missing_part | only current, not current + non-current | 0/16 (0 %) |
+| **All** | | **434/542 (80 %)** |
+
+**What this means.** Validation reliably catches format errors and invented evidence. It cannot
+catch a number that really is printed on the cited page in the cited year, but on the wrong
+line, or a sum with a part missing. Those errors look correct to every check that does not know
+the meaning of the line. A label check (does the quoted line contain the expected words?) would
+close part of this gap; it is not built, because it would be tuned on the same reports.
+`other_year` is missed when a notes quote contains both years' numbers.
+
+## 3. Questions: plain RAG against the agent with tools
+
+**First evaluation (v1, 20 questions, three companies, unadjusted EVA).** Kept unchanged in
+[`data/results/v1`](../data/results/v1).
+
+| | lookup | notes lookup | calculation | scenario | multi-step | All |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain RAG | 4/4 | 1/4 | 0/7 | 0/3 | 0/2 | 5/20 |
+| Agent | 4/4 | 4/4 | 7/7 | 3/3 | 0/2 | 18/20 |
+
+The agent's two misses were "by how much did X change": no tool returned a difference, and the
+agent is told never to calculate. A `calculate_change` tool was added afterwards.
+
+**Why this comparison was not fair yet, and what changed.** The v1 RAG baseline saw only 8
+retrieved passages. It answered "not available" for 13 questions because the passages did not
+hold all inputs, so the comparison partly measured retrieval, not reasoning. The v2 baseline
+always receives the full statement pages of every company asked about, plus the prior-year and
+market values the agent's tools use. The v2 question set adds 12 harder questions: comparisons
+across companies, break-even margins, EVA Momentum, future growth value, single adjustment
+steps, and four on the held-out company. Expected answers are computed by the same finance code
+from the gold values.
+
+**v2 result:** not measured yet. The requests are exported (`uv run eva offline-export`), but
+the run was postponed: the 32 RAG requests alone are about 1.2 MB of text.
+
+## 4. Held-out company: how blind is Beiersdorf?
+
+Beiersdorf was added after the first evaluation to test the pipeline on a report it was not
+built on. Honestly:
+
+- **Blind:** page selection and search were not tuned on it. Every gold page was in the pages
+  sent to the model on the first try, and the extraction was 24/24.
+- **Not blind:** the PDF parser needed one fix to find its statements (section numbers in the
+  outline titles). The definition of non-operating investments and the "Securities" label were
+  written after its balance sheet had been read. The 2 % materiality threshold for R&D was set
+  knowing Beiersdorf is at 3.7 %.
+
+So Beiersdorf tests extraction and retrieval out of sample, but not the method choices.
+
+## 5. What these numbers cannot show
+
+- Four companies and 96 values are a small sample. 100 % here does not mean 100 % on the next
+  report.
+- Gold values were drafted with help of the parser and Claude, then checked by hand against the
+  PDFs and by a test that finds every value on its cited page. An error in a metric definition
+  would be in both gold and extraction.
+- Offline mode runs inside a Claude Code session, which reports no per-call usage, so cost and
+  latency per report are not measured.
