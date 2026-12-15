@@ -8,9 +8,9 @@ Reference values for the evaluation: 10 metrics × 2 fiscal years × 3 companies
 | `page` | Page in the report PDF (equals the printed page number in all three reports) |
 | `components` | The printed numbers that add up to the value, for example current + non-current |
 | `source_text` | The line or sentence in the report the value comes from |
-| `status` | `draft` = prepared from the report pages; `verified` = checked by hand against the PDF |
+| `status` | `verified`: all 60 values checked by hand against the PDF, and by `tests/test_gold.py` |
 
-How the drafts were made: statement metrics come from the deterministic statement parser
+How the values were made: statement metrics come from the deterministic statement parser
 (`src/eva_agent/ingest/pdf.py`, no LLM involved); note metrics were read from the pages listed.
 They are independent of the LLM extraction they are used to evaluate.
 
