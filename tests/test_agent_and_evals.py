@@ -128,7 +128,8 @@ def test_agent_stops_after_max_turns(tools):
 
 def test_expected_answers_and_grading():
     questions = {q.id: q for q in load_questions()}
-    assert len(questions) == 20
+    assert len(questions) == 32
+    assert sum(q.added == "v1" for q in questions.values()) == 20
     assert expected_value(questions["sap-revenue"]) == 36800
     assert expected_value(questions["sap-ebit-change"]) == 9617 - 4665
     roic = questions["sap-roic"]
@@ -137,6 +138,12 @@ def test_expected_answers_and_grading():
     eva = questions["sap-eva"]
     assert is_correct(eva, 2990, 2982) and not is_correct(eva, 3100, 2982)
     assert not is_correct(eva, None, 2982)
+    cmp = questions["cmp-roic"]
+    assert cmp.unit == "percent" and len(cmp.companies) == 4
+    best = expected_value(cmp)
+    assert is_correct(cmp, best, best, "Beiersdorf had the highest ROIC")
+    assert not is_correct(cmp, best, best, "SAP had the highest ROIC")
+    assert expected_value(questions["sap-breakeven"]) < expected_value(questions["sap-roic"]) * 2
 
 
 def test_extraction_error_types():
