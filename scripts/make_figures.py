@@ -29,8 +29,14 @@ def main() -> None:
         ax.plot([wacc, roic], [i, i], color=AXIS, lw=2, zorder=1, solid_capstyle="round")
         ax.scatter(wacc, i, s=70, color="white", edgecolor=WACC, lw=2, zorder=3)
         ax.scatter(roic, i, s=80, color=ROIC, edgecolor="white", lw=2, zorder=3)
-        ax.text(max(roic, wacc) + 0.6, i, f"+{roic - wacc:.1f} pp  ·  EVA {eva:,.0f} m€",
-                va="center", fontsize=9, color=INK)
+        ax.text(
+            max(roic, wacc) + 0.6,
+            i,
+            f"+{roic - wacc:.1f} pp  ·  EVA {eva:,.0f} m€",
+            va="center",
+            fontsize=9,
+            color=INK,
+        )
     ax.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=10, color=INK)
     ax.set_xlim(0, max(r[1] for r in rows) + 9)
     ax.set_xlabel("Percent, fiscal year 2025", fontsize=9, color=INK2)
@@ -44,8 +50,13 @@ def main() -> None:
     ax.scatter([], [], s=80, color=ROIC, label="ROIC (adjusted)")
     ax.scatter([], [], s=70, color="white", edgecolor=WACC, lw=2, label="WACC")
     ax.legend(loc="lower right", frameon=False, fontsize=9, labelcolor=INK2)
-    ax.set_title("All four companies earn more than their cost of capital",
-                 loc="left", fontsize=11, color=INK, pad=10)
+    ax.set_title(
+        "All four companies earn more than their cost of capital",
+        loc="left",
+        fontsize=11,
+        color=INK,
+        pad=10,
+    )
     fig.tight_layout()
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "roic_vs_wacc.png", facecolor="white")
