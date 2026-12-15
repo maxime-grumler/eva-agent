@@ -1,0 +1,20 @@
+# Alternative to a local Postgres install: `docker compose up -d`
+# Then set DATABASE_URL=postgresql://eva:eva@localhost:5432/eva_agent in .env
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: eva
+      POSTGRES_PASSWORD: eva
+      POSTGRES_DB: eva_agent
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eva -d eva_agent"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
