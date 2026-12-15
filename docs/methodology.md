@@ -144,7 +144,7 @@ beta) are taken as of that date, not as of today, so the analysis is consistent 
   rate as an alternative.
 - The R&D adjustment (section 4) is implemented and tested but off for all three companies: with
   a 3-year life it needs 4 years of R&D expense, and each analysis uses one report with 2 years.
-- Gold values are one person's reading of the reports. They are marked `draft` until checked a
-  second time against the PDF.
+- Gold values are verified by hand and by a test against the PDF pages, but they still rest on
+  this project's metric definitions; another analyst could define financial debt differently.
 - Page selection and search were tuned on the same three reports that are evaluated, so the
   retrieval coverage reported in the README is an in-sample number.

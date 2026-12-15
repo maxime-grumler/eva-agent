@@ -66,7 +66,7 @@ Measured without an LLM:
 |---|---|
 | Gold source pages contained in the pages sent to the model | 60 of 60 values (tuned on these reports, so in-sample) |
 | Validator false alarms on the 60 correct gold values | 0 |
-| Tests | 100 pass locally; CI runs all that do not need the report PDFs |
+| Tests | 161 pass locally, including one per gold value against its PDF page; CI runs all that do not need the PDFs |
 
 Measured with Claude Opus 5.5, offline mode (see below), on 15 Dec 2026.
 Full tables: [`data/results/eval_extraction.md`](data/results/eval_extraction.md),
@@ -97,11 +97,11 @@ What the numbers say:
 - **The agent fails exactly where its tools end.** The two misses are "by how much did X change
   from 2024 to 2025": no tool returns a difference, and the agent is told never to calculate.
   It reported both values instead. A `compare_metric` tool would close this gap.
-- **Caveats.** The gold values were also prepared with Claude (statement values by the
-  deterministic parser, note values read from the PDF in a Claude Code session), so extraction
-  and gold are not fully independent until the gold values are checked by hand. The extraction
-  subagents never saw the gold files. 60/60 also means the validator's ability to catch errors
-  is still untested on real mistakes; the unit tests cover it with constructed ones.
+- **Caveats.** The gold values were drafted with Claude (statement values by the deterministic
+  parser, note values read from the PDF) and then checked twice: by hand against the PDFs by
+  the author, and by a test that finds every value and its components on the cited page. The
+  extraction subagents never saw the gold files. 60/60 also means the validator's ability to
+  catch errors is still untested on real mistakes; the unit tests cover it with constructed ones.
 
 **Offline mode.** The pipeline normally calls the Claude API. Without an API key,
 `eva offline-export` writes every request to `data/offline/` exactly as the API would receive
@@ -169,5 +169,4 @@ The model is `claude-opus-5-5` by default; set `EVA_MODEL` and `EVA_EFFORT` to c
 
 See [methodology, section 7](docs/methodology.md#7-known-limitations). In short: reported IFRS
 figures with no analyst adjustments, one group WACC from industry inputs, effective tax rate,
-two fiscal years per report, and gold values that are one person's careful reading of the
-reports (`status: draft` until checked a second time).
+two fiscal years per report, and three companies: a small sample for accuracy figures.
