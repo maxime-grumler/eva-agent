@@ -1,0 +1,25 @@
+company,metric,year,value,page,components,source_text,status
+beiersdorf,revenue,2025,9852,233,9852,"Sales 01 9,850 9,852",verified
+beiersdorf,revenue,2024,9850,233,9850,"Sales 01 9,850 9,852",verified
+beiersdorf,ebit,2025,1320,233,1320,"Operating result (EBIT) 1,294 1,320",verified
+beiersdorf,ebit,2024,1294,233,1294,"Operating result (EBIT) 1,294 1,320",verified
+beiersdorf,profit_before_tax,2025,1348,233,1348,"Profit before tax 1,326 1,348",verified
+beiersdorf,profit_before_tax,2024,1326,233,1326,"Profit before tax 1,326 1,348",verified
+beiersdorf,income_tax_expense,2025,393,233,393,"Income taxes 09 -398 -393",verified
+beiersdorf,income_tax_expense,2024,398,233,398,"Income taxes 09 -398 -393",verified
+beiersdorf,rd_expense,2025,365,233,365,"Research and development expenses 04 -354 -365",verified
+beiersdorf,rd_expense,2024,354,233,354,"Research and development expenses 04 -354 -365",verified
+beiersdorf,total_assets,2025,12758,235,12758,"Current assets 6,441 6,661 / 13,011 12,758",verified
+beiersdorf,total_assets,2024,13011,235,13011,"Current assets 6,441 6,661 / 13,011 12,758",verified
+beiersdorf,total_equity,2025,8618,235,8618,"Equity 8,495 8,618",verified
+beiersdorf,total_equity,2024,8495,235,8495,"Equity 8,495 8,618",verified
+beiersdorf,financial_debt,2025,23,288,23,"Loan liabilities 30 -7 — — — 23",verified
+beiersdorf,financial_debt,2024,30,288,30,"Loan liabilities 30 -7 — — — 23",verified
+beiersdorf,lease_liabilities,2025,194,288,194,"Lease liabilities 235 -77 -9 — 45 194",verified
+beiersdorf,lease_liabilities,2024,235,288,235,"Lease liabilities 235 -77 -9 — 45 194",verified
+beiersdorf,cash,2025,1200,235,1200,"Cash and cash equivalents 17 1,207 1,200",verified
+beiersdorf,cash,2024,1207,235,1207,"Cash and cash equivalents 17 1,207 1,200",verified
+beiersdorf,non_operating_investments,2025,3105,266,1845+1260,"Non-current securities1 2,466 1,845 / Current securities1 1,159 1,260",verified
+beiersdorf,non_operating_investments,2024,3625,266,2466+1159,"Non-current securities1 2,466 1,845 / Current securities1 1,159 1,260",verified
+beiersdorf,one_off_result,2025,,,,"No separate restructuring or one-off line in the income statement (page 233); special factors are only shown in the management report",verified
+beiersdorf,one_off_result,2024,,,,"No separate restructuring or one-off line in the income statement (page 233); special factors are only shown in the management report",verified

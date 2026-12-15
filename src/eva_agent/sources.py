@@ -38,7 +38,9 @@ class GoldSource:
 
     def evidence(self, company: str) -> dict[tuple[str, int], Evidence]:
         return {
-            (g.metric, g.year): Evidence(g.value, g.page, g.source_text) for g in load_gold(company)
+            (g.metric, g.year): Evidence(g.value, g.page, g.source_text)
+            for g in load_gold(company)
+            if g.value is not None
         }
 
 

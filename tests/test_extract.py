@@ -217,13 +217,20 @@ def _db_with_reports() -> bool:
         from eva_agent.db import connect
 
         with connect() as conn:
-            return conn.execute("SELECT count(*) FROM reports").fetchone()[0] >= 3
+            return conn.execute("SELECT count(*) FROM reports").fetchone()[0] >= 4
     except psycopg.Error:
         return False
 
 
 def _printed(component: str) -> str:
     return f"{float(component):,.1f}" if "." in component else f"{int(component):,}"
+
+
+def _quote_for(source_text: str, printed: str) -> str:
+    """The part of a multi-line gold quote that contains this number."""
+    parts = source_text.split(" / ")
+    norm = printed.lstrip("-")
+    return next((p for p in parts if norm in p), source_text)
 
 
 def _perfect_model_output(company: str) -> dict:
@@ -235,16 +242,16 @@ def _perfect_model_output(company: str) -> dict:
             {
                 "metric": g.metric,
                 "year": g.year,
-                "found": True,
+                "found": g.value is not None,
                 "unit": "€ millions",
                 "components": [
                     {
                         "label": g.metric,
-                        "value_as_printed": _printed(c),
-                        "page": g.page,
-                        "source_text": g.source_text,
+                        "value_as_printed": _printed(number),
+                        "page": page,
+                        "source_text": _quote_for(g.source_text, _printed(number)),
                     }
-                    for c in g.components.split("+")
+                    for number, page in g.parts
                 ],
                 "comment": "",
             }
@@ -253,8 +260,8 @@ def _perfect_model_output(company: str) -> dict:
     }
 
 
-@pytest.mark.skipif(not _db_with_reports(), reason="needs Postgres with the three reports ingested")
-@pytest.mark.parametrize("company", ["sap", "adidas", "heidelberg_materials"])
+@pytest.mark.skipif(not _db_with_reports(), reason="needs Postgres with the reports ingested")
+@pytest.mark.parametrize("company", ["sap", "adidas", "heidelberg_materials", "beiersdorf"])
 def test_extraction_flow_accepts_every_gold_value(company):
     """End to end without API calls: page selection covers every gold page, and no correct
     value is rejected by validation (no false alarms)."""
@@ -266,10 +273,14 @@ def test_extraction_flow_accepts_every_gold_value(company):
     client = FakeClient(_perfect_model_output(company))
     with connect() as conn:
         values, usage, pages = extract_company(conn, company, [2025, 2024], client=client)
-    assert {g.page for g in load_gold(company)} <= set(pages)
+    gold_pages = {page for g in load_gold(company) for _, page in g.parts}
+    assert gold_pages <= set(pages), sorted(gold_pages - set(pages))
     gold = gold_metrics(company)
     assert len(values) == len(load_metrics()) * 2
     for v in values:
+        if v.metric not in gold or v.year not in gold[v.metric]:
+            assert v.issues == ["not_found"]  # the report has no such line
+            continue
         assert v.valid, (v.metric, v.year, v.issues)
         assert v.value == pytest.approx(gold[v.metric][v.year])
     assert usage.calls == 1

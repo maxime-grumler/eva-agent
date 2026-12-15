@@ -72,16 +72,23 @@ def score_extraction(company: str, extracted: list[dict]) -> ExtractionScore:
         e = by_key.get((metric, year), {})
         other = next((o.value for (m, y), o in gold.items() if m == metric and y != year), None)
         value = e.get("value")
+        if g.value is None:
+            # The report has no such line: "not found" is the right answer.
+            outcome = "correct" if value is None else "wrong_value"
+            valid = value is None or bool(e.get("valid"))
+        else:
+            outcome = classify(value, g.value, other)
+            valid = bool(e.get("valid"))
         rows.append(
             {
                 "metric": metric,
                 "year": year,
                 "gold": g.value,
                 "value": value,
-                "outcome": classify(value, g.value, other),
-                "valid": bool(e.get("valid")),
+                "outcome": outcome,
+                "valid": valid,
                 "issues": e.get("issues", []),
-                "page_ok": e.get("page") == g.page,
+                "page_ok": g.page is None or e.get("page") == g.page,
             }
         )
     return ExtractionScore(company, rows)

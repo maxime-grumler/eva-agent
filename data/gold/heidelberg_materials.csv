@@ -19,3 +19,7 @@ heidelberg_materials,total_assets,2025,36139.0,216,36139,"Balance sheet total 37
 heidelberg_materials,total_assets,2024,37301.7,216,37301.7,"Balance sheet total 37,301.7 36,139.0",verified
 heidelberg_materials,total_equity,2025,19300.9,216,19300.9,"Total equity 19,974.8 19,300.9",verified
 heidelberg_materials,total_equity,2024,19974.8,216,19974.8,"Total equity 19,974.8 19,300.9",verified
+heidelberg_materials,non_operating_investments,2025,124.6,216,124.6,"Financial investments 9.3 107.0 124.6",verified
+heidelberg_materials,non_operating_investments,2024,107.0,216,107.0,"Financial investments 9.3 107.0 124.6",verified
+heidelberg_materials,one_off_result,2025,-263.9,214,-263.9,"Additional ordinary result –436.2 –263.9",verified
+heidelberg_materials,one_off_result,2024,-436.2,214,-436.2,"Additional ordinary result –436.2 –263.9",verified

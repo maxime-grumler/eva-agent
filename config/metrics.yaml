@@ -1,4 +1,4 @@
-# The 10 metrics extracted from each report. See docs/methodology.md, section 2.
+# The 12 metrics extracted from each report. See docs/methodology.md, section 2.
 #
 # statement:    where the value is expected (income_statement, balance_sheet or notes)
 # sign:         how the value is stored (expenses are stored as positive numbers)
@@ -75,3 +75,24 @@ metrics:
     sign: positive
     definition: Cash and cash equivalents at the balance sheet date. Excludes short-term investments.
     labels: [Cash and cash equivalents, Zahlungsmittel und Zahlungsmitteläquivalente]
+
+  non_operating_investments:
+    statement: notes
+    sign: positive
+    definition: >-
+      Financial investments whose income is reported below operating profit (in the financial
+      result), at the balance sheet date: equity investments and investments in associates
+      that are not part of operating profit, plus time deposits and debt securities that are
+      not included in cash and cash equivalents. Excludes derivatives, loans and receivables,
+      security deposits and assets held for employee benefit plans. Report each type and the
+      current and non-current parts as separate components.
+    labels: [Equity investments, Financial investments, Securities, Long-term financial assets, Time deposits, Debt securities]
+
+  one_off_result:
+    statement: income_statement
+    sign: signed
+    definition: >-
+      Result of restructuring or other non-recurring items that the income statement shows as
+      a separate line above operating profit (EBIT), as printed with its sign: a charge is
+      negative. If the income statement has no such separate line, set found to false.
+    labels: [Restructuring, Additional ordinary result, Special items, Non-recurring items]

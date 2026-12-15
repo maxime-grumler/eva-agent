@@ -1,0 +1,31 @@
+company,metric,year,value,report_file,page,components,source_text,status
+sap,rd_expense,2021,5190,SAP-Integrated-Report-2022.pdf,158,5190,"Research and development –6,166 –5,190 –4,454 (as reported in 2022; includes Qualtrics, sold in 2023)",verified
+sap,rd_expense,2022,6080,SAP-Integrated-Report-2024.pdf,234,6080,"Research and development (D.9) –6,514 –6,324 –6,080",verified
+sap,rd_expense,2023,6324,SAP-Integrated-Report-2025.pdf,211,6324,"Research and development (D.9) –6,633 –6,514 –6,324",verified
+sap,revenue,2023,31207,SAP-Integrated-Report-2025.pdf,211,31207,"Total revenue 36,800 34,176 31,207",verified
+sap,total_equity,2023,43406,SAP-Integrated-Report-2024.pdf,236,43406,"Total equity 45,808 43,406",verified
+sap,financial_debt,2023,7169,SAP-Integrated-Report-2024.pdf,295,7169,"Financial debt (carrying amount) 7,169 1,591 0 37 131 10 8,937",verified
+sap,lease_liabilities,2023,1621,SAP-Integrated-Report-2024.pdf,284,294+1327,"Current lease liabilities 295 294 / Non-current lease liabilities 1,420 1,327",verified
+sap,cash,2023,8124,SAP-Integrated-Report-2024.pdf,236,8124,"Cash and cash equivalents 9,609 8,124",verified
+sap,non_operating_investments,2023,8259,SAP-Integrated-Report-2024.pdf,285,5102@285+3028@292+129@292,"Equity investments 0 6,545 6,545 0 5,102 5,102 / Time deposits 1,425 0 1,425 3,028 0 3,028 / Debt securities 53 74 128 129 0 129",verified
+adidas,revenue,2023,21427,adidas-Annual-Report-2024.pdf,361,21427,"Net sales 36 23,683 21,427",verified
+adidas,total_equity,2023,4925,adidas-Annual-Report-2024.pdf,360,4925,"Total equity 5,867 4,925",verified
+adidas,financial_debt,2023,2979,adidas-Annual-Report-2024.pdf,360,549+2430,"Short-term borrowings 570 549 / Long-term borrowings 1,915 2,430",verified
+adidas,lease_liabilities,2023,2584,adidas-Annual-Report-2024.pdf,360,545+2039,"Current lease liabilities 607 545 / Non-current lease liabilities 2,495 2,039",verified
+adidas,cash,2023,1431,adidas-Annual-Report-2024.pdf,359,1431,"Cash and cash equivalents 04 2,455 1,431",verified
+adidas,non_operating_investments,2023,208,adidas-Annual-Report-2024.pdf,396,89@396+85@396+34@359,"Investment in FC Bayern München AG 91 89 / Other equity investments 86 85 / Short-term financial assets – 34",verified
+heidelberg_materials,revenue,2023,21177.6,Heidelberg-Materials-ASR-2024.pdf,207,21177.6,"Revenue 7.1 21,177.6 21,156.4",verified
+heidelberg_materials,total_equity,2023,18374.8,Heidelberg-Materials-ASR-2024.pdf,209,18374.8,"Total equity 18,374.8 19,974.8",verified
+heidelberg_materials,financial_debt,2023,7151.8,Heidelberg-Materials-ASR-2024.pdf,237,6861.5+290.3,"31 December 2023 6,861.5 290.3 104.9 1,088.5",verified
+heidelberg_materials,lease_liabilities,2023,1088.5,Heidelberg-Materials-ASR-2024.pdf,237,1088.5,"31 December 2023 6,861.5 290.3 104.9 1,088.5",verified
+heidelberg_materials,cash,2023,3266.5,Heidelberg-Materials-ASR-2024.pdf,209,3266.5,"Cash and cash equivalents 3,266.5 3,220.1",verified
+heidelberg_materials,non_operating_investments,2023,107.9,Heidelberg-Materials-ASR-2024.pdf,209,95.6+12.3,"Financial investments 9.3 95.6 107.0 / Current financial investments 12.3",verified
+beiersdorf,rd_expense,2021,268,Beiersdorf-Annual-Report-2025.pdf,350,268,"Research and development expenses 188 196 211 236 246 268 291 320 354 365",verified
+beiersdorf,rd_expense,2022,291,Beiersdorf-Annual-Report-2025.pdf,350,291,"Research and development expenses 188 196 211 236 246 268 291 320 354 365",verified
+beiersdorf,rd_expense,2023,320,Beiersdorf-Annual-Report-2025.pdf,350,320,"Research and development expenses 188 196 211 236 246 268 291 320 354 365",verified
+beiersdorf,revenue,2023,9447,Beiersdorf-Annual-Report-2025.pdf,350,9447,"Group Sales 6,752 7,056 7,233 7,653 7,025 7,627 8,799 9,447 9,850 9,852",verified
+beiersdorf,total_equity,2023,8339,Beiersdorf-Annual-Report-2024.pdf,236,8339,"Equity 8,339 8,495",verified
+beiersdorf,financial_debt,2023,183,Beiersdorf-Annual-Report-2024.pdf,291,183,"Loan liabilities 367 -184 — — — 183",verified
+beiersdorf,lease_liabilities,2023,233,Beiersdorf-Annual-Report-2024.pdf,291,233,"Lease liabilities 191 -68 -2 — 112 233",verified
+beiersdorf,cash,2023,1133,Beiersdorf-Annual-Report-2024.pdf,236,1133,"Cash and cash equivalents 1,133 1,207",verified
+beiersdorf,non_operating_investments,2023,3902,Beiersdorf-Annual-Report-2024.pdf,236,2811+1091,"Non-current securities1 2,811 2,466 / Current securities1 1,091 1,159",verified

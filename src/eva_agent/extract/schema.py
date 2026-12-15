@@ -20,6 +20,8 @@ METRIC_NAMES = [
     "financial_debt",
     "lease_liabilities",
     "cash",
+    "non_operating_investments",
+    "one_off_result",
 ]
 
 

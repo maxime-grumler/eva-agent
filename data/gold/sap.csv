@@ -19,3 +19,7 @@ sap,total_assets,2025,70362.0,213,70362,"Total assets 70,362 74,237",verified
 sap,total_assets,2024,74237.0,213,74237,"Total assets 70,362 74,237",verified
 sap,total_equity,2025,45073.0,213,45073,"Total equity (E.2) 45,073 45,806",verified
 sap,total_equity,2024,45806.0,213,45806,"Total equity (E.2) 45,073 45,806",verified
+sap,non_operating_investments,2025,8080,264,6716@264+1226@271+138@271,"Equity investments 0 6,716 6,716 0 6,545 6,545 / Time deposits 1,226 0 1,226 1,425 0 1,425 / Debt securities 92 46 138 53 74 128",verified
+sap,non_operating_investments,2024,8098,264,6545@264+1425@271+128@271,"Equity investments 0 6,716 6,716 0 6,545 6,545 / Time deposits 1,226 0 1,226 1,425 0 1,425 / Debt securities 92 46 138 53 74 128",verified
+sap,one_off_result,2025,-3,211,-3,"Restructuring (B.6) –3 –3,144 –215",verified
+sap,one_off_result,2024,-3144,211,-3144,"Restructuring (B.6) –3 –3,144 –215",verified

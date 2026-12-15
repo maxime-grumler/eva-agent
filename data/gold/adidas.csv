@@ -19,3 +19,7 @@ adidas,total_assets,2025,20262.0,309,20262,"Total assets 20,262 20,655 (1.9%)",v
 adidas,total_assets,2024,20655.0,309,20655,"Total assets 20,262 20,655 (1.9%)",verified
 adidas,total_equity,2025,6125.0,310,6125,"Total equity 6,125 5,867 4.4%",verified
 adidas,total_equity,2024,5867.0,310,5867,"Total equity 6,125 5,867 4.4%",verified
+adidas,non_operating_investments,2025,119,345,93+26,"Investment in FC Bayern München AG 93 91 / Other equity investments 26 86",verified
+adidas,non_operating_investments,2024,177,345,91+86,"Investment in FC Bayern München AG 93 91 / Other equity investments 26 86",verified
+adidas,one_off_result,2025,,,,"No separate restructuring or one-off line in the income statement (page 311)",verified
+adidas,one_off_result,2024,,,,"No separate restructuring or one-off line in the income statement (page 311)",verified
