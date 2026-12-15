@@ -70,7 +70,22 @@ EUR 525 million of EVA; at 11 % its EVA would still be positive.
 **Cross-check:** Heidelberg Materials reports its own ROIC of 10.4 % for 2025 (page 58); this
 project gets 10.0 %.
 
-## 5. Limitations
+## 5. How the AI was tested
+
+Measured with Claude Opus 5.5 on 15 Dec 2026; raw results in [`data/results`](../data/results).
+
+- **Reading numbers:** 96 / 96 correct against hand-checked reference values
+  ([`data/gold`](../data/gold)).
+- **Checks:** 542 numbers were broken on purpose. 80 % are caught; wrong units, pages and
+  invented quotes always, a number from the neighbouring line never.
+- **Questions:** the agent with tools answers 31 / 32, the model alone with the full financial
+  statements 17 / 32.
+- **Caveats:** four companies, two years. Beiersdorf was added later as a test company, but the
+  PDF parser needed one fix for it. The agent's newer tools were built after seeing which
+  questions failed. The run used offline mode (Claude Code subagents answered exported
+  requests), so cost and speed are not measured.
+
+## 6. Limitations
 
 - Only three adjustments; one-offs are only normalized where the company shows them on their
   own line (Beiersdorf's 2024 goodwill impairment is therefore not).
@@ -79,3 +94,16 @@ project gets 10.0 %.
 - SAP's 2021 R&D still includes Qualtrics (sold 2023).
 - The 2 % R&D threshold and the definition of financial investments were set after reading
   Beiersdorf's report.
+
+## 7. Sources
+
+- G. Bennett Stewart III, *The Quest for Value* (1991): EVA and its adjustments.
+- G. Bennett Stewart III, *Best-Practice EVA* (2013), and "EVA Momentum: The One Ratio That
+  Tells the Whole Story", *Journal of Applied Corporate Finance* (2009).
+- Koller, Goedhart, Wessels (McKinsey), *Valuation*: NOPAT, invested capital, excess cash.
+- Aswath Damodaran, NYU Stern: industry betas, debt ratios, rating spreads, R&D capitalization.
+- IDW (Institut der Wirtschaftsprüfer): market risk premium recommendation.
+- IFRS 16 (leases) and IAS 36 (impairment tests).
+
+The concrete choices (2 % R&D threshold, 3-year R&D life, one-offs only with their own line) are
+this project's own, not Stern Stewart's client methodology, which is not public.

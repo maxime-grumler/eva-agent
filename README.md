@@ -5,8 +5,9 @@
 **An AI agent that reads a company's annual report and tells you whether the company really
 creates value.**
 
-It does this for SAP, adidas, Heidelberg Materials and Beiersdorf. The AI finds and quotes the
-numbers. Plain Python does all the math. Every number can be traced back to a page in the report.
+It does this for SAP, adidas, Heidelberg Materials and Beiersdorf, using their latest annual
+reports (fiscal year 2025, published in spring 2026). The AI finds and quotes the numbers. Plain
+Python does all the math. Every number can be traced back to a page in the report.
 
 ---
 
@@ -99,8 +100,7 @@ All memos, one page per company: [`reports/gold`](reports/gold) ([SAP example](r
   not notice. This was found by breaking 542 numbers on purpose: 80 % of the errors are caught,
   wrong lines never.
 
-Everything about how this was measured, and what it does not show:
-[`docs/evaluation.md`](docs/evaluation.md).
+How this was measured: [methodology, section 5](docs/methodology.md#5-how-the-ai-was-tested).
 
 ---
 
@@ -119,16 +119,8 @@ Everything about how this was measured, and what it does not show:
 
 ---
 
-## Where to look next
-
-| If you want to see… | Go to |
-|---|---|
-| A finished analysis | [`reports/gold/sap.md`](reports/gold/sap.md) |
-| How every number is calculated, and why | [`docs/methodology.md`](docs/methodology.md) |
-| Why the project is built this way | [`docs/decisions.md`](docs/decisions.md) |
-| How the AI was tested | [`docs/evaluation.md`](docs/evaluation.md) |
-| The hand-checked reference numbers | [`data/gold`](data/gold) |
-| The code | [`src/eva_agent`](src/eva_agent): `ingest/` reading PDFs, `extract/` AI and checks, `finance/` the math, `agent/` the agent |
+**More:** [a full one-page analysis (SAP)](reports/gold/sap.md) ·
+[how everything is calculated](docs/methodology.md) · [the code](src/eva_agent)
 
 ---
 
@@ -208,6 +200,12 @@ The model is `claude-opus-5-5` by default; set `EVA_MODEL` and `EVA_EFFORT` to c
 - The checks do not catch a number from the wrong line or a sum with a missing part.
 - Cost and speed of the AI are not measured, because the evaluation ran in offline mode.
 
-Full list: [methodology](docs/methodology.md#5-limitations).
+Full list: [methodology](docs/methodology.md#6-limitations).
 
 </details>
+
+---
+
+<sub>EVA® is a registered trademark of Stern Stewart & Co. This is an independent learning
+project based on public reports. It is not affiliated with or endorsed by Stern Stewart or any
+company analyzed, and it is not investment advice.</sub>

@@ -178,7 +178,7 @@ companies:
 
   beiersdorf:
     # Held-out company: added after all prompts, page selection and validation rules were
-    # fixed, to test the pipeline on a report it was not tuned on. See docs/evaluation.md.
+    # fixed, to test the pipeline on a report it was not tuned on. See docs/methodology.md, section 5.
     name: Beiersdorf AG
     report_file: Beiersdorf-Annual-Report-2025.pdf
     currency: EUR

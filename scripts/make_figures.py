@@ -191,7 +191,7 @@ def market_split(analyses):
         loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, frameon=False, fontsize=9,
         labelcolor=INK2,
     )  # fmt: skip
-    _style(ax, "What the share price pays for  (share of enterprise value, end of 2025)")
+    _style(ax, "What the share price pays for  (share of enterprise value, 31 Dec 2025)")
     _save(fig, "market_split.png")
 
 

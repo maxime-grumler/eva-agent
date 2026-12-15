@@ -9,7 +9,7 @@ breakeven_margin   the EBIT margin at which EVA would be zero
 calculate_change   difference of one input or result between two years
 
 The first four existed in the first evaluation (v1). The last three were added afterwards,
-together with harder questions; see docs/evaluation.md.
+together with harder questions; see docs/methodology.md, section 5.
 """
 
 import json
