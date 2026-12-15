@@ -208,6 +208,6 @@ The model is `claude-opus-5-5` by default; set `EVA_MODEL` and `EVA_EFFORT` to c
 - The checks do not catch a number from the wrong line or a sum with a missing part.
 - Cost and speed of the AI are not measured, because the evaluation ran in offline mode.
 
-Full list: [methodology, section 9](docs/methodology.md#9-known-limitations).
+Full list: [methodology](docs/methodology.md#5-limitations).
 
 </details>
