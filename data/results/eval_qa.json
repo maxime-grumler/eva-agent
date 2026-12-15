@@ -1,0 +1,2166 @@
+[
+  {
+    "id": "sap-revenue",
+    "kind": "lookup",
+    "system": "rag",
+    "expected": 36800.0,
+    "correct": true,
+    "question": "What was SAP's total revenue in fiscal year 2025, in EUR millions?",
+    "answer": "SAP's total revenue in fiscal year 2025 was EUR 36,800 million, up from EUR 34,176 million in 2024 (+8%).",
+    "value": 36800,
+    "unit": "EUR m",
+    "pages": [
+      211,
+      59
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-revenue",
+    "kind": "lookup",
+    "system": "agent",
+    "expected": 36800.0,
+    "correct": true,
+    "question": "What was SAP's total revenue in fiscal year 2025, in EUR millions?",
+    "answer": "SAP total revenue in 2025 was EUR 36,800 million.",
+    "value": 36800.0,
+    "unit": "EUR m",
+    "pages": [
+      211
+    ],
+    "tool_calls": [
+      {
+        "question": "sap-revenue",
+        "tool": "get_metric",
+        "input": {
+          "company": "sap",
+          "metric": "revenue",
+          "year": 2025
+        },
+        "output": {
+          "metric": "revenue",
+          "year": 2025,
+          "value_eur_m": 36800.0,
+          "page": 211,
+          "quote": "Total revenue (A.1), (C.2) 36,800 34,176 31,207"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-leases",
+    "kind": "notes_lookup",
+    "system": "rag",
+    "expected": 1684.0,
+    "correct": true,
+    "question": "What were SAP's total lease liabilities (current and non-current) at the end of 2025, in EUR millions?",
+    "answer": "SAP's lease liabilities at 31 December 2025 were EUR 1,684 million (current 254 + non-current 1,430), compared with EUR 1,715 million in 2024.",
+    "value": 1684,
+    "unit": "EUR m",
+    "pages": [
+      263,
+      267,
+      68,
+      288
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-leases",
+    "kind": "notes_lookup",
+    "system": "agent",
+    "expected": 1684.0,
+    "correct": true,
+    "question": "What were SAP's total lease liabilities (current and non-current) at the end of 2025, in EUR millions?",
+    "answer": "SAP lease liabilities at end of 2025 were EUR 1,684 million (current 254, non-current 1,430).",
+    "value": 1684.0,
+    "unit": "EUR m",
+    "pages": [
+      263
+    ],
+    "tool_calls": [
+      {
+        "question": "sap-leases",
+        "tool": "get_metric",
+        "input": {
+          "company": "sap",
+          "metric": "lease_liabilities",
+          "year": 2025
+        },
+        "output": {
+          "metric": "lease_liabilities",
+          "year": 2025,
+          "value_eur_m": 1684.0,
+          "page": 263,
+          "quote": "Current lease liabilities 254 295 / Non-current lease liabilities 1,430 1,420"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-debt",
+    "kind": "notes_lookup",
+    "system": "rag",
+    "expected": 8937.0,
+    "correct": true,
+    "question": "What was SAP's total financial debt (bonds, loans, commercial paper; excluding leases) at the end of 2024, in EUR millions?",
+    "answer": "At 31 December 2024 SAP's financial debt (bonds 6,090, private placements 99, bank loans 2,250, commercial paper 498; excluding leases) had a carrying amount of EUR 8,937 million. The nominal volume reported in the management report was EUR 9,385 million (current 3,639 + non-current 5,746).",
+    "value": 8937,
+    "unit": "EUR m",
+    "pages": [
+      272,
+      288,
+      68,
+      267
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-debt",
+    "kind": "notes_lookup",
+    "system": "agent",
+    "expected": 8937.0,
+    "correct": true,
+    "question": "What was SAP's total financial debt (bonds, loans, commercial paper; excluding leases) at the end of 2024, in EUR millions?",
+    "answer": "SAP total financial debt at end of 2024 was EUR 8,937 million.",
+    "value": 8937.0,
+    "unit": "EUR m",
+    "pages": [
+      272
+    ],
+    "tool_calls": [
+      {
+        "question": "sap-debt",
+        "tool": "get_metric",
+        "input": {
+          "company": "sap",
+          "metric": "financial_debt",
+          "year": 2024
+        },
+        "output": {
+          "metric": "financial_debt",
+          "year": 2024,
+          "value_eur_m": 8937.0,
+          "page": 272,
+          "quote": "Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937 / Financial debt 1,600 4,550 1,598 4,194 5,792 3,639 5,746 3,636 5,301 8,937"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-ebit-change",
+    "kind": "multi_step",
+    "system": "rag",
+    "expected": 4952.0,
+    "correct": true,
+    "question": "By how many EUR millions did SAP's operating profit (EBIT) change from 2024 to 2025?",
+    "answer": "SAP's operating profit rose by EUR 4,952 million, from EUR 4,665 million in 2024 to EUR 9,617 million in 2025, mainly because restructuring expenses fell from EUR 3,144 million to EUR 3 million.",
+    "value": 4952,
+    "unit": "EUR m",
+    "pages": [
+      211,
+      62
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-ebit-change",
+    "kind": "multi_step",
+    "system": "agent",
+    "expected": 4952.0,
+    "correct": true,
+    "question": "By how many EUR millions did SAP's operating profit (EBIT) change from 2024 to 2025?",
+    "answer": "SAP EBIT rose by EUR 4,952 million, from 4,665 in 2024 to 9,617 in 2025 (+106.15 %).",
+    "value": 4952.0,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-ebit-change",
+        "tool": "calculate_change",
+        "input": {
+          "company": "sap",
+          "figure": "ebit",
+          "from_year": 2024,
+          "to_year": 2025
+        },
+        "output": {
+          "company": "sap",
+          "figure": "ebit",
+          "unit": "EUR m",
+          "from": 4665.0,
+          "to": 9617.0,
+          "change": 4952.0,
+          "change_unit": "EUR m",
+          "change_pct": 106.15
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-roic",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 13.515391802794852,
+    "correct": false,
+    "question": "What was SAP's ROIC in 2025 under this project's method, in percent?",
+    "answer": "The excerpts are not enough to compute SAP's 2025 ROIC: they do not separate financial debt from lease liabilities on the balance sheet, and they do not give the non-operating investments for 2024 and 2025, so the capital base cannot be built. Only the adjusted NOPAT can be derived: about EUR 7,096 million (EBIT 9,617 x (1 - 28.7%), plus the reversed restructuring charge of 3 and capitalized R&D of 6,633 less amortization of 6,306, both after tax).",
+    "value": null,
+    "unit": "percent",
+    "pages": [
+      211,
+      213
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-roic",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 13.515391802794852,
+    "correct": true,
+    "question": "What was SAP's ROIC in 2025 under this project's method, in percent?",
+    "answer": "SAP adjusted ROIC in 2025 was 13.52 % (reported 15.05 %), against a WACC of 8.51 %.",
+    "value": 13.52,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-roic",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "sap",
+          "year": 2025
+        },
+        "output": {
+          "company": "sap",
+          "year": 2025,
+          "effective_tax_rate_pct": 28.67,
+          "wacc_pct": 8.51,
+          "reported": {
+            "nopat_eur_m": 6860.2,
+            "capital_base_eur_m": 45589.0,
+            "roic_pct": 15.05,
+            "eva_eur_m": 2982.0
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -8088.5,
+              "eva_change_eur_m": 688.1
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 2.1,
+              "capital_change_eur_m": 2079.9,
+              "eva_change_eur_m": -174.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 233.3,
+              "capital_change_eur_m": 12920.2,
+              "eva_change_eur_m": -865.8
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 7095.6,
+            "capital_base_eur_m": 52500.6,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 51413.6,
+            "roic_pct": 13.52,
+            "spread_pp": 5.01,
+            "capital_charge_eur_m": 4466.2,
+            "eva_eur_m": 2629.4
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 3.92,
+          "market": {
+            "enterprise_value_eur_m": 247664.0,
+            "mva_eur_m": 196250.4,
+            "current_operations_value_eur_m": 82323.0,
+            "future_growth_value_eur_m": 165341.0,
+            "future_growth_share_pct": 66.8
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-eva",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 2629.4670658418154,
+    "correct": false,
+    "question": "What was SAP's EVA in 2025, in EUR millions?",
+    "answer": "SAP's 2025 EVA cannot be computed from these excerpts. Financial debt, lease liabilities and non-operating investments for 2024 and 2025 are not given, so the capital base is missing. Adjusted NOPAT can be derived at about EUR 7,096 million and WACC at about 8.5%, but the capital charge cannot.",
+    "value": null,
+    "unit": "EUR m",
+    "pages": [
+      211,
+      213
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-eva",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 2629.4670658418154,
+    "correct": true,
+    "question": "What was SAP's EVA in 2025, in EUR millions?",
+    "answer": "SAP adjusted EVA in 2025 was EUR 2,629.4 million (reported EVA 2,982.0).",
+    "value": 2629.4,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-eva",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "sap",
+          "year": 2025
+        },
+        "output": {
+          "company": "sap",
+          "year": 2025,
+          "effective_tax_rate_pct": 28.67,
+          "wacc_pct": 8.51,
+          "reported": {
+            "nopat_eur_m": 6860.2,
+            "capital_base_eur_m": 45589.0,
+            "roic_pct": 15.05,
+            "eva_eur_m": 2982.0
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -8088.5,
+              "eva_change_eur_m": 688.1
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 2.1,
+              "capital_change_eur_m": 2079.9,
+              "eva_change_eur_m": -174.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 233.3,
+              "capital_change_eur_m": 12920.2,
+              "eva_change_eur_m": -865.8
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 7095.6,
+            "capital_base_eur_m": 52500.6,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 51413.6,
+            "roic_pct": 13.52,
+            "spread_pp": 5.01,
+            "capital_charge_eur_m": 4466.2,
+            "eva_eur_m": 2629.4
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 3.92,
+          "market": {
+            "enterprise_value_eur_m": 247664.0,
+            "mva_eur_m": 196250.4,
+            "current_operations_value_eur_m": 82323.0,
+            "future_growth_value_eur_m": 165341.0,
+            "future_growth_share_pct": 66.8
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-scenario-wacc",
+    "kind": "scenario",
+    "system": "rag",
+    "expected": -525.0007798622746,
+    "correct": false,
+    "question": "By how many EUR millions would SAP's 2025 EVA change if its WACC were 1 percentage point higher?",
+    "answer": "If WACC were 1 percentage point higher, 2025 EVA would fall by 1% of the capital base (0.01 x average adjusted capital). That capital base cannot be built from these excerpts, because 2024/2025 financial debt, lease liabilities and non-operating investments are not given, so the amount in EUR millions cannot be determined.",
+    "value": null,
+    "unit": "EUR m",
+    "pages": [
+      211,
+      213
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-scenario-wacc",
+    "kind": "scenario",
+    "system": "agent",
+    "expected": -525.0007798622746,
+    "correct": true,
+    "question": "By how many EUR millions would SAP's 2025 EVA change if its WACC were 1 percentage point higher?",
+    "answer": "A WACC 1 percentage point higher would lower SAP 2025 EVA by EUR 525.0 million, from 2,629.4 to 2,104.4.",
+    "value": -525.0,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-scenario-wacc",
+        "tool": "run_scenario",
+        "input": {
+          "company": "sap",
+          "year": 2025,
+          "revenue_change_pct": 0,
+          "ebit_margin_change_pp": 0,
+          "invested_capital_change_pct": 0,
+          "wacc_change_pp": 1
+        },
+        "output": {
+          "base_eva_eur_m": 2629.4,
+          "scenario_eva_eur_m": 2104.4,
+          "eva_change_eur_m": -525.0,
+          "scenario_roic_pct": 13.52
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-tax",
+    "kind": "lookup",
+    "system": "rag",
+    "expected": 443.0,
+    "correct": true,
+    "question": "What was adidas' income tax expense in the 2025 income statement, in EUR millions?",
+    "answer": "adidas reported income tax expense of EUR 443 million in its 2025 consolidated income statement (2024: EUR 297 million), an effective tax rate of 24.3%.",
+    "value": 443,
+    "unit": "EUR m",
+    "pages": [
+      311,
+      390
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-tax",
+    "kind": "lookup",
+    "system": "agent",
+    "expected": 443.0,
+    "correct": true,
+    "question": "What was adidas' income tax expense in the 2025 income statement, in EUR millions?",
+    "answer": "adidas income tax expense in 2025 was EUR 443 million.",
+    "value": 443.0,
+    "unit": "EUR m",
+    "pages": [
+      311
+    ],
+    "tool_calls": [
+      {
+        "question": "adidas-tax",
+        "tool": "get_metric",
+        "input": {
+          "company": "adidas",
+          "metric": "income_tax_expense",
+          "year": 2025
+        },
+        "output": {
+          "metric": "income_tax_expense",
+          "year": 2025,
+          "value_eur_m": 443.0,
+          "page": 311,
+          "quote": "Income taxes 34 443 297 49.0%"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-rd",
+    "kind": "notes_lookup",
+    "system": "rag",
+    "expected": 154.0,
+    "correct": false,
+    "question": "How much did adidas expense for research and development in 2025, in EUR millions?",
+    "answer": "The provided excerpts do not state adidas' research and development expense for 2025; the income statement shows no separate R&D line and none of the notes excerpted give the figure.",
+    "value": null,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-rd",
+    "kind": "notes_lookup",
+    "system": "agent",
+    "expected": 154.0,
+    "correct": true,
+    "question": "How much did adidas expense for research and development in 2025, in EUR millions?",
+    "answer": "adidas expensed EUR 154 million for research and development in 2025 (2024: 170).",
+    "value": 154.0,
+    "unit": "EUR m",
+    "pages": [
+      385
+    ],
+    "tool_calls": [
+      {
+        "question": "adidas-rd",
+        "tool": "get_metric",
+        "input": {
+          "company": "adidas",
+          "metric": "rd_expense",
+          "year": 2025
+        },
+        "output": {
+          "metric": "rd_expense",
+          "year": 2025,
+          "value_eur_m": 154.0,
+          "page": 385,
+          "quote": "indirect supply chain costs, and marketing overhead expenses, as well as expenses for research and development, which amounted to \u20ac 154 million in 2025 (2024: \u20ac 170 million)."
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-equity",
+    "kind": "lookup",
+    "system": "rag",
+    "expected": 5867.0,
+    "correct": true,
+    "question": "What was adidas' total equity at 31 December 2024, in EUR millions?",
+    "answer": "adidas' total equity at 31 December 2024 was EUR 5,867 million (shareholders' equity 5,476 plus non-controlling interests 392).",
+    "value": 5867,
+    "unit": "EUR m",
+    "pages": [
+      310,
+      313
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-equity",
+    "kind": "lookup",
+    "system": "agent",
+    "expected": 5867.0,
+    "correct": true,
+    "question": "What was adidas' total equity at 31 December 2024, in EUR millions?",
+    "answer": "adidas total equity at 31 December 2024 was EUR 5,867 million.",
+    "value": 5867.0,
+    "unit": "EUR m",
+    "pages": [
+      310
+    ],
+    "tool_calls": [
+      {
+        "question": "adidas-equity",
+        "tool": "get_metric",
+        "input": {
+          "company": "adidas",
+          "metric": "total_equity",
+          "year": 2024
+        },
+        "output": {
+          "metric": "total_equity",
+          "year": 2024,
+          "value_eur_m": 5867.0,
+          "page": 310,
+          "quote": "Total equity 6,125 5,867 4.4%"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-ic",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 10062.0,
+    "correct": true,
+    "question": "What was adidas' invested capital at the end of 2025 (equity plus financial debt plus lease liabilities minus cash), in EUR millions?",
+    "answer": "Invested capital at end-2025 = total equity 6,125 + borrowings 2,641 (645 short-term + 1,996 long-term) + lease liabilities 2,913 (603 + 2,310) - cash 1,617 = EUR 10,062 million.",
+    "value": 10062,
+    "unit": "EUR m",
+    "pages": [
+      309,
+      310
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-ic",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 10062.0,
+    "correct": false,
+    "question": "What was adidas' invested capital at the end of 2025 (equity plus financial debt plus lease liabilities minus cash), in EUR millions?",
+    "answer": "The project calculation gives adidas year-end 2025 invested capital of EUR 9,943.0 million (financial debt 2,641 included).",
+    "value": 9943.0,
+    "unit": "EUR m",
+    "pages": [
+      310
+    ],
+    "tool_calls": [
+      {
+        "question": "adidas-ic",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "adidas",
+          "year": 2025
+        },
+        "output": {
+          "company": "adidas",
+          "year": 2025,
+          "effective_tax_rate_pct": 24.34,
+          "wacc_pct": 9.14,
+          "reported": {
+            "nopat_eur_m": 1555.6,
+            "capital_base_eur_m": 9530.5,
+            "roic_pct": 16.32,
+            "eva_eur_m": 684.4
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -148.0,
+              "eva_change_eur_m": 13.5
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": -0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 1555.6,
+            "capital_base_eur_m": 9382.5,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 9943.0,
+            "roic_pct": 16.58,
+            "spread_pp": 7.44,
+            "capital_charge_eur_m": 857.6,
+            "eva_eur_m": 698.0
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 2.19,
+          "market": {
+            "enterprise_value_eur_m": 34596.0,
+            "mva_eur_m": 24653.0,
+            "current_operations_value_eur_m": 17579.2,
+            "future_growth_value_eur_m": 17016.8,
+            "future_growth_share_pct": 49.2
+          }
+        }
+      },
+      {
+        "question": "adidas-ic",
+        "tool": "get_metric",
+        "input": {
+          "company": "adidas",
+          "metric": "financial_debt",
+          "year": 2025
+        },
+        "output": {
+          "metric": "financial_debt",
+          "year": 2025,
+          "value_eur_m": 2641.0,
+          "page": 310,
+          "quote": "Short-term borrowings 16 645 570 13.3% / Long-term borrowings 16 1,996 1,915 4.3%"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-eva-2024",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 178.7828696216044,
+    "correct": false,
+    "question": "What was adidas' EVA in 2024, in EUR millions?",
+    "answer": "Adjusted EVA 2024 is about EUR 186 million: NOPAT = 1,337 x (1 - 297/1,121 = 26.5%) = 982.8; capital base = average of 2023 (8,849) and 2024 (5,867 + 2,485 debt + 3,102 leases - 2,455 cash - 340 long-term financial assets treated as non-operating = 8,659) = 8,754; WACC 9.10% gives a capital charge of 796.6. No separate one-off line and no R&D figure appear in the excerpts, so no further adjustments were made.",
+    "value": 186.2,
+    "unit": "EUR m",
+    "pages": [
+      309,
+      310,
+      311
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-eva-2024",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 178.7828696216044,
+    "correct": true,
+    "question": "What was adidas' EVA in 2024, in EUR millions?",
+    "answer": "adidas adjusted EVA in 2024 was EUR 178.8 million (reported 161.3).",
+    "value": 178.8,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "adidas-eva-2024",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "adidas",
+          "year": 2024
+        },
+        "output": {
+          "company": "adidas",
+          "year": 2024,
+          "effective_tax_rate_pct": 26.49,
+          "wacc_pct": 9.1,
+          "reported": {
+            "nopat_eur_m": 982.8,
+            "capital_base_eur_m": 9028.0,
+            "roic_pct": 10.89,
+            "eva_eur_m": 161.3
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -192.5,
+              "eva_change_eur_m": 17.5
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": -0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 982.8,
+            "capital_base_eur_m": 8835.5,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 8822.0,
+            "roic_pct": 11.12,
+            "spread_pp": 2.02,
+            "capital_charge_eur_m": 804.0,
+            "eva_eur_m": 178.8
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "market": {
+            "enterprise_value_eur_m": 45627.0,
+            "mva_eur_m": 36805.0,
+            "current_operations_value_eur_m": 10786.7,
+            "future_growth_value_eur_m": 34840.3,
+            "future_growth_share_pct": 76.4
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-scenario-margin",
+    "kind": "scenario",
+    "system": "rag",
+    "expected": 187.71839010989038,
+    "correct": true,
+    "question": "How much higher would adidas' 2025 EVA be, in EUR millions, with an EBIT margin 1 percentage point higher?",
+    "answer": "A 1 percentage point higher EBIT margin on 2025 net sales of EUR 24,811 million adds EUR 248.1 million of EBIT, or 248.1 x (1 - 443/1,820 = 24.3%) = about EUR 187.7 million of NOPAT. With capital and WACC unchanged, EVA would be about EUR 188 million higher.",
+    "value": 187.7,
+    "unit": "EUR m",
+    "pages": [
+      311
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "adidas-scenario-margin",
+    "kind": "scenario",
+    "system": "agent",
+    "expected": 187.71839010989038,
+    "correct": true,
+    "question": "How much higher would adidas' 2025 EVA be, in EUR millions, with an EBIT margin 1 percentage point higher?",
+    "answer": "An EBIT margin 1 percentage point higher would raise adidas 2025 EVA by EUR 187.7 million, from 698.0 to 885.7.",
+    "value": 187.7,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "adidas-scenario-margin",
+        "tool": "run_scenario",
+        "input": {
+          "company": "adidas",
+          "year": 2025,
+          "revenue_change_pct": 0,
+          "ebit_margin_change_pp": 1,
+          "invested_capital_change_pct": 0,
+          "wacc_change_pp": 0
+        },
+        "output": {
+          "base_eva_eur_m": 698.0,
+          "scenario_eva_eur_m": 885.7,
+          "eva_change_eur_m": 187.7,
+          "scenario_roic_pct": 18.58
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-revenue-change",
+    "kind": "multi_step",
+    "system": "rag",
+    "expected": 303.7999999999993,
+    "correct": true,
+    "question": "By how many EUR millions did Heidelberg Materials' revenue change from 2024 to 2025?",
+    "answer": "Heidelberg Materials' revenue rose from EUR 21,156.4 m in 2024 to EUR 21,460.2 m in 2025, an increase of EUR 303.8 m (p. 214).",
+    "value": 303.8,
+    "unit": "EUR m",
+    "pages": [
+      214
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-revenue-change",
+    "kind": "multi_step",
+    "system": "agent",
+    "expected": 303.7999999999993,
+    "correct": true,
+    "question": "By how many EUR millions did Heidelberg Materials' revenue change from 2024 to 2025?",
+    "answer": "Heidelberg Materials revenue rose by EUR 303.8 million, from 21,156.4 in 2024 to 21,460.2 in 2025 (+1.44 %).",
+    "value": 303.8,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-revenue-change",
+        "tool": "calculate_change",
+        "input": {
+          "company": "heidelberg_materials",
+          "figure": "revenue",
+          "from_year": 2024,
+          "to_year": 2025
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "figure": "revenue",
+          "unit": "EUR m",
+          "from": 21156.4,
+          "to": 21460.2,
+          "change": 303.8,
+          "change_unit": "EUR m",
+          "change_pct": 1.44
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-cash",
+    "kind": "lookup",
+    "system": "rag",
+    "expected": 2627.4,
+    "correct": true,
+    "question": "What were Heidelberg Materials' cash and cash equivalents at the end of 2025, in EUR millions?",
+    "answer": "Heidelberg Materials reported cash and cash equivalents of EUR 2,627.4 m at 31 December 2025 (previous year: 3,220.1), per the balance sheet (p. 216) and cash flow statement (p. 215).",
+    "value": 2627.4,
+    "unit": "EUR m",
+    "pages": [
+      216,
+      215
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-cash",
+    "kind": "lookup",
+    "system": "agent",
+    "expected": 2627.4,
+    "correct": true,
+    "question": "What were Heidelberg Materials' cash and cash equivalents at the end of 2025, in EUR millions?",
+    "answer": "Heidelberg Materials cash and cash equivalents at end of 2025 were EUR 2,627.4 million.",
+    "value": 2627.4,
+    "unit": "EUR m",
+    "pages": [
+      216
+    ],
+    "tool_calls": [
+      {
+        "question": "hm-cash",
+        "tool": "get_metric",
+        "input": {
+          "company": "heidelberg_materials",
+          "metric": "cash",
+          "year": 2025
+        },
+        "output": {
+          "metric": "cash",
+          "year": 2025,
+          "value_eur_m": 2627.4,
+          "page": 216,
+          "quote": "Cash and cash equivalents 8.13 3,220.1 2,627.4"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-rd",
+    "kind": "notes_lookup",
+    "system": "rag",
+    "expected": 119.8,
+    "correct": false,
+    "question": "How much research and development spending did Heidelberg Materials recognise as an expense in 2025, in EUR millions?",
+    "answer": "The excerpts do not state the amount of R&D expense Heidelberg Materials recognised in 2025; page 44 only describes the focus areas of its research and development, and the income statement (p. 214) has no separate R&D line.",
+    "value": null,
+    "unit": "EUR m",
+    "pages": [
+      44,
+      214
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-rd",
+    "kind": "notes_lookup",
+    "system": "agent",
+    "expected": 119.8,
+    "correct": true,
+    "question": "How much research and development spending did Heidelberg Materials recognise as an expense in 2025, in EUR millions?",
+    "answer": "Heidelberg Materials recognised EUR 119.8 million of R&D spending as an expense in 2025.",
+    "value": 119.8,
+    "unit": "EUR m",
+    "pages": [
+      248
+    ],
+    "tool_calls": [
+      {
+        "question": "hm-rd",
+        "tool": "get_metric",
+        "input": {
+          "company": "heidelberg_materials",
+          "metric": "rd_expense",
+          "year": 2025
+        },
+        "output": {
+          "metric": "rd_expense",
+          "year": 2025,
+          "value_eur_m": 119.8,
+          "page": 248,
+          "quote": "Spending on research and development of \u20ac119.8 million (previous year: 129.5) was recorded as an expense as it did not fulfil the recognition criteria for intangible assets."
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-wacc",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 8.269095669506344,
+    "correct": true,
+    "question": "What WACC does this project use for Heidelberg Materials in 2025, in percent?",
+    "answer": "Using the 2025 effective tax rate of 25.67% (750.7 / 2,924.4, p. 214), the relevered beta is 0.9374 x (1 + 0.7433 x 0.1793) = 1.062, so the cost of equity is 2.85% + 1.062 x 6.00% = 9.22%. The after-tax cost of debt is (2.85% + 1.11%) x (1 - 0.2567) = 2.94%. With weights of 84.8% equity and 15.2% debt from the industry D/E of 0.1793, WACC is about 8.27%.",
+    "value": 8.27,
+    "unit": "percent",
+    "pages": [
+      214
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-wacc",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 8.269095669506344,
+    "correct": true,
+    "question": "What WACC does this project use for Heidelberg Materials in 2025, in percent?",
+    "answer": "The project uses a WACC of 8.27 % for Heidelberg Materials in 2025.",
+    "value": 8.27,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-wacc",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2025
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "year": 2025,
+          "effective_tax_rate_pct": 25.67,
+          "wacc_pct": 8.27,
+          "reported": {
+            "nopat_eur_m": 2317.2,
+            "capital_base_eur_m": 24868.0,
+            "roic_pct": 9.32,
+            "eva_eur_m": 260.9
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -115.8,
+              "eva_change_eur_m": 9.6
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 196.2,
+              "capital_change_eur_m": 415.5,
+              "eva_change_eur_m": 161.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 2513.4,
+            "capital_base_eur_m": 25167.7,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 25174.4,
+            "roic_pct": 9.99,
+            "spread_pp": 1.72,
+            "capital_charge_eur_m": 2081.1,
+            "eva_eur_m": 432.2
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 0.46,
+          "market": {
+            "enterprise_value_eur_m": 45825.6,
+            "mva_eur_m": 20651.2,
+            "current_operations_value_eur_m": 30401.6,
+            "future_growth_value_eur_m": 15424.0,
+            "future_growth_share_pct": 33.7
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-roic-2024",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 9.63448529966205,
+    "correct": true,
+    "question": "What was Heidelberg Materials' ROIC in 2024 under this project's method, in percent?",
+    "answer": "Adjusted 2024 NOPAT is EUR 2,331.6 m: EBIT of 2,767.9 plus the reversed additional ordinary result of 436.2, taxed at t = 27.23% (704.3 / 2,586.5). The capital base is EUR 24,381.8 m, the average of 23,240.7 at end-2023 and 25,522.8 at end-2024 (equity 19,974.8 + financial liabilities incl. leases 8,557.7 - cash 3,220.1 - financial investments 107.0 + after-tax one-off 317.4). That gives an adjusted ROIC of about 9.6%; the report states 9.9% under its own method (p. 47).",
+    "value": 9.56,
+    "unit": "percent",
+    "pages": [
+      214,
+      216,
+      47
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-roic-2024",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 9.63448529966205,
+    "correct": true,
+    "question": "What was Heidelberg Materials' ROIC in 2024 under this project's method, in percent?",
+    "answer": "Heidelberg Materials adjusted ROIC in 2024 was 9.63 % (reported 8.34 %).",
+    "value": 9.63,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-roic-2024",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2024
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "year": 2024,
+          "effective_tax_rate_pct": 27.23,
+          "wacc_pct": 8.25,
+          "reported": {
+            "nopat_eur_m": 2014.2,
+            "capital_base_eur_m": 24149.6,
+            "roic_pct": 8.34,
+            "eva_eur_m": 22.7
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -107.5,
+              "eva_change_eur_m": 8.9
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 317.4,
+              "capital_change_eur_m": 158.7,
+              "eva_change_eur_m": 304.3
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 2331.6,
+            "capital_base_eur_m": 24200.9,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 25161.0,
+            "roic_pct": 9.63,
+            "spread_pp": 1.39,
+            "capital_charge_eur_m": 1995.7,
+            "eva_eur_m": 335.9
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "market": {
+            "enterprise_value_eur_m": 27334.9,
+            "mva_eur_m": 2173.9,
+            "current_operations_value_eur_m": 29234.8,
+            "future_growth_value_eur_m": -1899.9,
+            "future_growth_share_pct": -7.0
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-scenario-capital",
+    "kind": "scenario",
+    "system": "rag",
+    "expected": 208.11413187341577,
+    "correct": false,
+    "question": "By how many EUR millions would Heidelberg Materials' 2025 EVA change if invested capital were 10 percent lower?",
+    "answer": "The 2025 adjusted capital base is about EUR 25,486 m: the average of 25,522.8 (end-2024) and 25,449.2 (end-2025), built from equity, financial liabilities incl. leases and cash on p. 216, less financial investments, plus after-tax additional ordinary charges from p. 214. Cutting it by 10% lowers the capital charge by 8.27% WACC x 2,548.6, so EVA would rise by about EUR 211 m.",
+    "value": 210.7,
+    "unit": "EUR m",
+    "pages": [
+      214,
+      216,
+      58
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-scenario-capital",
+    "kind": "scenario",
+    "system": "agent",
+    "expected": 208.11413187341577,
+    "correct": true,
+    "question": "By how many EUR millions would Heidelberg Materials' 2025 EVA change if invested capital were 10 percent lower?",
+    "answer": "Invested capital 10 % lower would raise Heidelberg Materials 2025 EVA by EUR 208.1 million, from 432.2 to 640.4.",
+    "value": 208.1,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-scenario-capital",
+        "tool": "run_scenario",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2025,
+          "revenue_change_pct": 0,
+          "ebit_margin_change_pp": 0,
+          "invested_capital_change_pct": -10,
+          "wacc_change_pp": 0
+        },
+        "output": {
+          "base_eva_eur_m": 432.2,
+          "scenario_eva_eur_m": 640.4,
+          "eva_change_eur_m": 208.1,
+          "scenario_roic_pct": 11.1
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-nopat",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": 2513.3870811106553,
+    "correct": true,
+    "question": "What was Heidelberg Materials' NOPAT in 2025 under this project's method, in EUR millions?",
+    "answer": "Adjusted 2025 NOPAT is about EUR 2,513.4 m. It is EBIT of 3,117.5 plus the reversed additional ordinary result of 263.9 (that is, 3,381.4) taxed at the effective rate t = 750.7 / 2,924.4 = 25.67% (p. 214). Reported NOPAT, without the one-off reversal, would be EUR 2,317.2 m.",
+    "value": 2513.4,
+    "unit": "EUR m",
+    "pages": [
+      214
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-nopat",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": 2513.3870811106553,
+    "correct": true,
+    "question": "What was Heidelberg Materials' NOPAT in 2025 under this project's method, in EUR millions?",
+    "answer": "Heidelberg Materials adjusted NOPAT in 2025 was EUR 2,513.4 million (reported 2,317.2).",
+    "value": 2513.4,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-nopat",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2025
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "year": 2025,
+          "effective_tax_rate_pct": 25.67,
+          "wacc_pct": 8.27,
+          "reported": {
+            "nopat_eur_m": 2317.2,
+            "capital_base_eur_m": 24868.0,
+            "roic_pct": 9.32,
+            "eva_eur_m": 260.9
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -115.8,
+              "eva_change_eur_m": 9.6
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 196.2,
+              "capital_change_eur_m": 415.5,
+              "eva_change_eur_m": 161.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 2513.4,
+            "capital_base_eur_m": 25167.7,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 25174.4,
+            "roic_pct": 9.99,
+            "spread_pp": 1.72,
+            "capital_charge_eur_m": 2081.1,
+            "eva_eur_m": 432.2
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 0.46,
+          "market": {
+            "enterprise_value_eur_m": 45825.6,
+            "mva_eur_m": 20651.2,
+            "current_operations_value_eur_m": 30401.6,
+            "future_growth_value_eur_m": 15424.0,
+            "future_growth_share_pct": 33.7
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "cmp-roic",
+    "kind": "comparison",
+    "system": "rag",
+    "expected": 19.651332796008905,
+    "correct": false,
+    "question": "Which of the four companies had the highest adjusted ROIC in 2025 under this project's method, and what was it in percent?",
+    "answer": "Beiersdorf had the highest adjusted ROIC in 2025, about 19.4% (NOPAT incl. R&D capitalization ~966 on an average capital base ~4,980 after excluding securities). The others were adidas about 16.9%, SAP about 13.5% (with R&D capitalized and restructuring reversed) and Heidelberg Materials about 9.9% (with the additional ordinary result reversed). Financial liabilities that include leases were taken as reported, because the excerpts give no separate lease figures for some companies.",
+    "value": 19.4,
+    "unit": "percent",
+    "pages": [
+      233,
+      235,
+      211,
+      213,
+      309,
+      310,
+      311,
+      214,
+      216
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "cmp-roic",
+    "kind": "comparison",
+    "system": "agent",
+    "expected": 19.651332796008905,
+    "correct": true,
+    "question": "Which of the four companies had the highest adjusted ROIC in 2025 under this project's method, and what was it in percent?",
+    "answer": "Beiersdorf had the highest adjusted ROIC in 2025 at 19.65 %, ahead of adidas (16.58 %), SAP (13.52 %) and Heidelberg Materials (9.99 %).",
+    "value": 19.65,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "cmp-roic",
+        "tool": "compare_companies",
+        "input": {
+          "figure": "roic_adjusted",
+          "year": 2025
+        },
+        "output": {
+          "figure": "roic_adjusted",
+          "unit": "percent",
+          "year": 2025,
+          "ranking": [
+            {
+              "company": "beiersdorf",
+              "value": 19.65
+            },
+            {
+              "company": "adidas",
+              "value": 16.58
+            },
+            {
+              "company": "sap",
+              "value": 13.52
+            },
+            {
+              "company": "heidelberg_materials",
+              "value": 9.99
+            }
+          ]
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "cmp-eva",
+    "kind": "comparison",
+    "system": "rag",
+    "expected": 432.24576237649717,
+    "correct": false,
+    "question": "Which of the four companies had the lowest adjusted EVA in 2025, and how large was it in EUR millions?",
+    "answer": "Heidelberg Materials had the lowest adjusted EVA in 2025, about EUR 406 million: NOPAT ~2,513 (EBIT with the additional ordinary result reversed) minus WACC ~8.27% x capital base ~25,486. The others were Beiersdorf ~623, adidas ~716 and SAP ~2,631 (EUR m). Financial liabilities that include leases were taken as reported where the excerpts give no separate lease line.",
+    "value": 405.9,
+    "unit": "EUR m",
+    "pages": [
+      214,
+      216,
+      211,
+      213,
+      309,
+      310,
+      311,
+      233,
+      235
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "cmp-eva",
+    "kind": "comparison",
+    "system": "agent",
+    "expected": 432.24576237649717,
+    "correct": true,
+    "question": "Which of the four companies had the lowest adjusted EVA in 2025, and how large was it in EUR millions?",
+    "answer": "Heidelberg Materials had the lowest adjusted EVA in 2025 at EUR 432.25 million.",
+    "value": 432.25,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "cmp-eva",
+        "tool": "compare_companies",
+        "input": {
+          "figure": "eva_adjusted",
+          "year": 2025
+        },
+        "output": {
+          "figure": "eva_adjusted",
+          "unit": "EUR m",
+          "year": 2025,
+          "ranking": [
+            {
+              "company": "sap",
+              "value": 2629.42
+            },
+            {
+              "company": "adidas",
+              "value": 697.97
+            },
+            {
+              "company": "beiersdorf",
+              "value": 627.12
+            },
+            {
+              "company": "heidelberg_materials",
+              "value": 432.25
+            }
+          ]
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-breakeven",
+    "kind": "goal_seek",
+    "system": "rag",
+    "expected": 17.01321945728011,
+    "correct": false,
+    "question": "At what adjusted EBIT margin would SAP's EVA in 2025 have been exactly zero, with everything else unchanged, in percent?",
+    "answer": "The break-even margin (WACC x capital base / (1 - t) / revenue, with t = 2,944 / 10,270 = 28.7% and revenue EUR 36,800 million) cannot be computed from these excerpts. Financial debt, lease liabilities and non-operating investments for 2024 and 2025 are missing, so the adjusted capital base is unknown.",
+    "value": null,
+    "unit": "percent",
+    "pages": [
+      211,
+      213
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-breakeven",
+    "kind": "goal_seek",
+    "system": "agent",
+    "expected": 17.01321945728011,
+    "correct": true,
+    "question": "At what adjusted EBIT margin would SAP's EVA in 2025 have been exactly zero, with everything else unchanged, in percent?",
+    "answer": "SAP 2025 EVA would have been zero at an adjusted EBIT margin of 17.01 %, versus an actual adjusted margin of 27.03 %.",
+    "value": 17.01,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-breakeven",
+        "tool": "breakeven_margin",
+        "input": {
+          "company": "sap",
+          "year": 2025
+        },
+        "output": {
+          "company": "sap",
+          "year": 2025,
+          "breakeven_adjusted_ebit_margin_pct": 17.01,
+          "actual_adjusted_ebit_margin_pct": 27.03,
+          "actual_reported_ebit_margin_pct": 26.13
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-breakeven-2024",
+    "kind": "goal_seek",
+    "system": "rag",
+    "expected": 12.962791155047782,
+    "correct": true,
+    "question": "At what adjusted EBIT margin would Heidelberg Materials have earned an EVA of zero in 2024, in percent?",
+    "answer": "The 2024 break-even adjusted EBIT margin is about 13.1%: 8.25% WACC (t = 27.23%) x capital base of EUR 24,381.8 m = 2,010.6, divided by (1 - 0.2723) and by revenue of EUR 21,156.4 m. The actual adjusted EBIT margin was about 15.1% (3,204.1 / 21,156.4), so EVA was positive.",
+    "value": 13.06,
+    "unit": "percent",
+    "pages": [
+      214,
+      216
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-breakeven-2024",
+    "kind": "goal_seek",
+    "system": "agent",
+    "expected": 12.962791155047782,
+    "correct": true,
+    "question": "At what adjusted EBIT margin would Heidelberg Materials have earned an EVA of zero in 2024, in percent?",
+    "answer": "Heidelberg Materials 2024 EVA would have been zero at an adjusted EBIT margin of 12.96 %, versus an actual adjusted margin of 15.14 %.",
+    "value": 12.96,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-breakeven-2024",
+        "tool": "breakeven_margin",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2024
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "year": 2024,
+          "breakeven_adjusted_ebit_margin_pct": 12.96,
+          "actual_adjusted_ebit_margin_pct": 15.14,
+          "actual_reported_ebit_margin_pct": 13.08
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-momentum",
+    "kind": "valuation",
+    "system": "rag",
+    "expected": 3.9170418878316453,
+    "correct": false,
+    "question": "What was SAP's EVA Momentum in 2025 (change in adjusted EVA from 2024 to 2025 divided by 2024 revenue), in percent?",
+    "answer": "EVA Momentum for 2025 cannot be computed from these excerpts. Adjusted EVA for 2024 and 2025 both need capital bases that use 2024 and 2025 financial debt, lease liabilities and non-operating investments, and those values are not given. Only the denominator is known: 2024 revenue of EUR 34,176 million.",
+    "value": null,
+    "unit": "percent",
+    "pages": [
+      211,
+      213,
+      59
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-momentum",
+    "kind": "valuation",
+    "system": "agent",
+    "expected": 3.9170418878316453,
+    "correct": true,
+    "question": "What was SAP's EVA Momentum in 2025 (change in adjusted EVA from 2024 to 2025 divided by 2024 revenue), in percent?",
+    "answer": "SAP EVA Momentum in 2025 was 3.92 %.",
+    "value": 3.92,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-momentum",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "sap",
+          "year": 2025
+        },
+        "output": {
+          "company": "sap",
+          "year": 2025,
+          "effective_tax_rate_pct": 28.67,
+          "wacc_pct": 8.51,
+          "reported": {
+            "nopat_eur_m": 6860.2,
+            "capital_base_eur_m": 45589.0,
+            "roic_pct": 15.05,
+            "eva_eur_m": 2982.0
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -8088.5,
+              "eva_change_eur_m": 688.1
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 2.1,
+              "capital_change_eur_m": 2079.9,
+              "eva_change_eur_m": -174.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 233.3,
+              "capital_change_eur_m": 12920.2,
+              "eva_change_eur_m": -865.8
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 7095.6,
+            "capital_base_eur_m": 52500.6,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 51413.6,
+            "roic_pct": 13.52,
+            "spread_pp": 5.01,
+            "capital_charge_eur_m": 4466.2,
+            "eva_eur_m": 2629.4
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 3.92,
+          "market": {
+            "enterprise_value_eur_m": 247664.0,
+            "mva_eur_m": 196250.4,
+            "current_operations_value_eur_m": 82323.0,
+            "future_growth_value_eur_m": 165341.0,
+            "future_growth_share_pct": 66.8
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-growth-share",
+    "kind": "valuation",
+    "system": "rag",
+    "expected": 33.65799215885608,
+    "correct": false,
+    "question": "What share of Heidelberg Materials' enterprise value at the end of 2025 was future growth value (enterprise value minus capital minus EVA/WACC), in percent?",
+    "answer": "Enterprise value at end-2025 is about EUR 46,100 m: market cap 39,329 + minorities 1,136 + financial liabilities incl. leases 8,386.7 - cash 2,627.4 - financial investments 124.6. Deducting adjusted capital of 25,449.2 and EVA/WACC of 405.9 / 8.27% = 4,909 leaves future growth value of about EUR 15,742 m. That is roughly 34.1% of enterprise value.",
+    "value": 34.1,
+    "unit": "percent",
+    "pages": [
+      24,
+      214,
+      216
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-growth-share",
+    "kind": "valuation",
+    "system": "agent",
+    "expected": 33.65799215885608,
+    "correct": true,
+    "question": "What share of Heidelberg Materials' enterprise value at the end of 2025 was future growth value (enterprise value minus capital minus EVA/WACC), in percent?",
+    "answer": "Future growth value was 33.7 % of Heidelberg Materials enterprise value at end of 2025 (EUR 15,424.0 m of 45,825.6 m).",
+    "value": 33.7,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-growth-share",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2025
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "year": 2025,
+          "effective_tax_rate_pct": 25.67,
+          "wacc_pct": 8.27,
+          "reported": {
+            "nopat_eur_m": 2317.2,
+            "capital_base_eur_m": 24868.0,
+            "roic_pct": 9.32,
+            "eva_eur_m": 260.9
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -115.8,
+              "eva_change_eur_m": 9.6
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 196.2,
+              "capital_change_eur_m": 415.5,
+              "eva_change_eur_m": 161.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 2513.4,
+            "capital_base_eur_m": 25167.7,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 25174.4,
+            "roic_pct": 9.99,
+            "spread_pp": 1.72,
+            "capital_charge_eur_m": 2081.1,
+            "eva_eur_m": 432.2
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 0.46,
+          "market": {
+            "enterprise_value_eur_m": 45825.6,
+            "mva_eur_m": 20651.2,
+            "current_operations_value_eur_m": 30401.6,
+            "future_growth_value_eur_m": 15424.0,
+            "future_growth_share_pct": 33.7
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-eva-reported-2024",
+    "kind": "calculation",
+    "system": "rag",
+    "expected": -768.7704425133061,
+    "correct": false,
+    "question": "What was SAP's reported EVA in 2024, before any adjustments, in EUR millions?",
+    "answer": "SAP's reported 2024 EVA cannot be fully computed from these excerpts. Reported NOPAT is about EUR 3,084 million (EBIT 4,665 x (1 - 1,614/4,764)), and opening capital for 2023 is EUR 44,072 million. But closing 2024 capital needs financial debt and lease liabilities shown separately, and the balance sheet only gives total financial liabilities of EUR 11,446 million, so the capital charge cannot be determined.",
+    "value": null,
+    "unit": "EUR m",
+    "pages": [
+      211,
+      213
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "sap-eva-reported-2024",
+    "kind": "calculation",
+    "system": "agent",
+    "expected": -768.7704425133061,
+    "correct": true,
+    "question": "What was SAP's reported EVA in 2024, before any adjustments, in EUR millions?",
+    "answer": "SAP reported EVA in 2024, before adjustments, was EUR -768.8 million.",
+    "value": -768.8,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "sap-eva-reported-2024",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "sap",
+          "year": 2024
+        },
+        "output": {
+          "company": "sap",
+          "year": 2024,
+          "effective_tax_rate_pct": 33.88,
+          "wacc_pct": 8.48,
+          "reported": {
+            "nopat_eur_m": 3084.5,
+            "capital_base_eur_m": 45460.5,
+            "roic_pct": 6.79,
+            "eva_eur_m": -768.8
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -8178.0,
+              "eva_change_eur_m": 693.2
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 2078.8,
+              "capital_change_eur_m": 1039.4,
+              "eva_change_eur_m": 1990.7
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 429.3,
+              "capital_change_eur_m": 12432.0,
+              "eva_change_eur_m": -624.4
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 5592.7,
+            "capital_base_eur_m": 50753.9,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 53587.5,
+            "roic_pct": 11.02,
+            "spread_pp": 2.54,
+            "capital_charge_eur_m": 4302.0,
+            "eva_eur_m": 1290.7
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "market": {
+            "enterprise_value_eur_m": 283614.0,
+            "mva_eur_m": 230026.5,
+            "current_operations_value_eur_m": 68815.3,
+            "future_growth_value_eur_m": 214798.7,
+            "future_growth_share_pct": 75.7
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-one-off-effect",
+    "kind": "valuation",
+    "system": "rag",
+    "expected": 161.7980612038109,
+    "correct": true,
+    "question": "By how many EUR millions did normalizing the one-off result change Heidelberg Materials' EVA in 2025?",
+    "answer": "Reversing the 2025 additional ordinary result of -263.9 adds 263.9 x (1 - 0.2567) = EUR 196.2 m to NOPAT (p. 214). Adding the after-tax one-off charges to capital raises the 2025 capital base by an average of EUR 415.5 m (317.4 opening, 513.6 closing), which costs 8.27% x 415.5 = EUR 34.4 m. Net, normalization raised 2025 EVA by about EUR 161.8 m.",
+    "value": 161.8,
+    "unit": "EUR m",
+    "pages": [
+      214,
+      216
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "hm-one-off-effect",
+    "kind": "valuation",
+    "system": "agent",
+    "expected": 161.7980612038109,
+    "correct": true,
+    "question": "By how many EUR millions did normalizing the one-off result change Heidelberg Materials' EVA in 2025?",
+    "answer": "Normalizing the one-off result raised Heidelberg Materials 2025 EVA by EUR 161.8 million.",
+    "value": 161.8,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "hm-one-off-effect",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "heidelberg_materials",
+          "year": 2025
+        },
+        "output": {
+          "company": "heidelberg_materials",
+          "year": 2025,
+          "effective_tax_rate_pct": 25.67,
+          "wacc_pct": 8.27,
+          "reported": {
+            "nopat_eur_m": 2317.2,
+            "capital_base_eur_m": 24868.0,
+            "roic_pct": 9.32,
+            "eva_eur_m": 260.9
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -115.8,
+              "eva_change_eur_m": 9.6
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": 196.2,
+              "capital_change_eur_m": 415.5,
+              "eva_change_eur_m": 161.8
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 2513.4,
+            "capital_base_eur_m": 25167.7,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 25174.4,
+            "roic_pct": 9.99,
+            "spread_pp": 1.72,
+            "capital_charge_eur_m": 2081.1,
+            "eva_eur_m": 432.2
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": 0.46,
+          "market": {
+            "enterprise_value_eur_m": 45825.6,
+            "mva_eur_m": 20651.2,
+            "current_operations_value_eur_m": 30401.6,
+            "future_growth_value_eur_m": 15424.0,
+            "future_growth_share_pct": 33.7
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-roic",
+    "kind": "held_out",
+    "system": "rag",
+    "expected": 19.651332796008905,
+    "correct": false,
+    "question": "What was Beiersdorf's adjusted ROIC in 2025 under this project's method, in percent?",
+    "answer": "Adjusted ROIC 2025 is about 19.4%. NOPAT = 1,320 x (1 - 393/1,348) = 935.2, plus R&D capitalization (365 - 321.7 amortization) x 0.708 = 30.7, giving 965.9. Capital base = average of 2024 (4,667) and 2025 (5,292). Each year's capital is equity + financial liabilities (non-current + other current; the excerpts give no separate lease figure) - cash - securities and equity-method investments + the R&D asset (707.7 in 2025, 664.3 in 2024).",
+    "value": 19.4,
+    "unit": "percent",
+    "pages": [
+      233,
+      235
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-roic",
+    "kind": "held_out",
+    "system": "agent",
+    "expected": 19.651332796008905,
+    "correct": true,
+    "question": "What was Beiersdorf's adjusted ROIC in 2025 under this project's method, in percent?",
+    "answer": "Beiersdorf adjusted ROIC in 2025 was 19.65 % (reported 12.31 %).",
+    "value": 19.65,
+    "unit": "percent",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "bdf-roic",
+        "tool": "calculate_eva",
+        "input": {
+          "company": "beiersdorf",
+          "year": 2025
+        },
+        "output": {
+          "company": "beiersdorf",
+          "year": 2025,
+          "effective_tax_rate_pct": 29.15,
+          "wacc_pct": 6.89,
+          "reported": {
+            "nopat_eur_m": 935.2,
+            "capital_base_eur_m": 7594.0,
+            "roic_pct": 12.31,
+            "eva_eur_m": 411.8
+          },
+          "adjustments": [
+            {
+              "step": "Non-operating investments out of capital",
+              "nopat_change_eur_m": 0.0,
+              "capital_change_eur_m": -3365.0,
+              "eva_change_eur_m": 231.9
+            },
+            {
+              "step": "One-off result normalized",
+              "nopat_change_eur_m": -0.0,
+              "capital_change_eur_m": 0.0,
+              "eva_change_eur_m": 0.0
+            },
+            {
+              "step": "R&D capitalized",
+              "nopat_change_eur_m": 30.7,
+              "capital_change_eur_m": 686.0,
+              "eva_change_eur_m": -16.6
+            }
+          ],
+          "adjusted": {
+            "nopat_eur_m": 965.9,
+            "capital_base_eur_m": 4915.0,
+            "capital_base_is": "average",
+            "invested_capital_year_end_eur_m": 5237.7,
+            "roic_pct": 19.65,
+            "spread_pp": 12.76,
+            "capital_charge_eur_m": 338.7,
+            "eva_eur_m": 627.1
+          },
+          "method": "Headline figures are the adjusted ones. Reported: NOPAT = EBIT x (1 - effective tax rate), capital = equity + financial debt + leases - cash. Adjusted: non-operating investments out of capital, one-off results above EBIT normalized, material R&D capitalized. Capital is the average of opening and closing.",
+          "eva_momentum_pct": -0.15,
+          "market": {
+            "enterprise_value_eur_m": 16400.0,
+            "mva_eur_m": 11162.3,
+            "current_operations_value_eur_m": 14337.0,
+            "future_growth_value_eur_m": 2063.0,
+            "future_growth_share_pct": 12.6
+          }
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-securities",
+    "kind": "held_out",
+    "system": "rag",
+    "expected": 3105.0,
+    "correct": true,
+    "question": "What were Beiersdorf's securities (current and non-current together) at the end of 2025, in EUR millions?",
+    "answer": "Beiersdorf held EUR 3,105 million of securities at end-2025 (non-current 1,845 + current 1,260; previous year 3,625).",
+    "value": 3105,
+    "unit": "EUR m",
+    "pages": [
+      235,
+      266
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-securities",
+    "kind": "held_out",
+    "system": "agent",
+    "expected": 3105.0,
+    "correct": true,
+    "question": "What were Beiersdorf's securities (current and non-current together) at the end of 2025, in EUR millions?",
+    "answer": "Beiersdorf current and non-current securities at end of 2025 totalled EUR 3,105 million.",
+    "value": 3105.0,
+    "unit": "EUR m",
+    "pages": [
+      235
+    ],
+    "tool_calls": [
+      {
+        "question": "bdf-securities",
+        "tool": "get_metric",
+        "input": {
+          "company": "beiersdorf",
+          "metric": "non_operating_investments",
+          "year": 2025
+        },
+        "output": {
+          "metric": "non_operating_investments",
+          "year": 2025,
+          "value_eur_m": 3105.0,
+          "page": 235,
+          "quote": "Non-current securities 16 2,466 1,845 / Current securities 16 1,159 1,260"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-scenario-wacc",
+    "kind": "held_out",
+    "system": "rag",
+    "expected": -49.14999999999998,
+    "correct": true,
+    "question": "By how many EUR millions would Beiersdorf's 2025 EVA change if its WACC were 1 percentage point higher?",
+    "answer": "A WACC 1 percentage point higher raises the capital charge by 1% of the 2025 adjusted capital base, so EVA would fall by about EUR 50 million. The capital base is about EUR 4,980 million: the average of 4,667 (2024) and 5,292 (2025). Each year's capital is equity + financial liabilities - cash - securities and equity-method investments + the capitalized R&D asset.",
+    "value": -49.8,
+    "unit": "EUR m",
+    "pages": [
+      233,
+      235,
+      266
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-scenario-wacc",
+    "kind": "held_out",
+    "system": "agent",
+    "expected": -49.14999999999998,
+    "correct": true,
+    "question": "By how many EUR millions would Beiersdorf's 2025 EVA change if its WACC were 1 percentage point higher?",
+    "answer": "A WACC 1 percentage point higher would lower Beiersdorf 2025 EVA by EUR 49.1 million, from 627.1 to 578.0.",
+    "value": -49.1,
+    "unit": "EUR m",
+    "pages": [],
+    "tool_calls": [
+      {
+        "question": "bdf-scenario-wacc",
+        "tool": "run_scenario",
+        "input": {
+          "company": "beiersdorf",
+          "year": 2025,
+          "revenue_change_pct": 0,
+          "ebit_margin_change_pp": 0,
+          "invested_capital_change_pct": 0,
+          "wacc_change_pp": 1
+        },
+        "output": {
+          "base_eva_eur_m": 627.1,
+          "scenario_eva_eur_m": 578.0,
+          "eva_change_eur_m": -49.1,
+          "scenario_roic_pct": 19.65
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-lease",
+    "kind": "held_out",
+    "system": "rag",
+    "expected": 235.0,
+    "correct": false,
+    "question": "What were Beiersdorf's total lease liabilities at the end of 2024, in EUR millions?",
+    "answer": "The excerpts do not give Beiersdorf's total (carrying amount of) lease liabilities at end-2024. They show only that non-current financial liabilities (152) primarily comprise lease liabilities, and undiscounted lease payments of 73 (up to one year) and 143 (one to five years); the over-five-year amount for 2024 is cut off.",
+    "value": null,
+    "unit": "EUR m",
+    "pages": [
+      235,
+      288
+    ],
+    "tool_calls": [],
+    "model": "claude-opus-5-5"
+  },
+  {
+    "id": "bdf-lease",
+    "kind": "held_out",
+    "system": "agent",
+    "expected": 235.0,
+    "correct": true,
+    "question": "What were Beiersdorf's total lease liabilities at the end of 2024, in EUR millions?",
+    "answer": "Beiersdorf lease liabilities at end of 2024 were EUR 235 million.",
+    "value": 235.0,
+    "unit": "EUR m",
+    "pages": [
+      288
+    ],
+    "tool_calls": [
+      {
+        "question": "bdf-lease",
+        "tool": "get_metric",
+        "input": {
+          "company": "beiersdorf",
+          "metric": "lease_liabilities",
+          "year": 2024
+        },
+        "output": {
+          "metric": "lease_liabilities",
+          "year": 2024,
+          "value_eur_m": 235.0,
+          "page": 288,
+          "quote": "Lease liabilities 235 -77 -9 \u2014 45 194"
+        }
+      },
+      {
+        "question": "bdf-lease",
+        "tool": "get_metric",
+        "input": {
+          "company": "beiersdorf",
+          "metric": "lease_liabilities",
+          "year": 2025
+        },
+        "output": {
+          "metric": "lease_liabilities",
+          "year": 2025,
+          "value_eur_m": 194.0,
+          "page": 288,
+          "quote": "Lease liabilities 235 -77 -9 \u2014 45 194"
+        }
+      }
+    ],
+    "model": "claude-opus-5-5"
+  }
+]
