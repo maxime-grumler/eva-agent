@@ -49,14 +49,36 @@ class WaccInputs(BaseModel):
         ]
 
 
-class RdCapitalization(BaseModel):
-    enabled: bool = False
-    useful_life_years: int = Field(3, ge=1)
-
-
 class Adjustments(BaseModel):
-    rd_capitalization: RdCapitalization = Field(default_factory=RdCapitalization)
+    rd_useful_life_years: int = Field(3, ge=1)
+    """Straight-line life for capitalized R&D. Only used when R&D is material (see `Method`)."""
     operating_cash_share_of_revenue: float = Field(0.0, ge=0, lt=1)
+
+
+class Method(BaseModel):
+    """Rules that apply to every company."""
+
+    rd_materiality_share_of_revenue: float = Field(0.02, ge=0, lt=1)
+    """R&D is capitalized only when it is at least this share of revenue."""
+
+
+class MarketYear(BaseModel):
+    """Market value of equity at the balance sheet date, and minority interests at book value."""
+
+    market_cap: float
+    non_controlling_interests: float
+    page: int
+    source: str
+
+
+class ReportedRoic(BaseModel):
+    """The company's own ROIC as published, for a reconciliation with this project's figure."""
+
+    roic: dict[int, float]
+    nopat: dict[int, float]
+    invested_capital: dict[int, float]
+    page: int
+    definition: str
 
 
 class ImpairmentTestRates(BaseModel):
@@ -79,6 +101,10 @@ class CompanyConfig(BaseModel):
     wacc: WaccInputs
     adjustments: Adjustments = Field(default_factory=Adjustments)
     impairment_test_rates: ImpairmentTestRates | None = None
+    market_values: dict[int, MarketYear] = Field(default_factory=dict)
+    reported_roic: ReportedRoic | None = None
+    held_out: bool = False
+    """True for the company that was added after all tuning, as a fair test."""
 
 
 class MetricDefinition(BaseModel):
@@ -95,6 +121,10 @@ def _assumptions(path: Path | None) -> dict:
 def load_companies(path: Path | None = None) -> dict[str, CompanyConfig]:
     data = _assumptions(path)
     return {key: CompanyConfig.model_validate(value) for key, value in data["companies"].items()}
+
+
+def load_method(path: Path | None = None) -> Method:
+    return Method.model_validate(_assumptions(path).get("method", {}))
 
 
 def load_market(path: Path | None = None) -> MarketInputs:

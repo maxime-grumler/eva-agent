@@ -63,7 +63,8 @@ def test_assumptions_file_is_valid_and_fully_sourced():
     from eva_agent.config import load_market
 
     companies = load_companies()
-    assert set(companies) == {"sap", "adidas", "heidelberg_materials"}
+    assert set(companies) == {"sap", "adidas", "heidelberg_materials", "beiersdorf"}
+    assert [k for k, c in companies.items() if c.held_out] == ["beiersdorf"]
     for company in companies.values():
         assert company.fiscal_years == [2025, 2024]
         assert company.wacc.missing() == []
@@ -89,7 +90,7 @@ def test_wacc_from_industry():
     assert result.wacc == pytest.approx(0.08036)
 
 
-def test_metrics_file_has_the_ten_metrics():
+def test_metrics_file_has_the_twelve_metrics():
     metrics = load_metrics()
     assert set(metrics) == {
         "revenue",
@@ -102,6 +103,8 @@ def test_metrics_file_has_the_ten_metrics():
         "financial_debt",
         "lease_liabilities",
         "cash",
+        "non_operating_investments",
+        "one_off_result",
     }
 
 

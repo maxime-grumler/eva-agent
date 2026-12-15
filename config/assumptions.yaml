@@ -24,6 +24,11 @@ market:
       (KPMG, "Aktualisierte Kapitalkostenempfehlungen des FAUB", September 2025). Midpoint used.
     note: The FAUB lowered the range again in October 2026, after the valuation date.
 
+method:
+  # R&D is treated as an investment only where it matters. At 2 % of revenue the add-back
+  # moves ROIC by well under a point for an R&D-light company, so it is left out there.
+  rd_materiality_share_of_revenue: 0.02
+
 companies:
   sap:
     name: SAP SE
@@ -46,9 +51,7 @@ companies:
           Rating A+ (S&P) / A1 (Moody's), SAP Integrated Report 2025, page 66. Spread for A1/A+
           from Damodaran, Ratings, Interest Coverage Ratios and Default Spread, Jan 2026.
     adjustments:
-      rd_capitalization:
-        enabled: false
-        useful_life_years: 3
+      rd_useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
     impairment_test_rates:
       low: 0.102
@@ -58,6 +61,21 @@ companies:
       source: >-
         After-tax discount rates of the goodwill impairment test at 31 Dec 2025: Core Services
         10.2 %, Applications, Technology & Support 11.7 %.
+
+    market_values:
+      2025:
+        market_cap: 256000
+        non_controlling_interests: 488
+        page: 46
+        source: >-
+          Market capitalization EUR 256.0 bn at the end of 2025 (2024: 290.3 bn), "based on all
+          issued shares", so treasury shares are included and the figure is slightly high.
+          Non-controlling interests from the balance sheet, page 213.
+      2024:
+        market_cap: 290300
+        non_controlling_interests: 368
+        page: 46
+        source: Market capitalization EUR 290.3 bn at the end of 2024 (page 46); NCI page 213.
 
   adidas:
     name: adidas AG
@@ -80,9 +98,7 @@ companies:
           Rating A (S&P, upgraded June 2025) / A3 (Moody's), adidas Annual Report 2025, pages 93
           and 360. Spread for A2/A from Damodaran, Ratings and Default Spread, Jan 2026.
     adjustments:
-      rd_capitalization:
-        enabled: false
-        useful_life_years: 3
+      rd_useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
     impairment_test_rates:
       low: 0.117
@@ -93,6 +109,18 @@ companies:
         Pre-tax discount rates by region at 31 Dec 2025: Europe 11.7 %, North America 12.0 %,
         Greater China 12.2 %, South Korea 12.3 %, Japan 13.6 %, Emerging Markets 16.4 %. Pre-tax
         rates are higher than an after-tax WACC by construction.
+
+    market_values:
+      2025:
+        market_cap: 30429
+        non_controlling_interests: 349
+        page: 48
+        source: '"Market capitalization 30,429 42,280" (share facts, page 48); NCI page 310.'
+      2024:
+        market_cap: 42280
+        non_controlling_interests: 392
+        page: 48
+        source: '"Market capitalization 30,429 42,280" (share facts, page 48); NCI page 310.'
 
   heidelberg_materials:
     name: Heidelberg Materials AG
@@ -115,9 +143,7 @@ companies:
           Rating BBB (S&P) / Baa2 (Moody's), Heidelberg Materials Annual and Sustainability Report
           2025, page 269. Spread for Baa2/BBB from Damodaran, Ratings and Default Spread, Jan 2026.
     adjustments:
-      rd_capitalization:
-        enabled: false
-        useful_life_years: 3
+      rd_useful_life_years: 3
       operating_cash_share_of_revenue: 0.0
     impairment_test_rates:
       low: 0.080
@@ -128,3 +154,71 @@ companies:
         After-tax phase-one WACC at 31 Dec 2025 for the CGUs that carry most of the goodwill:
         North America 8.0 % (EUR 4.8 bn goodwill), Germany 8.1 %, Australia 8.6 %, United
         Kingdom 8.9 %. All CGUs range from 7.9 % to 23.5 % (emerging markets at the top).
+    market_values:
+      2025:
+        market_cap: 39329.4
+        non_controlling_interests: 1136.3
+        page: 24
+        source: '"Market capitalisation 31 Dec. (EUR 000s) 21,286,790 39,329,409" (page 24); NCI page 216.'
+      2024:
+        market_cap: 21286.8
+        non_controlling_interests: 1179.3
+        page: 24
+        source: '"Market capitalisation 31 Dec. (EUR 000s) 21,286,790 39,329,409" (page 24); NCI page 216.'
+    reported_roic:
+      roic: {2025: 0.104, 2024: 0.099}
+      nopat: {2025: 2587, 2024: 2374}
+      invested_capital: {2025: 24601, 2024: 24944}
+      page: 58
+      definition: >-
+        NOPAT = result from current operations (RCO, before the additional ordinary result)
+        minus an adjusted current tax expense. Invested capital = equity incl. non-controlling
+        interests + net debt - loans and financial investments - current interest-bearing
+        receivables. ROIC = NOPAT / average invested capital.
+
+  beiersdorf:
+    # Held-out company: added after all prompts, page selection and validation rules were
+    # fixed, to test the pipeline on a report it was not tuned on. See docs/evaluation.md.
+    name: Beiersdorf AG
+    report_file: Beiersdorf-Annual-Report-2025.pdf
+    currency: EUR
+    scale: millions
+    fiscal_years: [2025, 2024]
+    held_out: true
+    wacc:
+      unlevered_beta:
+        value: 0.7113
+        source: >-
+          Damodaran, Betas by Sector, Europe, updated 5 Jan 2026, industry "Household Products",
+          unlevered beta corrected for cash (65 firms).
+      industry_debt_to_equity:
+        value: 0.1442
+        source: Damodaran, Betas by Sector, Europe, Jan 2026, "Household Products", D/E ratio (market values).
+      credit_spread:
+        value: 0.0040
+        source: >-
+          No agency rating found in the report. Synthetic rating from interest coverage
+          (Damodaran method): EBIT 1,320 / interest expense 24 = 55x, which maps to Aaa/AAA,
+          spread 0.40 % (Damodaran, Ratings, Interest Coverage Ratios and Default Spread, Jan 2026).
+    adjustments:
+      rd_useful_life_years: 3
+      operating_cash_share_of_revenue: 0.0
+    impairment_test_rates:
+      low: 0.087
+      high: 0.096
+      basis: pre_tax
+      page: 260
+      source: >-
+        Pre-tax WACC at 31 Dec 2025 of the two units with the most goodwill: Chantecaille 8.7 %,
+        North America 9.6 %. All units range from 5.1 % (Switzerland) to 29.3 % (Turkey).
+    market_values:
+      2025:
+        market_cap: 20471
+        non_controlling_interests: 17
+        page: 14
+        source: '"Market capitalization as of Dec. 31 (in EUR million) 27,679 20,471" (page 14); NCI page 235.'
+      2024:
+        market_cap: 27679
+        non_controlling_interests: 20
+        page: 14
+        source: '"Market capitalization as of Dec. 31 (in EUR million) 27,679 20,471" (page 14); NCI page 235.'
