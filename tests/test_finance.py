@@ -156,3 +156,21 @@ def test_capital_scenario():
     # +10 % invested capital: charge rises by 0.08 x 650 = 52
     result = run_scenario(BASE, Scenario(invested_capital_change_pct=10))
     assert result.eva_change == pytest.approx(-52)
+
+
+def test_rd_asset_and_breakeven_and_momentum():
+    from eva_agent.finance import (
+        BaseCase,
+        breakeven_ebit_margin,
+        calculate_eva,
+        eva_momentum,
+        nopat,
+        rd_asset,
+    )
+
+    assert rd_asset([300, 600, 900], 3) == pytest.approx(900 + 600 * 2 / 3 + 300 / 3)
+    case = BaseCase(revenue=1_000, ebit=150, tax_rate=0.25, invested_capital=800, wacc=0.09)
+    margin = breakeven_ebit_margin(case)
+    eva = calculate_eva(nopat(margin * 1_000, 0.25), 800, 0.09).eva
+    assert eva == pytest.approx(0, abs=1e-9)
+    assert eva_momentum(120, 100, 2_000) == pytest.approx(0.01)

@@ -55,3 +55,10 @@ def run_scenario(base: BaseCase, scenario: Scenario) -> ScenarioResult:
         scenario=scenario_result,
         eva_change=scenario_result.eva - base_result.eva,
     )
+
+
+def breakeven_ebit_margin(base: BaseCase) -> float:
+    """EBIT margin at which EVA is zero, with revenue, tax, capital and WACC unchanged."""
+    if base.revenue <= 0:
+        raise ValueError("revenue must be positive")
+    return base.wacc * base.invested_capital / (1 - base.tax_rate) / base.revenue

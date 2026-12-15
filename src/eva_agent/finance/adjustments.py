@@ -44,3 +44,12 @@ def capitalize_rd(rd_expenses: list[float], useful_life_years: int) -> RdAdjustm
         amortization=amortization,
         pre_tax_addback=newest_first[0] - amortization,
     )
+
+
+def rd_asset(rd_expenses: list[float], useful_life_years: int) -> float:
+    """Capitalized R&D at the end of the last year. Needs N years of history (no amortization)."""
+    n = useful_life_years
+    if len(rd_expenses) < n:
+        raise ValueError(f"need {n} years of R&D expenses for a {n}-year life")
+    newest_first = rd_expenses[::-1]
+    return sum(newest_first[k] * (n - k) / n for k in range(n))

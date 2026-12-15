@@ -84,7 +84,8 @@ def cmd_analyze(args) -> None:
     market = load_market()
     print(f"inputs: {source.label}")
     print(
-        f"{'company':22} {'year':>4} {'NOPAT':>8} {'capital':>8} {'ROIC':>6} {'WACC':>6} {'EVA':>7}"
+        f"{'company':22} {'year':>4} {'NOPAT':>8} {'capital':>8} {'ROIC':>6} {'WACC':>6} "
+        f"{'EVA':>7} {'reported':>9}"
     )
     for key, c in _companies(args.company).items():
         try:
@@ -95,8 +96,11 @@ def cmd_analyze(args) -> None:
         for y in a.years:
             print(
                 f"{key:22} {y.year:>4} {y.nopat:>8,.0f} {y.capital_base:>8,.0f} "
-                f"{y.eva.roic:>6.1%} {y.wacc.wacc:>6.2%} {y.eva.eva:>+7,.0f}"
+                f"{y.eva.roic:>6.1%} {y.wacc.wacc:>6.2%} {y.eva.eva:>+7,.0f} "
+                f"{y.reported.eva:>+9,.0f}"
             )
+        if a.momentum is not None:
+            print(f"{key:22} EVA Momentum {a.momentum:+.2%}")
 
 
 def cmd_memo(args) -> None:
