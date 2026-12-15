@@ -2,7 +2,7 @@
 # Then set DATABASE_URL=postgresql://eva:eva@localhost:5432/eva_agent in .env
 services:
   db:
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:pg18
     environment:
       POSTGRES_USER: eva
       POSTGRES_PASSWORD: eva
