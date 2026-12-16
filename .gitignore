@@ -24,3 +24,6 @@ build/
 
 # Offline-mode requests and answers contain report text
 data/offline/
+
+# Memos built from the AI extraction (same content as reports/gold)
+reports/extraction/
