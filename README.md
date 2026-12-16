@@ -217,6 +217,4 @@ Full list: [methodology](docs/methodology.md#6-limitations).
 
 ---
 
-<sub>EVA® is a registered trademark of Stern Stewart & Co. This is an independent learning
-project based on public reports. It is not affiliated with or endorsed by Stern Stewart or any
-company analyzed. It is not investment advice.</sub>
+<sub>Independent learning project, not affiliated with Stern Stewart and not investment advice.</sub>
