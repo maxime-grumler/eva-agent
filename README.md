@@ -9,6 +9,9 @@ It does this for SAP, adidas, Heidelberg Materials and Beiersdorf, using their l
 reports (fiscal year 2025, published in spring 2026). The AI finds and quotes the numbers. Plain
 Python does all the math. Every number can be traced back to a page in the report.
 
+The four companies are just examples: large German companies from different industries, all with
+public reports under the same accounting rules (IFRS).
+
 ---
 
 ## The idea in 30 seconds
