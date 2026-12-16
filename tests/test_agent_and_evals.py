@@ -52,6 +52,22 @@ def test_tool_errors_are_returned_to_the_model(tools):
     assert "unknown tool" in json.loads(tools.run("delete_everything", {}))["error"]
 
 
+@pytest.mark.parametrize(
+    ("name", "args"),
+    [
+        ("calculate_eva", {"company": "sap", "year": 2022}),
+        ("breakeven_margin", {"company": "sap", "year": 2022}),
+        (
+            "calculate_change",
+            {"company": "sap", "figure": "eva_adjusted", "from_year": 2022, "to_year": 2025},
+        ),
+    ],
+)
+def test_unavailable_year_is_an_error_message_not_a_crash(tools, name, args):
+    out = json.loads(tools.run(name, args))
+    assert "fiscal year 2022 is not analyzed" in out["error"] and "2025, 2024" in out["error"]
+
+
 def test_tool_definitions_are_strict(tools):
     for d in tools.definitions():
         assert d["strict"] is True

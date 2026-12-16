@@ -241,14 +241,15 @@ class Tools:
         if company not in self.companies:
             raise ValueError(f"unknown company {company}")
         return analyze(
-            company, self.companies[company], self.market, metrics_of(self.source, company)
+            company,
+            self.companies[company],
+            self.market,
+            metrics_of(self.source, company),
+            absent=self.source.absent(company),
         )
 
     def _analysis_year(self, company: str, year: int):
-        analysis = self._analysis(company)
-        if year not in [y.year for y in analysis.years]:
-            raise ValueError(f"fiscal year {year} is not analyzed for {company}")
-        return analysis.year(year)
+        return self._analysis(company).year(year)
 
     def calculate_eva(self, company: str, year: int) -> dict:
         analysis = self._analysis(company)
@@ -314,7 +315,7 @@ class Tools:
         for key in self.companies:
             try:
                 values.append({"company": key, "value": round(self._figure(key, figure, year), 2)})
-            except (KeyError, ValueError, MissingMetricError, StopIteration) as exc:
+            except (KeyError, ValueError, MissingMetricError) as exc:
                 values.append({"company": key, "value": None, "error": str(exc)})
         ranked = sorted(values, key=lambda v: (v["value"] is None, -(v["value"] or 0)))
         return {"figure": figure, "unit": UNITS[figure], "year": year, "ranking": ranked}

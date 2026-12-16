@@ -4,6 +4,8 @@
 
 **Beiersdorf AG creates value in 2025:** ROIC of 19.7 % against a WACC of 6.9 %, a spread of +12.8 pp and an EVA of +627 after adjustments (reported: +412). EVA Momentum (change in EVA / prior-year revenue) is -0.1 %.
 
+*Note: No separate one-off line above EBIT was found; counted as 0.*
+
 ## ROIC vs WACC
 
 | | 2025 | 2024 |
@@ -93,6 +95,6 @@ A high future growth value means the share price already assumes EVA will rise; 
 | Lease liabilities | 194.0 | 235.0 | 288 | Lease liabilities 235 -77 -9 — 45 194 |
 | Cash and cash equivalents | 1,200.0 | 1,207.0 | 235 | Cash and cash equivalents 17 1,207 1,200 |
 | Non-operating investments | 3,105.0 | 3,625.0 | 235 | Non-current securities 16 2,466 1,845 / Current securities 16 1,159 1,260 |
-| One-off result above EBIT | 0 | 0 | – | no such line in the income statement |
+| One-off result above EBIT | 0 | 0 | – | no such line found, counted as 0 |
 
 Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions. Opening balances for the prior year and R&D history come from earlier reports (`data/gold/history.csv`).

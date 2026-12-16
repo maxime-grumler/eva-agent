@@ -53,8 +53,14 @@ REQUIRED = [
 ]
 
 
+# Metrics a report may legitimately not have. They count as zero only if the source confirms
+# that the report has no such line; a value that was rejected or lost stops the calculation.
+OPTIONAL = ["one_off_result", "rd_expense"]
+
+
 class MissingMetricError(KeyError):
-    pass
+    def __str__(self) -> str:
+        return str(self.args[0])
 
 
 def _get(metrics: Metrics, name: str, year: int) -> float:
@@ -120,7 +126,13 @@ class CompanyAnalysis:
     notes: list[str] = field(default_factory=list)
 
     def year(self, year: int) -> YearAnalysis:
-        return next(y for y in self.years if y.year == year)
+        for y in self.years:
+            if y.year == year:
+                return y
+        available = ", ".join(str(y.year) for y in self.years)
+        raise ValueError(
+            f"fiscal year {year} is not analyzed for {self.name}; available: {available}"
+        )
 
     @property
     def momentum(self) -> float | None:
@@ -163,6 +175,24 @@ def _rd_history(metrics: Metrics, year: int, n: int) -> list[float] | None:
     return [rd[y] for y in years] if all(y in rd for y in years) else None
 
 
+def _check_optional(
+    metrics: Metrics, name: str, years: list[int], absent: set[tuple[str, int]]
+) -> bool:
+    """True if the metric has a value for every year, False if the report has no such line.
+
+    Anything in between (a value was rejected by validation, or the line was found for one year
+    only) is an error, because treating it as zero would silently change EVA."""
+    present = [y for y in years if y in metrics.get(name, {})]
+    if len(present) == len(years):
+        return True
+    if not present and all((name, y) in absent for y in years):
+        return False
+    missing = ", ".join(str(y) for y in years if y not in present)
+    raise MissingMetricError(
+        f"{name} {missing} is missing and not confirmed as absent from the report; cannot calculate"
+    )
+
+
 def analyze(
     key: str,
     company: CompanyConfig,
@@ -170,7 +200,9 @@ def analyze(
     metrics: Metrics,
     history: Metrics | None = None,
     method: Method | None = None,
+    absent: set[tuple[str, int]] | None = None,
 ) -> CompanyAnalysis:
+    """`absent`: (metric, year) pairs the source looked for and confirmed the report lacks."""
     rf = market.risk_free_rate.require("risk_free_rate")
     mrp = market.market_risk_premium.require("market_risk_premium")
     beta_u = company.wacc.unlevered_beta.require("unlevered_beta")
@@ -186,9 +218,16 @@ def analyze(
     latest = years_sorted[-1]
     notes: list[str] = []
 
+    has_one_off = _check_optional(data, "one_off_result", years_sorted, absent or set())
+    if not has_one_off:
+        notes.append("No separate one-off line above EBIT was found; counted as 0.")
+    has_rd = _check_optional(data, "rd_expense", years_sorted, absent or set())
+    if not has_rd:
+        notes.append("No R&D expense was found in the report; nothing is capitalized.")
+
     # R&D is capitalized only if material in the latest year and the history is complete.
     rd_share = None
-    if latest in data.get("rd_expense", {}):
+    if has_rd:
         rd_share = data["rd_expense"][latest] / _get(data, "revenue", latest)
     rd_on = rd_share is not None and rd_share >= method.rd_materiality_share_of_revenue
     if rd_on and any(_rd_history(data, y, life) is None for y in years_sorted):
@@ -201,7 +240,7 @@ def analyze(
         )
 
     def one_off(year: int) -> float:
-        return data.get("one_off_result", {}).get(year, 0.0)
+        return _get(data, "one_off_result", year) if has_one_off else 0.0
 
     def excess_cash(year: int) -> float:
         cash = _get(data, "cash", year)

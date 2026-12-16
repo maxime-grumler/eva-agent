@@ -10,7 +10,7 @@ from typing import Protocol
 import psycopg
 
 from eva_agent.analysis import Metrics
-from eva_agent.gold import load_gold
+from eva_agent.gold import gold_absent, load_gold
 
 
 @dataclass(frozen=True)
@@ -24,6 +24,10 @@ class MetricSource(Protocol):
     label: str
 
     def evidence(self, company: str) -> dict[tuple[str, int], Evidence]: ...
+
+    def absent(self, company: str) -> set[tuple[str, int]]:
+        """(metric, year) pairs the report has no line for, as opposed to rejected values."""
+        ...
 
 
 def metrics_of(source: MetricSource, company: str) -> Metrics:
@@ -43,6 +47,9 @@ class GoldSource:
             if g.value is not None
         }
 
+    def absent(self, company: str) -> set[tuple[str, int]]:
+        return gold_absent(company)
+
 
 class ExtractionSource:
     """Values of the newest extraction run that passed every validation check."""
@@ -52,15 +59,31 @@ class ExtractionSource:
     def __init__(self, conn: psycopg.Connection):
         self.conn = conn
 
-    def evidence(self, company: str) -> dict[tuple[str, int], Evidence]:
+    def _latest_run(self, company: str) -> int | None:
         run = self.conn.execute(
             "SELECT id FROM runs WHERE company = %s AND kind = 'extraction' ORDER BY id DESC LIMIT 1",
             (company,),
         ).fetchone()
-        if run is None:
+        return run[0] if run else None
+
+    def evidence(self, company: str) -> dict[tuple[str, int], Evidence]:
+        run_id = self._latest_run(company)
+        if run_id is None:
             return {}
         rows = self.conn.execute(
             "SELECT metric, year, value, page, source_text FROM metrics WHERE run_id = %s AND valid",
-            (run[0],),
+            (run_id,),
         ).fetchall()
         return {(m, y): Evidence(v, p, q) for m, y, v, p, q in rows}
+
+    def absent(self, company: str) -> set[tuple[str, int]]:
+        """Values the model reported as not found. Rejected values are not in this set."""
+        run_id = self._latest_run(company)
+        if run_id is None:
+            return set()
+        rows = self.conn.execute(
+            "SELECT metric, year FROM metrics WHERE run_id = %s"
+            " AND issues = '[\"not_found\"]'::jsonb",
+            (run_id,),
+        ).fetchall()
+        return {(m, y) for m, y in rows}

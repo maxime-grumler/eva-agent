@@ -8,7 +8,10 @@ from eva_agent.config import (
     MarketYear,
     SourcedValue,
     WaccInputs,
+    load_companies,
+    load_market,
 )
+from eva_agent.gold import gold_absent, gold_metrics
 from eva_agent.report import render_memo
 
 
@@ -39,10 +42,12 @@ METRICS = {
     "non_operating_investments": {2025: 0, 2024: 0},
 }
 NO_HISTORY: dict = {}
+# The test company's report has no one-off line and no R&D.
+ABSENT = {(m, y) for m in ("one_off_result", "rd_expense") for y in (2025, 2024)}
 
 
-def _analyze(metrics=METRICS, company=COMPANY, history=NO_HISTORY):
-    return analyze("test", company, MARKET, metrics, history=history)
+def _analyze(metrics=METRICS, company=COMPANY, history=NO_HISTORY, absent=ABSENT):
+    return analyze("test", company, MARKET, metrics, history=history, absent=absent)
 
 
 def test_analysis_by_hand():
@@ -72,6 +77,35 @@ def test_missing_metric_is_an_error_not_a_guess():
     incomplete = {k: v for k, v in METRICS.items() if k != "cash"}
     with pytest.raises(MissingMetricError):
         _analyze(incomplete)
+
+
+@pytest.mark.parametrize("metric", ["one_off_result", "rd_expense"])
+def test_optional_metric_is_zero_only_if_confirmed_absent(metric):
+    other = ABSENT - {(metric, 2025), (metric, 2024)}
+    # Rejected or lost values: nothing says the report has no such line.
+    with pytest.raises(MissingMetricError, match=metric):
+        _analyze(absent=other)
+    # Found for one year only: the line exists, so the other year must not become zero.
+    with pytest.raises(MissingMetricError, match=f"{metric} 2024"):
+        _analyze(_with(**{metric: {2025: 100}}))
+
+
+def test_confirmed_absent_metrics_are_noted_in_the_memo():
+    a = _analyze()
+    assert len(a.notes) == 2 and "counted as 0" in a.notes[0]
+    evidence = {(m, y): (v, 10, "quote") for m, ys in METRICS.items() for y, v in ys.items()}
+    assert a.notes[0] in render_memo(a, COMPANY, MARKET, evidence, "unit test")
+
+
+def test_sap_one_off_cannot_vanish_silently():
+    metrics = {k: v for k, v in gold_metrics("sap").items() if k != "one_off_result"}
+    with pytest.raises(MissingMetricError, match="one_off_result"):
+        analyze("sap", load_companies()["sap"], load_market(), metrics, absent=gold_absent("sap"))
+
+
+def test_unavailable_year_is_a_clear_error():
+    with pytest.raises(ValueError, match="fiscal year 2022 is not analyzed"):
+        _analyze().year(2022)
 
 
 def test_margin_scenario_on_analysis():

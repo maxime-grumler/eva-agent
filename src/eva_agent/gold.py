@@ -84,5 +84,10 @@ def gold_metrics(company: str, directory: Path | None = None) -> dict[str, dict[
     return _table(load_gold(company, directory))
 
 
+def gold_absent(company: str, directory: Path | None = None) -> set[tuple[str, int]]:
+    """(metric, year) pairs for which the report has no such line."""
+    return {(g.metric, g.year) for g in load_gold(company, directory) if g.value is None}
+
+
 def history_metrics(company: str, directory: Path | None = None) -> dict[str, dict[int, float]]:
     return _table(load_history(company, directory))

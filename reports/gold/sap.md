@@ -63,7 +63,7 @@ R&D is 18.0 % of revenue, so it is capitalized and amortized straight-line over 
 | Cost of equity | 8.9 % | CAPM |
 | Cost of debt after tax | 2.5 % | Credit spread 0.7 %: Rating A+ (S&P) / A1 (Moody's), SAP Integrated Report 2025, page 66. Spread for A1/A+ from Damodaran, Ratings, Interest Coverage Ratios and Default Spread, Jan 2026. |
 
-**Cross-check.** SAP SE's own goodwill impairment test used discount rates of 10.2 % to 11.7 % after tax (page 259). The WACC used here is below that range; see the methodology for why the two differ.
+**Cross-check.** SAP SE's own goodwill impairment test used discount rates of 10.2 % to 11.7 % after tax (page 259). The WACC used here is below that range (methodology, section 4).
 
 ## What the market pays for
 

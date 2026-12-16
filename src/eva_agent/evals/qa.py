@@ -9,7 +9,7 @@ import yaml
 from eva_agent.analysis import analyze, base_case
 from eva_agent.config import load_companies, load_market
 from eva_agent.finance import Scenario, breakeven_ebit_margin, run_scenario
-from eva_agent.gold import gold_metrics
+from eva_agent.gold import gold_absent, gold_metrics
 
 PERCENT = {"roic", "wacc", "roic_reported", "momentum", "growth_share", "breakeven"}
 
@@ -45,7 +45,13 @@ def load_questions(path: Path | None = None) -> list[Question]:
 
 
 def _analysis(company: str):
-    return analyze(company, load_companies()[company], load_market(), gold_metrics(company))
+    return analyze(
+        company,
+        load_companies()[company],
+        load_market(),
+        gold_metrics(company),
+        absent=gold_absent(company),
+    )
 
 
 def _calc(analysis, year: int, calc: str) -> float:

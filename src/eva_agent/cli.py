@@ -89,7 +89,7 @@ def cmd_analyze(args) -> None:
     )
     for key, c in _companies(args.company).items():
         try:
-            a = analyze(key, c, market, metrics_of(source, key))
+            a = analyze(key, c, market, metrics_of(source, key), absent=source.absent(key))
         except MissingMetricError as exc:
             print(f"{key:22} cannot calculate: {exc}")
             continue
@@ -118,7 +118,7 @@ def cmd_memo(args) -> None:
     for key, c in _companies(args.company).items():
         evidence = {k: (e.value, e.page, e.quote) for k, e in source.evidence(key).items()}
         try:
-            analysis = analyze(key, c, market, metrics_of(source, key))
+            analysis = analyze(key, c, market, metrics_of(source, key), absent=source.absent(key))
         except MissingMetricError as exc:
             print(f"{key}: no memo, {exc} (run eva extract, or use --source gold)")
             continue

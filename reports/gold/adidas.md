@@ -4,6 +4,8 @@
 
 **adidas AG creates value in 2025:** ROIC of 16.6 % against a WACC of 9.1 %, a spread of +7.4 pp and an EVA of +698 after adjustments (reported: +684). EVA Momentum (change in EVA / prior-year revenue) is +2.2 %.
 
+*Note: No separate one-off line above EBIT was found; counted as 0.*
+
 ## ROIC vs WACC
 
 | | 2025 | 2024 |
@@ -93,6 +95,6 @@ A high future growth value means the share price already assumes EVA will rise; 
 | Lease liabilities | 2,913.0 | 3,102.0 | 310 | Current lease liabilities 603 / Non-current lease liabilities 2,310 |
 | Cash and cash equivalents | 1,617.0 | 2,455.0 | 309 | Cash and cash equivalents 04 1,617 2,455 (34.1%) |
 | Non-operating investments | 119.0 | 177.0 | 345 | Investment in FC Bayern München AG 93 91 / Other equity investments 26 86 |
-| One-off result above EBIT | 0 | 0 | – | no such line in the income statement |
+| One-off result above EBIT | 0 | 0 | – | no such line found, counted as 0 |
 
 Every number above is either quoted from the report (page given) or calculated in `src/eva_agent/finance` from those quotes and the sourced assumptions. Opening balances for the prior year and R&D history come from earlier reports (`data/gold/history.csv`).

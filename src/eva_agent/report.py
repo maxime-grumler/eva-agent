@@ -151,9 +151,7 @@ def _cross_check(company: CompanyConfig, wacc: float) -> list[str]:
         verdict = "The WACC used here lies inside that range."
     else:
         side = "below" if wacc < rates.low else "above"
-        verdict = (
-            f"The WACC used here is {side} that range; see the methodology for why the two differ."
-        )
+        verdict = f"The WACC used here is {side} that range (methodology, section 4)."
     return [
         (
             f"**Cross-check.** {company.name}'s own goodwill impairment test used discount rates of "
@@ -190,7 +188,7 @@ def render_memo(
             f"after adjustments (reported: {cur.reported.eva:+,.0f}).{momentum_text}"
         ),
         "",
-        *[f"*Note: {n}*" for n in analysis.notes],
+        *[line for n in analysis.notes for line in (f"*Note: {n}*", "")],
         "## ROIC vs WACC",
         "",
         f"| | {cur.year} | {prev.year} |",
@@ -246,7 +244,7 @@ def render_memo(
     for metric in load_metrics():
         a, b = evidence.get((metric, cur.year)), evidence.get((metric, prev.year))
         if metric == "one_off_result" and a is None and b is None:
-            lines.append(f"| {LABELS[metric]} | 0 | 0 | – | no such line in the income statement |")
+            lines.append(f"| {LABELS[metric]} | 0 | 0 | – | no such line found, counted as 0 |")
             continue
         if a is None or b is None:
             lines.append(f"| {LABELS[metric]} | – | – | – | not available |")
