@@ -20,11 +20,12 @@ free. Shareholders and banks expect a return on it, like rent.
 
 ![EVA explained with SAP 2025: profit after tax minus a fair return on capital](docs/figures/eva_explained.png)
 
-> SAP earned 7.1 billion euros from its operations in 2025. Its investors expect about 4.5
-> billion on the 52.5 billion they provided. What is left, **2.6 billion, is real value created.**
+> SAP earned 7.1 billion euros from its operations in 2025, after tax. The business ties up 52.5
+> billion of capital, including 12.9 billion of past R&D that this project counts as an investment.
+> Investors expect about 4.5 billion on that. What is left, **2.6 billion, is real value created.**
 
-Calculating this by hand means digging through 350 pages per company. This project lets an AI
-agent do the digging, and makes sure it cannot make anything up.
+Calculating this by hand means digging through 350 pages per company. Here an AI does the
+digging, and Python checks every quote against the page it cites.
 
 ---
 
@@ -43,8 +44,8 @@ flowchart LR
 | Step | Who does it | Why |
 |---|---|---|
 | Read and quote numbers | AI | Good at finding things in long documents |
-| Check every quote | Python | A number without proof is thrown away |
-| All calculations | Python | AI is unreliable at math, Python is not |
+| Check every quote | Python | A number whose quote is not on the page is rejected |
+| All calculations | Python | Same inputs, same result; every step can be tested and traced |
 
 ---
 
@@ -66,15 +67,17 @@ expect. The further blue is to the right of the ring, the more value is created.
 
 ### Why the numbers in the report are not enough
 
-Reported figures can tell the wrong story. SAP's EVA for 2024 looks negative, but mostly because
-of a one-time restructuring. The project corrects for this the way Stern Stewart's EVA does, and
-shows every correction as its own step:
+Unadjusted figures can tell the wrong story. SAP's EVA for 2024 looks negative, but mostly because
+of a one-time restructuring. The project corrects for this in the spirit of Stern Stewart's EVA,
+and shows every correction as its own step:
 
-![From reported to adjusted EVA, SAP 2024](docs/figures/eva_bridge.png)
+![EVA before and after adjustments, SAP 2024](docs/figures/eva_bridge.png)
 
-> **Reported:** SAP destroyed 769 million euros of value in 2024.
-> **Adjusted:** SAP created 1.3 billion. The difference is a 3.1 billion restructuring charge
-> that will not come back every year.
+> **Before adjustments:** SAP destroyed 769 million euros of value in 2024.
+> **After adjustments:** SAP created 1.3 billion. Three steps make up the difference of 2.1 billion:
+> treating the restructuring (a 3.1 billion charge before tax) as a one-off adds 2.0 billion, taking
+> financial investments out of capital adds 0.7 billion, and treating R&D as an investment
+> subtracts 0.6 billion.
 
 ### What does the stock market expect?
 
@@ -90,15 +93,18 @@ All memos, one page per company: [`reports/gold`](reports/gold) ([SAP example](r
 
 ## How good is the AI?
 
-![Correct answers of eva-agent against a model on its own](docs/figures/ai_results.png)
+![Correct answers of eva-agent against the same model without tools](docs/figures/ai_results.png)
 
 - **Reading numbers: 96 out of 96 correct.** Including Beiersdorf, a company added later to test
   the pipeline on a report it was not built on.
-- **Answering questions: 31 out of 32 with tools.** The same model on its own, even with the full
-  financial statements in front of it, gets 17 out of 32.
+- **Answering questions: 31 out of 32 with tools, 17 out of 32 without.** Without tools, the same
+  model sees the income statement, the balance sheet and search hits from the report. In 9 of its 15
+  misses, numbers it needed from the notes were not in what it saw; in the other 6 it worked with a
+  different or incomplete set of inputs. So the gain comes from access to checked inputs, not from
+  better arithmetic.
 - **Honest weak spot:** if the AI took a number from the wrong line of a table, the checks would
   not notice. This was found by breaking 542 numbers on purpose: 80 % of the errors are caught,
-  wrong lines never.
+  wrong lines and sums with a missing part never.
 
 How this was measured: [methodology, section 5](docs/methodology.md#5-how-the-ai-was-tested).
 

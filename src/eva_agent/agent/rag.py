@@ -1,8 +1,9 @@
 """RAG baseline: retrieve passages once, answer in one call, no tools.
 
-It gets the same method description, assumptions, prior-year values and market values as
-the agent's tools use, so the comparison isolates one thing: does the model look up and
-calculate reliably by itself, or does it need tools for that?
+It gets the same method description, assumptions, prior-year values and market values as the
+agent's tools use, but not the validated metrics of the current report. The comparison therefore
+measures two things together: access to checked inputs and calculation in code. It does not show
+how well the model calculates; for that, the baseline would need the same validated inputs.
 
 Since v2 the baseline is stronger: besides the top passages it always sees the full income
 statement and balance sheet pages of every company the question is about. v1 used only the

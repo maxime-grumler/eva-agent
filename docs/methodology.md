@@ -76,14 +76,30 @@ Measured with Claude Opus 5.5 on 15 Dec 2026; raw results in [`data/results`](..
 
 - **Reading numbers:** 96 / 96 correct against hand-checked reference values
   ([`data/gold`](../data/gold)).
-- **Checks:** 542 numbers were broken on purpose. 80 % are caught; wrong units, pages and
-  invented quotes always, a number from the neighbouring line never.
-- **Questions:** the agent with tools answers 31 / 32, the model alone with the full financial
-  statements 17 / 32.
+- **Checks:** 542 numbers were broken on purpose. 80 % are caught: wrong units and invented
+  numbers always, wrong pages 96 %, the other year's number 76 %, a number from the neighbouring
+  line or a sum with a missing part never.
+- **Limits of the quote check:** a quote that is not verbatim passes if its numbers and 85 % of its
+  words are on the page. On the income statement and balance sheet it must also match the numbers
+  and label of one table row (added after the measurements above). Note pages have no parsed rows,
+  so an invented label in front of real numbers could still pass there.
+- **Questions:** the agent with tools answers 31 / 32, the same model without tools 17 / 32. The
+  model without tools sees the income statement, the balance sheet and eight search hits per
+  company. Of its 15 misses, 9 are "not available" because numbers from the notes (debt, leases,
+  investments, R&D) were not in what it saw, and 6 use a different or incomplete set of inputs. The
+  comparison shows the value of checked inputs, not that the model calculates badly. A baseline
+  with the same inputs but no tools has not been run.
+- **What the question score means:** for 20 of the 32 questions, the expected answer comes from the
+  same finance code the agent's tools call. These test whether the agent picks the right tool and
+  reads the result correctly, not whether the method is right; unit tests cover the formulas.
 - **Caveats:** four companies, two years. Beiersdorf was added later as a test company, but the
   PDF parser needed one fix for it. The agent's newer tools were built after seeing which
   questions failed. The run used offline mode (Claude Code subagents answered exported
   requests), so cost and speed are not measured.
+
+**Missing inputs:** the one-off result and R&D count as zero only if the extraction reports that
+the report has no such line, and the memo says so. If a value was rejected by the checks, or found
+for one year only, the calculation stops.
 
 ## 6. Limitations
 

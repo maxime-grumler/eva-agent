@@ -12,7 +12,7 @@ from matplotlib.ticker import StrMethodFormatter
 
 from eva_agent.analysis import analyze
 from eva_agent.config import load_companies, load_market
-from eva_agent.gold import gold_metrics
+from eva_agent.gold import gold_absent, gold_metrics
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "figures"
@@ -31,7 +31,7 @@ SHORT = {
 def _analyses():
     market = load_market()
     return {
-        key: analyze(key, company, market, gold_metrics(key))
+        key: analyze(key, company, market, gold_metrics(key), absent=gold_absent(key))
         for key, company in load_companies().items()
     }
 
@@ -150,7 +150,7 @@ def eva_bridge(analyses):
         "One-off result normalized": "Restructuring\ntreated as one-off",
         "R&D capitalized": "R&D treated\nas investment",
     }
-    steps = [("Reported EVA\n(as printed)", y.reported.eva, "total")]
+    steps = [("EVA before\nadjustments", y.reported.eva, "total")]
     steps += [(labels[b.name], b.eva_change, "step") for b in y.bridge if abs(b.eva_change) > 0.5]
     steps.append(("Adjusted EVA", y.eva.eva, "total"))
     fig, ax = plt.subplots(figsize=(8, 3.8), dpi=200)
@@ -160,7 +160,7 @@ def eva_bridge(analyses):
         level = value if kind == "total" else level + value
         levels.append(level)
     ax.set_ylim(min(0, *levels) * 1.5, max(levels) * 1.2)
-    _style(ax, "From reported to adjusted EVA  (SAP, 2024, € millions)")
+    _style(ax, "EVA before and after adjustments  (SAP, 2024, € millions)")
     _save(fig, "eva_bridge.png")
 
 
@@ -208,8 +208,8 @@ def ai_results():
     bars = [
         ("Reading 96 numbers\nfrom the reports", (sum(r["outcome"] == "correct" for r in rows), len(rows)), BLUE),
         ("Agent with tools,\n32 questions", score(qa, "agent"), BLUE),
-        ("Model alone with full\nstatements, 32 questions", score(qa, "rag"), GRAY),
-        ("Model alone with search\nhits, first 20 questions", score(qa_v1, "rag"), GRAY),
+        ("No tools: statements and\nsearch hits, 32 questions", score(qa, "rag"), GRAY),
+        ("No tools: search hits\nonly, first 20 questions", score(qa_v1, "rag"), GRAY),
     ]  # fmt: skip
     fig, ax = plt.subplots(figsize=(8, 3.4), dpi=200)
     for i, (_, (ok, n), color) in enumerate(reversed(bars)):
@@ -220,7 +220,7 @@ def ai_results():
     ax.set_xlim(0, 1.12)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0 %", "25 %", "50 %", "75 %", "100 %"])
     ax.xaxis.grid(True, color=GRID, lw=0.8)
-    _style(ax, "Correct answers: eva-agent (blue) against a model on its own (gray)")
+    _style(ax, "Correct answers: eva-agent (blue) against the same model without tools (gray)")
     _save(fig, "ai_results.png")
 
 
