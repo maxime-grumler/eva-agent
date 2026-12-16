@@ -1,7 +1,8 @@
 """Deterministic checks on extracted values. Nothing here calls an LLM.
 
 Per value:
-- quote_not_on_page   the quoted source text cannot be found on the cited page
+- quote_not_on_page   the quoted source text cannot be found on the cited page, or its label
+                      does not belong to the table row its numbers come from
 - value_not_in_quote  the printed number does not appear in its own quote
 - unparseable_value   the printed number is not a number
 - wrong_scale         the unit is not millions
@@ -50,6 +51,26 @@ def quote_on_page(quote: str, page_text: str) -> bool:
     return hits / len(tokens) >= 0.85
 
 
+def quote_matches_row(quote: str, rows: Iterable[str]) -> bool:
+    """One parsed table row holds all numbers of the quote and shares its label.
+
+    Stops a quote that puts an invented label in front of real numbers, such as "Revenue 2,056"
+    when the page prints "Operating profit 2,056". At least half of the row's own label words
+    must be in the quote; a wrapped label may add words that are not in the row."""
+
+    def split(text: str) -> tuple[set[str], set[str]]:
+        tokens = {t.strip(".,;:()") for t in normalize(text).replace("/", " ").split()} - {""}
+        numbers = {t for t in tokens if re.search(r"\d", t)}
+        return numbers, {t for t in tokens - numbers if re.search(r"[^\W_]", t)}
+
+    numbers, words = split(quote)
+    for row in rows:
+        row_numbers, row_words = split(row)
+        if numbers <= row_numbers and len(words & row_words) * 2 >= len(row_words):
+            return True
+    return False
+
+
 def value_in_quote(value_as_printed: str, quote: str) -> bool:
     v = normalize(value_as_printed).lstrip("€ ").strip()
     return bool(v) and v in normalize(quote)
@@ -66,12 +87,15 @@ def build_value(
     pages: dict[int, str],
     statement_values: dict[int, dict[int, set[float]]],
     statement_kind: dict[int, str] | None = None,
+    statement_rows: dict[int, list[str]] | None = None,
 ) -> MetricValue:
     """Parse, sign-normalize, sum and check one extracted item.
 
     `pages`: page number -> text (plus parsed rows) as shown to the model.
     `statement_values`: page -> year -> set of absolute values in parsed statement rows.
     `statement_kind`: page -> "income_statement" or "balance_sheet" for primary statement pages.
+    `statement_rows`: page -> printed table rows of primary statement pages. On these pages a
+    quote that is not verbatim must match one row; other pages have no parsed rows to check.
     """
     statement_kind = statement_kind or {}
     issues: list[str] = []
@@ -92,6 +116,10 @@ def build_value(
         total += number
         if c.page not in pages or not quote_on_page(c.source_text, pages[c.page]):
             issues.append("quote_not_on_page")
+        elif normalize(c.source_text) not in normalize(pages[c.page]):
+            table_rows = (statement_rows or {}).get(c.page)
+            if table_rows and not quote_matches_row(c.source_text, table_rows):
+                issues.append("quote_not_on_page")
         if not value_in_quote(c.value_as_printed, c.source_text):
             issues.append("value_not_in_quote")
         kind = statement_kind.get(c.page)

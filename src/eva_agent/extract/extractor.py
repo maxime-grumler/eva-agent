@@ -159,6 +159,7 @@ def validate_output(
             validation_pages,
             ctx.statement_values,
             ctx.statement_kind,
+            {n: rows.splitlines() for n, rows in ctx.statement_rows_text.items()},
         )
         for item in output.values
         if item.metric in definitions and item.year in years

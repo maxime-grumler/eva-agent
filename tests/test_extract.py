@@ -13,6 +13,7 @@ from eva_agent.extract.schema import OUTPUT_SCHEMA, Component, ExtractedItem
 from eva_agent.extract.validate import (
     build_value,
     plausibility,
+    quote_matches_row,
     quote_on_page,
     to_number,
     value_in_quote,
@@ -69,6 +70,24 @@ def test_number_parsing_and_quote_checks():
         "Total revenue 36,800 34,176 31,207", PAGE_211
     )  # word missing, numbers all there
     assert not quote_on_page("Total revenue 36,900 34,176", PAGE_211)  # a number not on the page
+
+
+def test_quote_must_match_the_label_of_its_row():
+    rows = ["Net sales 36 24,811 23,683 4.8%", "Operating profit 2,056 1,337 53.8%"]
+    assert quote_matches_row("Operating profit 2,056 1,337", rows)
+    assert quote_matches_row("Group operating profit 2,056 1,337", rows)  # wrapped label
+    assert not quote_matches_row("Revenue 2,056 1,337", rows)  # invented label
+    assert not quote_matches_row("Operating profit 24,811 1,337", rows)  # numbers of two rows
+
+
+def test_invented_label_with_real_numbers_is_rejected():
+    rows = ["Net sales 36 24,811 23,683 4.8%", "Operating profit 2,056 1,337 53.8%"]
+    page = "\n".join(rows) + "\nRevenue growth"  # every word of the fake quote is on the page
+    values = {311: {2025: {24811.0, 2056.0}, 2024: {23683.0, 1337.0}}}
+    item = _item("revenue", 2025, ("2,056", 311, "Revenue 2,056 1,337"))
+    args = (item, REVENUE, {311: page}, values, {311: "income_statement"})
+    assert build_value(*args).valid  # without rows the page check alone accepts it
+    assert build_value(*args, {311: rows}).issues == ["quote_not_on_page"]
 
 
 def test_correct_value_is_valid():
