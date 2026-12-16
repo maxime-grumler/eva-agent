@@ -40,23 +40,6 @@ from eva_agent.gold import history_metrics
 
 Metrics = dict[str, dict[int, float]]
 
-REQUIRED = [
-    "revenue",
-    "ebit",
-    "profit_before_tax",
-    "income_tax_expense",
-    "total_equity",
-    "financial_debt",
-    "lease_liabilities",
-    "cash",
-    "non_operating_investments",
-]
-
-
-# Metrics a report may legitimately not have. They count as zero only if the source confirms
-# that the report has no such line; a value that was rejected or lost stops the calculation.
-OPTIONAL = ["one_off_result", "rd_expense"]
-
 
 class MissingMetricError(KeyError):
     def __str__(self) -> str:
@@ -142,14 +125,6 @@ class CompanyAnalysis:
         if prior is None:
             return None
         return eva_momentum(latest.eva.eva, prior.eva.eva, prior.revenue)
-
-    @property
-    def reported_momentum(self) -> float | None:
-        latest, *rest = self.years
-        prior = next((y for y in rest if y.year == latest.year - 1), None)
-        if prior is None:
-            return None
-        return eva_momentum(latest.reported.eva, prior.reported.eva, prior.revenue)
 
 
 def closing_capital(metrics: Metrics, year: int, operating_cash: float = 0.0) -> float:

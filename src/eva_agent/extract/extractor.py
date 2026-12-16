@@ -1,4 +1,4 @@
-"""Extract the 10 metrics for one company with one LLM call, then validate in Python."""
+"""Extract the 12 metrics for one company with one LLM call, then validate in Python."""
 
 import json
 from dataclasses import asdict, dataclass
@@ -262,20 +262,3 @@ def save(
         )
     )
     return run_id
-
-
-def latest_values(conn: psycopg.Connection, company: str, valid_only: bool = True) -> list[dict]:
-    """Values of the newest extraction run, as dicts."""
-    run = conn.execute(
-        "SELECT id FROM runs WHERE company = %s AND kind = 'extraction' ORDER BY id DESC LIMIT 1",
-        (company,),
-    ).fetchone()
-    if run is None:
-        return []
-    rows = conn.execute(
-        "SELECT metric, year, value, unit, page, source_text, valid, issues FROM metrics"
-        " WHERE run_id = %s" + (" AND valid" if valid_only else ""),
-        (run[0],),
-    ).fetchall()
-    keys = ["metric", "year", "value", "unit", "page", "source_text", "valid", "issues"]
-    return [dict(zip(keys, r, strict=True)) for r in rows]

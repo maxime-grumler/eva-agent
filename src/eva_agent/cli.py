@@ -459,7 +459,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--company")
     p.set_defaults(func=cmd_ingest)
 
-    p = sub.add_parser("extract", help="(API) extract and validate the 10 metrics")
+    p = sub.add_parser("extract", help="(API) extract and validate the 12 metrics")
     p.add_argument("--company")
     p.set_defaults(func=cmd_extract)
 

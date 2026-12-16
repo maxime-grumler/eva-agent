@@ -5,7 +5,6 @@ from functools import lru_cache
 import numpy as np
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
-DIMENSIONS = 384
 # bge models are trained with this prefix for search queries (not for documents).
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
